@@ -1,8 +1,8 @@
-Welcome to the Roadmap wiki!
+Welcome to the DMPRoadmap wiki!
 
-The Digital Curation Centre and California Digital Library have developed and delivered tools for Data Management Planning for several years. We are the two main groups worldwide who have been monitoring and responding to changes regarding DMPs in such detail. We have shared experiences and advised one another over the years, but now plan to take our partnership further by converging on a single codebase to co-develop and maintain an open source platform for Data Management Planning. By working as one team we will be able to avoid duplication of effort and move DMPs beyond a compliance exercise to support better research practices, especially as research becomes more and more data intensive. 
+The Digital Curation Centre and California Digital Library have developed and delivered tools for data management planning since the advent of open data policies. DMPonline (DCC-UK) and the DMPTool (CDL-US) are now established in our national contexts as _the_ resource for researchers seeking guidance in creating data management plans (DMPs). We have worked together from the outset to share experiences, but with the explosion of interest in both of our tools across the globe we are formalizing our partnership to co-develop and maintain a single open-source platform for DMPs. By working together we will avoid duplication of effort and help move DMPs beyond a compliance exercise. We see greater potential for DMPs to support open science by integrating them into the broader ecosystem of data management infrastructure.  
 
-We are creating a system.  That system is separate from the services any one of our groups would build on top of it.  Shared goal: go live with a combined ROADMAP platform by Q1 2017.
+We are creating a new, core platform that is separate from the services each of our groups will run on top of it. Shared goal: go live with a combined ROADMAP platform by Q2 2017.
 
 
 ***
