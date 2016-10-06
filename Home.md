@@ -4,5 +4,5 @@ The Digital Curation Centre and California Digital Library have developed and de
 
 The new platform will be separate from the services each of our teams runs on top of it. Our shared goal: go live with a combined ROADMAP platform by Q2 2017.  
 * Track our progress via the [DMPonline blog](http://www.dcc.ac.uk/drupal/blog) and/or [DMPTool blog](https://blog.dmptool.org/)  
-* Join the international developer community listserv: www.jiscmail.ac.uk/DMPONLINE-DEV
+* Join the international [developer community listserv](www.jiscmail.ac.uk/DMPONLINE-DEV)
 * Follow us on Twitter [@DMPonline](https://twitter.com/DMPonline), [@TheDMPTool](https://twitter.com/TheDMPTool)
