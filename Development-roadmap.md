@@ -18,11 +18,12 @@
 - [ ] Toggle switch for navigating between Plan area and Admin area
 
 ### Future enhancements
-Developing machine-actionable DMP use cases! Check out our traveling road show [slidedeck](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public).  
-Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc.  
-Come brainstorm PIDs in DMPs at [PIDapalooza](http://pidapalooza.org/#14), 9-10 Nov in Reykjavik  
-Attend our workshop at IDCC 2017 (TBA)  
+We're developing machine-actionable DMP use cases!  
+* Check out our traveling road show [slidedeck](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public)  
+* Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc.  
+* Come brainstorm PIDs in DMPs at [PIDapalooza](http://pidapalooza.org/#14), 9-10 Nov in Reykjavik  
+* Attend our workshop at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh (TBA)  
 
 ### Timeline
 We're working with our codev process and UX team to provide an estimate soon...  
-Tentatively slated to demo the new system at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh  
+Tentatively slated to demo the new system at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17)  
