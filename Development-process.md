@@ -1,1 +1,1 @@
-Testing now, stay tuned!
+Testing now, stay tuned! Once things are finalized we will initiate monthly community developer calls.
