@@ -3,7 +3,7 @@
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
 - [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
 - [ ] Shibboleth support through eduGain
-- [x] OAuth link for ORCID
+- [ ] OAuth link for ORCID
 - [x] APIs to create plans, extract guidance, and generate usage statistics
 - [x] More robust institutional branding
 - [ ] A lifecycle to indicate the status of plans and allow institutional access to plans
