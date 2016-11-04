@@ -1,4 +1,4 @@
-# OAuth Providers
+## Summary
 
 DMPRoadmap allows you to easily add new OAuth Providers to your installation. Simply update the locale files with the appropriate messaging and logo and then add the configuration keys to the database. 
 
