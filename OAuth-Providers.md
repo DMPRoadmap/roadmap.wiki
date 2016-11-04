@@ -26,8 +26,9 @@ _It is recommended that you review their guidelines for displaying their logo an
     ORCID:
       logo: 'http://orcid.org/sites/default/files/images/orcid_16x16.png'
       connect: 'Create or Connect your ORCID ID'
-      disconnect: 'Disconnect your ORCID ID'
-      tooltip: 'ORCID provides a persistent digital identifier that distinguishes you from other researchers. Learn more at orcid.org'
+      connect_tooltip: 'ORCID provides a persistent digital identifier that distinguishes you from other researchers. Learn more at orcid.org'
+      disconnect_tooltip: 'Disconnect your ORCID ID'
+      disconnect_confirmation: 'Are you sure you want to disconnect your ORCID ID?'
 ```
 
 #### 4) Add an entry to the identifier_schemes table
