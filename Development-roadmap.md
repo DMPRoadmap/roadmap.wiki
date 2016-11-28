@@ -1,27 +1,27 @@
 ###  Roadmap to MVP
 - [x] Migration to Rails v.4.2
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
-- [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
-- [ ] Shibboleth support through eduGain
-- [ ] OAuth link for ORCID
+- [x] OAuth link for ORCID
 - [x] APIs to create plans, extract guidance, and generate usage statistics
 - [x] More robust institutional branding
-- [ ] A lifecycle to indicate the status of plans and allow institutional access to plans
-- [ ] Support for reviewing plans
-- [ ] Public sharing option > Public DMPs library
-- [ ] Flag "test" plans
-- [ ] Email notification system
 - [x] Admin controls for assigning admin rights to others
+- [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
+- [ ] Shibboleth support through eduGain
 - [ ] Export template with guidance
+- [ ] Flag "test" plans
+- [ ] Public sharing option > Public DMPs library
+- [ ] A lifecycle to indicate the status of plans and allow institutional access to plans
+- [ ] Email notification system
 - [ ] Copy template option for creating new templates
 - [ ] Copy plan option for creating new plans
 - [ ] Toggle switch for navigating between Plan area and Admin area
+- [ ] Support for reviewing plans
 
 ### Future enhancements
 We're developing machine-actionable DMP use cases!  
 * Check out our traveling road show [slidedeck](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public)  
 * Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc.  
-* Come brainstorm PIDs in DMPs at [PIDapalooza](http://pidapalooza.org/#14), 9-10 Nov in Reykjavik  
+* Comment on PIDs in DMPs [slides from PIDapalooza, 10 Nov](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)
 * Attend our workshop at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh (TBA)  
 
 ### Timeline
