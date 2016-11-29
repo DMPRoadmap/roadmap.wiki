@@ -28,9 +28,18 @@ gem 'omniauth-facebook'
   config.omniauth :shibboleth, {uid_field: 'eppn', 
                                 info_fields: {email: 'mail', name: 'cn', last_name: 'sn'},
                                 extra_fields: [:schacHomeOrganization]}
+
+  config.omniauth :facebook, 'client_id', 'client_secret'
 ```
 
-#### 3) Add an entry to each of the /config/locales/*.yml files.
+#### 4) Add the provider to the User model's devise section
+```ruby
+  devise :invitable, :database_authenticatable, :registerable, :recoverable, 
+         :rememberable, :trackable, :validatable, :confirmable, 
+         :omniauthable, omniauth_providers: [:orcid, :sibboleth, :facebook]
+```
+
+#### 5) Add an entry to each of the /config/locales/*.yml files.
 You must add an entry into each of the locales files for your new provider. This should be added to the 'identifier_schemes:' section at the bottom of the file. 
 
 ***Note: The name of the provider you enter here MUST match the name of the provider you specified in the config/initializers/devise.rb file. For example ```config.omniauth :orcid ...``` must match 'orcid' in the locale files***
@@ -53,7 +62,7 @@ You can use the '%{id}' markup in your 'user_landing_page' line to have the syst
 
 If the provider does not provide a specific landing page for the user's profile (e.g. Shibboleth), just skip that line in the yaml configuration. The system will simply display a the 'identifier_schemes.connect_success' message defined in the locale file (replacing %{scheme} with the scheme's name).
 
-#### 4) Add an entry to the identifier_schemes table
+#### 6) Add an entry to the identifier_schemes table
 You will also need to add an entry to the database. The name of the scheme MUST match the one used in the locales files. 
 
 Field descriptions:
@@ -67,13 +76,14 @@ INSERT INTO identifier_schemes (name, description, used_for_login, active)
 VALUES ('orcid', '', false, true);
 ```
 
-#### 5) Restart the rails server
+#### 7) Restart the rails server
 
 ___
 ## Removing a Provider
 
 - Remove the entry from the identifier_schemes table
 - Remove the entries for the provider from the config/locales/*.yml files _If you are only temporarily removing the provider, you can leave these entries in the locale files. The site's pages use the entry in the database to determine what providers to present to the user_
+- Remove the entry from the User model's devise section
 - Remove the configuration line from config/initializers/devise.rb
 - Remove (or comment out) the 'omniauth-[provider]' gem in your Gemfile
 - Restart the rails server
