@@ -4,6 +4,7 @@ DMPRoadmap allows you to easily add new OAuth Providers to your installation.
 
 Once a provider has been registered, the system will automatically allow your users to link their account to that provider on their profile page. You can also instruct the system to automatically provide your users with the ability to log into the system with the new provider if you set the appropriate flag in the database.
 
+___
 ### Adding a new Provider
 
 #### 1) Add the appropriate gem to the Gemfile
@@ -68,6 +69,7 @@ VALUES ('orcid', '', false, true);
 
 #### 5) Restart the rails server
 
+___
 ## Removing a Provider
 
 - Remove the entry from the identifier_schemes table
@@ -76,6 +78,7 @@ VALUES ('orcid', '', false, true);
 - Remove (or comment out) the 'omniauth-[provider]' gem in your Gemfile
 - Restart the rails server
 
+___
 ## Troubleshooting
 The system provides some initialization logic to help you identify configuration issues. When you start the system a comparison will be made between the providers defined in the identifier_schemes and those registered in config/initializers/devise.rb. Any issues will be written to the log.
 
