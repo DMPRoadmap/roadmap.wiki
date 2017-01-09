@@ -22,7 +22,7 @@ We're developing machine-actionable DMP use cases!
 * Check out our traveling road show [slidedeck](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public)  
 * Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc.  
 * Comment on PIDs in DMPs [slides from PIDapalooza, 10 Nov](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)
-* Attend our workshop at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh (TBA)  
+* Stay tuned for outputs from [our workshop](http://www.dcc.ac.uk/sites/default/files/documents/IDCC17~/DMP-workshop-IDCC17.pdf) at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh  
 
 ### Timeline
 We're working with our codev process and UX team to provide an estimate soon...  
