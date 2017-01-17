@@ -19,6 +19,8 @@ If you don't see the issue listed then please create a new one. Please try to be
 
 Be sure to add labels to your issue to help us categorize and prioritize the work.
 
+Please note that the team has limited time and resources and so must prioritize the backlog of open issues and enhancement requests accordingly. 
+
 ### 3) Sharing your ideas and suggesting new features
 The DMP Roadmap team welcomes your ideas for new enhancements and/or ways that we can integrate our tool into other systems. Your idea does not necessarily have to be fulled formed in order for you to get started. You can simply add a new issue to our [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues) list and add the '_**suggestion**_' label to it to begin a conversation about your idea with the team. 
 
@@ -32,9 +34,20 @@ The DMP Roadmap team is always looking for help with translating the system to o
 **TODO: Add an explanation of how to help build translation files**
 
 ### 5) Code contributions
-The DMP Roadmap team is always interested in collaborating with other developers.
+The DMP Roadmap team is always interested in collaborating with other developers. If you are familiar with Ruby and the Rails framework and would like to help us work on our backlog of issues and enhancement requests, please follow the steps below to get involved. 
 
 ![How to contribute info-graphic](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
+
+1. If this is a new enhancement, please follow the instructions above for 'Sharing your ideas'
+2. Assuming we weren't able to prioritize your suggestion and you want to start working on it ... or you're interested in helping us address our backlog of open bugs. Create a fork the DMPRoadmap/roadmap repository.
+3. Clone your fork onto your local machine and follow the [installation instructions](https://github.com/DMPRoadmap/roadmap/wiki/Installation) to setup your environment
+4. Create a new branch for your new feature or bug fix (```> git checkout -b my-feature```)
+5. Make your changes, commit them and then push them up to Github
+6. Add the appropriate tests or adjust existing tests if necessary
+7. Create a pull request in GitHub from your branch to the 'contributions' branch of the DMPRoadmap/roadmap repository
+8. The project team will review your changes and provide feedback.
+
+Please see the [developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide) for further details on contributing to the project.
 
 ### 6) Documentation
 All of the documentation for the DMP Roadmap project can be found on our [Wiki](https://github.com/DMPRoadmap/roadmap/wiki). If you find that something is missing or if any of the documentation appears to be incorrect or out of date, please let us know. 
