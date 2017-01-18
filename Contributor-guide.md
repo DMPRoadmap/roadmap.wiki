@@ -3,17 +3,17 @@ The goal of the DMPRoadmap project is to provide the community with a reliable a
 
 These guidelines are an attempt to ensure that we are able to provide the community with a reliable system, stable APIs, a clear roadmap, and a predictable release schedule. 
 
+Table of contents:
+* [Github Workflow](#1-github-workflow)
+* [Pull Requests](#2-pull-requests)
+* [Testing Guidelines](#3-testing-guidelines)
+* [Coding Style/Guidelines](#4-coding-style)
+
+## GitHub Workflow
 A contribution consists of any work that is voluntarily submitted to the project. This includes bug fixes, enhancements and documentation that is intended as an improvement to the DMP Roadmap system.
 
 Any individual with a GitHub account may propose a Contribution by submitting a Pull Request (PR) to this project's '_**contributions**_' branch. The project team will evaluate each PR as time permits and communicate with the contributor via comments on the PR. We will not accept a contribution until it adheres to the guidelines outlined in this document. The team will then merge your contribution into the project and schedule it for the next upcoming release. 
 
-Table of contents:
-[Github Workflow](#1-github-workflow)
-[Pull Requests](#2-pull-requests)
-[Testing Guidelines](#3-testing-guidelines)
-[Coding Style/Guidelines](#4-coding-style)
-
-## GitHub Workflow
 ![GitHub Workflow ](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
 
 * When you are ready to begin work on an enhancement or bug fix:
