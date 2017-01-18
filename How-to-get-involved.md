@@ -41,7 +41,7 @@ The DMP Roadmap team is always interested in collaborating with other developers
 
 1. If you want to contribute a new enhancement, please follow the instructions above to [Share your ideas](#3-share-your-ideas-and-suggest-new-features).
 2. Assuming we weren't able to prioritize your suggestion and you want to start working on it ... or you're interested in helping us address our backlog of open bugs ... Create a fork for the DMPRoadmap/roadmap repository.
-3. Clone your fork onto your local machine and follow the [installation instructions].(https://github.com/DMPRoadmap/roadmap/wiki/Installation) to setup your environment.
+3. Clone your fork onto your local machine and follow the [installation instructions](https://github.com/DMPRoadmap/roadmap/wiki/Installation) to setup your environment.
 4. Create a new branch for your new feature or bug fix (```> git checkout -b my-feature```)
 5. Make your changes, commit them, and then push them up to Github.
 6. Add the appropriate tests or adjust existing tests if necessary.
