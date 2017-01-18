@@ -6,7 +6,7 @@ These guidelines are an attempt to ensure that we are able to provide the commun
 Table of contents:
 * [Github Workflow](#1-github-workflow)
 * [Pull Requests](#2-pull-requests)
-* [Testing Guidelines](#3-testing-guidelines)
+* [Testing Guidelines](#testing-guidelines)
 * [Coding Style/Guidelines](#4-coding-style)
 
 ## GitHub Workflow
