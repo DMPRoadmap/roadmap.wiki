@@ -1,4 +1,3 @@
-## How to contribute
 The DMP Roadmap project team is always eager to hear about new ideas for enhancing our shared system. We welcome any and all feedback and are interested in engaging with you to help us build the next generation of data management planning software.
 
 There are several ways for you to get involved:  
