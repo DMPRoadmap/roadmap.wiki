@@ -4,9 +4,9 @@ The DMP Roadmap project team is always eager to hear about new ideas for enhanci
 There are several ways for you to get involved: 
 
 ### 1) Follow us
-- Subscribe to our RSS feed to stay up to date on what the team is working on
+- Subscribe to our [RSS feed](https://blog.dmptool.org/category/roadmap-project/feed/) to stay up to date on what the team is working on
 - Sign up for our developer Listserv
-- Watch this project on GitHub to get updates when changes are made
+- Watch this project on GitHub to get updates when changes are made (click 'Watch' in the upper right hand corner of this page)
 
 ### 2) Reporting bugs/issues
 An easy and valuable way to help out is by simply letting us know about any issues you encounter while using the system. We always test any changes made to the system but, as with any piece of software, there will be the occasional bug that slips by our defenses. 
