@@ -4,10 +4,10 @@ The goal of the DMPRoadmap project is to provide the community with a reliable a
 These guidelines are an attempt to ensure that we are able to provide the community with a reliable system, stable APIs, a clear roadmap, and a predictable release schedule. 
 
 Table of contents:
-* [Github Workflow](#1-github-workflow)
-* [Pull Requests](#2-pull-requests)
+* [Github Workflow](#github-workflow)
+* [Pull Requests](#pull-requests)
 * [Testing Guidelines](#testing-guidelines)
-* [Coding Style/Guidelines](#4-coding-style)
+* [Coding Style/Guidelines](#coding-style)
 
 ## GitHub Workflow
 A contribution consists of any work that is voluntarily submitted to the project. This includes bug fixes, enhancements and documentation that is intended as an improvement to the DMP Roadmap system.
@@ -102,7 +102,7 @@ New controller/API endpoints should have tests within the test/routing_test.rb
 * You should use the I18n.t method to validate flash messaging rather than hard-coding messages in your tests
 * You should include assertions that test both success and failure conditions
 
-## Coding style/guidelines
+## Coding style
 We realize that every developer has their own style and we encourage a bit of individuality. However, we do impose some of the following rules to contributions to this project.
 
 * Always look through the existing code to make sure you are not reinventing something that has already been done
