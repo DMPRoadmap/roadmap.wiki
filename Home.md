@@ -12,6 +12,6 @@ The new platform will be separate from the services each of our teams runs on to
 ***
 ## [Development roadmap](Development-roadmap) ##
 
-## [Development process](Development-process) ##
+## [How to get involved](How-to-get-involved) ##
 
-## [Administration](Administration) ##
+## [Developer guide](Developer-guide) ##
