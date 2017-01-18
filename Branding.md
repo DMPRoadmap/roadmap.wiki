@@ -1,0 +1,1 @@
+Explain how branding works and how someone can customize their installation
