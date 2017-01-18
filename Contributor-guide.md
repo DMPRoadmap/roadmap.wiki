@@ -7,6 +7,12 @@ A contribution consists of any work that is voluntarily submitted to the project
 
 Any individual with a GitHub account may propose a Contribution by submitting a Pull Request (PR) to this project's '_**contributions**_' branch. The project team will evaluate each PR as time permits and communicate with the contributor via comments on the PR. We will not accept a contribution until it adheres to the guidelines outlined in this document. The team will then merge your contribution into the project and schedule it for the next upcoming release. 
 
+Table of contents:
+[Github Workflow](#1-github-workflow)
+[Pull Requests](#2-pull-requests)
+[Testing Guidelines](#3-testing-guidelines)
+[Coding Style/Guidelines](#4-coding-style)
+
 ## GitHub Workflow
 ![GitHub Workflow ](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
 
@@ -19,7 +25,9 @@ Any individual with a GitHub account may propose a Contribution by submitting a 
   * The project team will then review your PR and communicate with you to convey any additional changes that would ensure that your work adheres to our guidelines.
 
 ## Pull Requests
-Please use these checklists to help you prepare your Pull Request for submission.
+Please use these checklists to help you prepare your Pull Request for submission. 
+
+ALL Pull Requests MUST be made to the '_**contributions**_' branch!
 
 #### Checklist for changes to a database table and/or its corresponding model
 * Did you include the appropriate database migration? ```> rails g migration AddTwitterIdToUsers```
