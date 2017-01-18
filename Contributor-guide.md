@@ -7,7 +7,7 @@ A contribution consists of any work that is voluntarily submitted to the project
 
 Any individual with a GitHub account may propose a Contribution by submitting a Pull Request (PR) to this project's '_**contributions**_' branch. The project team will evaluate each PR as time permits and communicate with the contributor via comments on the PR. We will not accept a contribution until it adheres to the guidelines outlined in this document. The team will then merge your contribution into the project and schedule it for the next upcoming release. 
 
-## GitHub workflow
+## GitHub Workflow
 ![GitHub Workflow ](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
 
 * When you are ready to begin work on an enhancement or bug fix:
@@ -18,8 +18,43 @@ Any individual with a GitHub account may propose a Contribution by submitting a 
   * Then create a new Pull Request (PR) to this project's '_**contributions**_' branch in GitHub 
   * The project team will then review your PR and communicate with you to convey any additional changes that would ensure that your work adheres to our guidelines.
 
-## Testing
+## Pull Requests
+Please use these checklists to help you prepare your Pull Request for submission.
+
+#### Checklist for changes to a database table and/or its corresponding model
+* Did you include the appropriate database migration? ```> rails g migration AddTwitterIdToUsers```
+* Did you update/add the Unit tests?
+* Did your change require you to transform data? For example moving data from one field to another like moving users.organisation_id to a join table called users_organisations. If so, did you include a rake task to help others migrate their data over to the new model (along with instructions)?
+* Does the schema.rb include the changes?
+* Did you remember to update the seeds.rb file to reflect the change?
+
+#### Checklist for changes to a controller
+* Did you update/add the Functional tests?
+* Did you update/add the Routing tests (if applicable)?
+* Did you update the corresponding view(s)?
+* Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)?
+
+#### Checklist for changes to a view
+* Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)? 
+* Did you update the corresponding controller?
+* Did you manually test the change in multiple browsers?
+* Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the ones core system files. For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. 
+
+## Testing Guidelines
 First and foremost, all of the existing tests must pass before we accept your contribution. If your work has made a change to an object that results in failed tests then you should update those tests so that they are accurate. 
+
+To run the tests:
+```shell
+# Make sure that your test DB has all of the current database migrations:
+> rake db:migrate RAILS_ENV=test
+
+# To run all of the tests:
+> rake test
+# To run all of a specific type of tests:
+> rake test test/unit/
+# To run a specific test:
+> rake test test/unit/users_test.rb
+```
 
 If you are adding a new feature to the system you must build out the appropriate tests before we will accept your contribution. For example, if I add a new field to the User table that stores the user's Twitter id, I should update the test/unit/users_test.rb Unit test. If my contribution included changes to the User Profile page that allowed the user to enter this new Twitter id then I should update the test/functional/registrations_controller_test.rb Functional controller test.
 
@@ -31,7 +66,7 @@ The original DMP Roadmap codebase did not include a full suite of tests. The pro
 
 We do not currently have testing for the UI components. We plan to add tests for these in the near future using a headless browser like PhantomJS. We welcome any contributors who are willing to begin work in this area!
 
-Unit tests:
+#### Unit tests:
 * The model can be Created, Read/Loaded, Updated and Deleted (CRUD)
 * Required fields are required and that the model cannot be saved without those fields 
 * Any other validations are working as expected (e.g. email address is in the email format)
@@ -39,22 +74,22 @@ Unit tests:
 * All other functions that are defined within the model are tested 
 * You should update or create the corresponding fixtures for the model you are testing
 
-Functional Controller tests:
+#### Functional Controller tests:
 * The correct HTTP response was received (200 success, 302 redirect, 401 unauthorized, etc.)
 * The user was redirected to the correct page (if applicable)
 * All of the instance variables set within the controller were properly defined
 * All flash messaging is correct
 
-Integration tests:
+#### Integration tests:
 * Complex workflows that involve multiple pieces of the system should have an integration test. This can include interaction with gem dependencies or external services. For example email, login/logout, etc. 
 
-Helper/Service tests:
+#### Helper/Service tests:
 * Each method within the helper or service should be tested for both success and failure conditions
 
-Routing tests:
+#### Routing tests:
 New controller/API endpoints should have tests within the test/routing_test.rb 
 
-General Notes and Advice:
+#### General Notes and Advice:
 * You should use the Rails URL and Path helpers instead of hard-coding them in your tests. (e.g. edit_plans_path(@plan) instead of '/plans/123/edit'
 * You should use the I18n.t method to validate flash messaging rather than hard-coding messages in your tests
 * You should include assertions that test both success and failure conditions
@@ -63,6 +98,10 @@ General Notes and Advice:
 We realize that every developer has their own style and we encourage a bit of individuality. However, we do impose some of the following rules to contributions to this project.
 
 * Always look through the existing code to make sure you are not reinventing something that has already been done
+* Include database migrations when you are altering the database model. Use the following command to create a new migration and be specific about what it does in the name of the file
+```shell
+> rails g migration AddTwitterIdToUsers
+```
 * You do not need to comment every line of your code but we do expect to see inline comments explaining the intent of your if blocks and loops.
 * We do not want to see Tab characters. Tabs should be converted to a double space. If you are working on a file that has Tabs already, please convert them for us before making your Pull Request
 * If a line is going to go beyond 100 characters please break it out onto multiple lines. For example:
