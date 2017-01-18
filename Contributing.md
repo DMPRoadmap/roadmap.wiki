@@ -2,12 +2,12 @@
 The DMP Roadmap project team is always eager to hear about new ideas for enhancing our shared system. We welcome any and all feedback and are interested in engaging with you to help us build the next generation of data management planning software.
 
 There are several ways for you to get involved:  
-* [Follow us](#q-follow-us) 
-* [Report bugs/issues](#q-report-bugs/issues)
-* [Share your ideas and suggest new features](#q-share-your-ideas-and-suggest-new-features)
-* [Translations](#q-translations)
-* [Contribute code](#q-contribute-code)
-* [Improve documentation](#q-improve-documentation)
+* [Follow us](#1-follow-us) 
+* [Report bugs/issues](#2-report-bugs/issues)
+* [Share your ideas and suggest new features](#3-share-your-ideas-and-suggest-new-features)
+* [Translations](#4-translations)
+* [Contribute code](#5-contribute-code)
+* [Improve documentation](#6-improve-documentation)
 
 ### 1) Follow us
 - Subscribe to our [RSS feed](https://blog.dmptool.org/category/roadmap-project/feed/) to stay up to date on what the team is working on
