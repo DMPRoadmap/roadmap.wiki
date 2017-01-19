@@ -120,11 +120,3 @@ users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true},
 # to this long line that requires scrolling
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true}, {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
 ```
-* Method definitions should have a comment with a line separator like the example below that explains the purpose of the method and helps to create a visual separation within the code
-```ruby
-# My method does X
-# ---------------------------------------------
-def my_method
-
-end
-```
