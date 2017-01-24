@@ -8,8 +8,8 @@
 - [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
 - [ ] Shibboleth support through eduGain
 - [ ] Export template with guidance
-- [ ] Flag "test" plans
-- [ ] Public sharing option > Public DMPs library
+- [x] Flag "test" plans
+- [x] Public sharing option > Public DMPs library
 - [ ] A lifecycle to indicate the status of plans and allow institutional access to plans
 - [ ] Email notification system
 - [ ] Copy template option for creating new templates
