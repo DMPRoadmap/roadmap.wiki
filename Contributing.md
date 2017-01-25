@@ -105,7 +105,7 @@ New controller/API endpoints should have tests within the test/routing_test.rb
 ## Coding style
 We realize that every developer has their own style and we encourage a bit of individuality. However, we do impose some of the following rules to contributions to this project.
 
-* Always look through the existing code to make sure you are not reinventing something that has already been done
+* We quite like the principle of [DRY (Don't Repeat Yourself)](https://en.wikipedia.org/wiki/Don't_repeat_yourself) so please always look through the existing code to make sure you are not reinventing something that has already been done. Also clever bits of code or reuse of existing ones to avoid copying and pasting is always appreciated. 
 * Include database migrations when you are altering the database model. Use the following command to create a new migration and be specific about what it does in the name of the file
 ```shell
 > rails g migration AddTwitterIdToUsers
@@ -120,3 +120,6 @@ users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true},
 # to this long line that requires scrolling
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true}, {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
 ```
+* Please make sure your code is properly indented as this enhances readability.
+
+And, as a final suggestion, 
