@@ -116,7 +116,8 @@ We realize that every developer has their own style and we encourage a bit of in
 ```ruby
 # This is preferable 
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true},
-             {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
+         {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
+
 # to this long line that requires scrolling
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true}, {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
 ```
