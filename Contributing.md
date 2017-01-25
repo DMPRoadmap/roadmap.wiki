@@ -120,6 +120,4 @@ users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true},
 # to this long line that requires scrolling
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true}, {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
 ```
-* Please make sure your code is properly indented as this enhances readability.
-
-And, as a final suggestion, 
+* Finally, please make sure your code is properly indented as this enhances readability.
