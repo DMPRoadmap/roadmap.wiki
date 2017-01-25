@@ -46,7 +46,7 @@ ALL Pull Requests MUST be made to the '_**contributions**_' branch!
 * Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)? 
 * Did you update the corresponding controller?
 * Did you manually test the change in multiple browsers?
-* Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the ones core system files. For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. 
+* Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the core system files? For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. 
 
 ## Testing Guidelines
 First and foremost, all of the existing tests must pass before we accept your contribution. If your work has made a change to an object that results in failed tests then you should update those tests so that they are accurate. 
@@ -70,7 +70,7 @@ DMP Roadmap uses the Travis CI framework to verify that are tests are passing. W
 
 **Please Note:** We will not review your PR until the tests are passing and GitHub notes that there are no merge conflicts
 
-The original DMP Roadmap codebase did not include a full suite of tests. The project team team has been busy adding them in when we can but we still have a long way to go. The requirements mentioned above are in place for pieces of the system that already have tests. For example, if your work involves an enhancement to an existing controller that has no functional test in the current codebase, we do not expect you to write tests for the entire controller (although we would welcome the help!). In cases like this, we only ask that you write tests for the endpoints that you have updated.
+The original DMP Roadmap codebase did not include a full suite of tests. The project team has been busy adding them in when we can but we still have a long way to go. The requirements mentioned above are in place for pieces of the system that already have tests. For example, if your work involves an enhancement to an existing controller that has no functional test in the current codebase, we do not expect you to write tests for the entire controller (although we would welcome the help!). In cases like this, we only ask that you write tests for the endpoints that you have updated.
 
 We do not currently have testing for the UI components. We plan to add tests for these in the near future using a headless browser like PhantomJS. We welcome any contributors who are willing to begin work in this area!
 
