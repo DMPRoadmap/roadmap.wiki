@@ -46,7 +46,7 @@ ALL Pull Requests MUST be made to the '_**contributions**_' branch!
 * Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)? 
 * Did you update the corresponding controller?
 * Did you manually test the change in multiple browsers?
-* Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the core system files? For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. 
+* Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the core system files? For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. (See [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding) for more information)
 
 ## Testing Guidelines
 First and foremost, all of the existing tests must pass before we accept your contribution. If your work has made a change to an object that results in failed tests then you should update those tests so that they are accurate. 
