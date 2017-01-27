@@ -34,6 +34,7 @@ You may also find the following resources useful:
 >     > cp config/initializers/devise.rb.example config/initializers/devise.rb
 >     > cp config/initializers/recaptcha.rb.example config/initializers/recaptcha.rb
 >     > cp config/initializers/wicked_pdf.rb.example config/initializers/wicked_pdf.rb
+>     > cp config/locales/*.static.yml.example config/locales/*.static.yml
 
 * Create an environment variable for your instance's secret (as defined in config/secrets.yml). You should use the following command to generate secrets for each of your environments, storing the production one in the environment variable:
 
