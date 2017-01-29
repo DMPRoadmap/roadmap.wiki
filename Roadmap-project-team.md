@@ -4,6 +4,8 @@ Jimmy Angelakos, DMPonline Technical Lead / Service Operations Manager
 Ray Carrick, Developer (full-time for Roadmap)  
 Sam Rust, Developer (part-time for Roadmap)  
 Jose Lloret, Front-end Developer (part-time for Roadmap)
+Sam Rust, Developer (part-time for Roadmap)  
+Jose Lloret, Front-end Developer (part-time for Roadmap)
 Diana Sisu, DCC Customer Relations (assistance with DMPonline queries and testing) 
 
 ## UC3 team members ##
