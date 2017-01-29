@@ -45,6 +45,9 @@ https://ifca.unican.es/en-us
 
 ### Related projects/tools ###
 
+Data Stewardship wizard (ELIXIR DMP tool)
+http://dmp.fairdata.solutions
+
 RDM Organiser (Germany)
 http://rdmorganiser.github.io/en/
 
