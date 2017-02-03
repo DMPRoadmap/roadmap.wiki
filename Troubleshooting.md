@@ -37,5 +37,6 @@ Try the following to rebuild your test database:
 rake db:drop RAILS_ENV=test
 rake db:create RAILS_ENV=test
 rake db:schema:load RAILS_ENV=test
+rake test
 ```
 Do NOT forget to include the environment specification!!
