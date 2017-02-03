@@ -88,11 +88,3 @@ ___
 - Remove (or comment out) the 'omniauth-[provider]' gem in your Gemfile
 - Restart the rails server
 
-___
-## Troubleshooting
-The system provides some initialization logic to help you identify configuration issues. When you start the system a comparison will be made between the providers defined in the identifier_schemes and those registered in config/initializers/devise.rb. Any issues will be written to the log.
-
-- *ERROR* "Devise was not properly initialized! Please make sure you have defined the config/initializers/devise.rb initializer."
-- *WARN* "Detected an Omniauth provider, PROVIDER_NAME, in config/initializers/devise.rb but it is inactive in the identifier_schemes table!"
-- *INFO* "Detected an unsupported identifier_scheme, PROVIDER_NAME, in the DB, deactivating the entry - if this is a mistake add it to your config/initializers/devise.rb"
-- *INFO* "Detected a new Omniauth provider in config/initializers/devise.rb that is not defined in the DB - adding PROVIDER_NAME to the identifier_schemes table. The new provider will only be available in the user's profile page. To enable it for login, please update the DB accordingly."
