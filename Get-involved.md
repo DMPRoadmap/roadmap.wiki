@@ -37,7 +37,7 @@ The DMP Roadmap team is looking for help with translating the system to other la
 ### 5) Contribute code
 The DMP Roadmap team is always interested in collaborating with other developers. If you are familiar with Ruby and the Rails framework and would like to help us work on our backlog of issues and enhancement requests, please follow the steps below to get involved. 
 
-![How to contribute info-graphic](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
+[![How to contribute info-graphic](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)](https://raw.githubusercontent.com/DMPRoadmap/roadmap/master/public/github-contributor-infographic-final.png)
 
 1. If you want to contribute a new enhancement, please follow the instructions above to [Share your ideas](#3-share-your-ideas-and-suggest-new-features).
 2. Assuming we weren't able to prioritize your suggestion and you want to start working on it ... or you're interested in helping us address our backlog of open bugs ... Create a fork for the DMPRoadmap/roadmap repository.
