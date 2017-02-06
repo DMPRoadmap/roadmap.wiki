@@ -45,7 +45,7 @@ The DMP Roadmap team is always interested in collaborating with other developers
 4. Create a new branch for your new feature or bug fix (```> git checkout -b my-feature```)
 5. Make your changes, commit them, and then push them up to Github.
 6. Add the appropriate tests or adjust existing tests if necessary.
-7. Create a pull request in GitHub from your branch to the 'contributions' branch of the DMPRoadmap/roadmap repository.
+7. Create a pull request in GitHub from your branch to the ['contributions'](https://github.com/DMPRoadmap/roadmap/tree/contributions) branch of the [DMPRoadmap/roadmap](https://github.com/DMPRoadmap/roadmap) repository.
 8. The project team will review your changes and provide feedback.
 
 Please see the [developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide) for further details on contributing to the project.
