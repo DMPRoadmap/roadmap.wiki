@@ -2,7 +2,7 @@
 
 Welcome to the DMPRoadmap wiki!
 
-The Digital Curation Centre and UC3 team at the California Digital Library have developed and delivered tools for data management planning since the advent of open data policies. [DMPonline](https://dmponline.dcc.ac.uk/) (DCC-UK) and the [DMPTool](https://dmptool.org/) (CDL-US) are now established in our national contexts as _the_ resource for researchers seeking guidance in creating data management plans (DMPs). We've worked together from the outset to share experiences, but with the explosion of interest in both of our tools across the globe we're formalizing our partnership to codevelop and maintain a single open-source platform for DMPs. By working together we can extend our reach, keep costs down, and move best practices forward, allowing us to participate in a truly global open science ecosystem.   
+The Digital Curation Centre and UC3 team at the California Digital Library have developed and delivered tools for data management planning since the advent of open data policies. [DMPonline](https://dmponline.dcc.ac.uk/) (DCC-UK) and the [DMPTool](https://dmptool.org/) (CDL-US) are now established in our national contexts as _the_ resource for researchers seeking guidance in creating data management plans (DMPs). We've worked together from the outset to share experiences, but with the explosion of interest in both of our tools across the globe we're formalizing our partnership to co-develop and maintain a single open-source platform for DMPs. By working together we can extend our reach, keep costs down, and move best practices forward, allowing us to participate in a truly global open science ecosystem.   
 
 The new platform will be separate from the services each of our teams runs on top of it. Our shared goal: go live with a combined DMP Roadmap platform by Q2 2017. Future enhancements will focus on making DMPs machine-actionable so please continue sharing your use cases!
 * Track our progress via the [DMPonline blog](http://www.dcc.ac.uk/drupal/blog) and/or [DMPTool blog](https://blog.dmptool.org/)  
@@ -12,6 +12,6 @@ The new platform will be separate from the services each of our teams runs on to
 ***
 ## [Development roadmap](Development-roadmap) ##
 
-## [How to get involved](How-to-get-involved) ##
+## [How to get involved](get-involved) ##
 
 ## [Developer guide](Developer-guide) ##
