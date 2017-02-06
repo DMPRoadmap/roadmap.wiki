@@ -1,4 +1,4 @@
-Download PDF of themes from the [roadmap docs repo](https://github.com/DMPRoadmap/roadmap-docs/blob/master/DMP-themes-Jan2017.pdf)   
+PDF of themes available in the [roadmap docs repo](https://github.com/DMPRoadmap/roadmap-docs/blob/master/DMP-themes-Jan2017.pdf)   
 
 | **Theme** | **DCC & UC3 Guidance** |
 | --- | --- |
