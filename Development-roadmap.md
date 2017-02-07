@@ -27,3 +27,6 @@ We're developing machine-actionable DMP use cases!
 ### Timeline
 We're working with our codev process and UX team to provide an estimate soon...  
 Tentatively slated to demo the new system at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17)  
+
+### [Releases](Releases)
+Check back post-MVP for regular release notes 
