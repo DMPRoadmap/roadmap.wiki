@@ -14,9 +14,9 @@ These soft releases have been tested and are in a stable condition. They represe
 The team reserves the right to publish releases outside of the standard quarterly release window if necessary. 
 
 ## Table of Contents
-* [User Guide](https://github.com/DMPRoadmap/roadmap/wiki/User-Guide)
 * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
 * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
+* [Administration](Administration)
 * [Contributing](https://github.com/DMPRoadmap/roadmap/wiki/Contributing)
 * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
 * [Migrating from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPOnline_v4)
