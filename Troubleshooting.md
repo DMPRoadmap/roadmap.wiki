@@ -1,4 +1,6 @@
-## Installation - OSX:
+## Installation:
+
+#### Bundler fails on libv8
 
 ```
 An error occurred while installing libv8 (3.11.8.17), and Bundler cannot continue.
@@ -13,6 +15,28 @@ If you are installing on a system that already has v8 installed then you may nee
 >     > gem install libv8 -v '<<VERSION>>' -- --with-system-v8
 
 >     > bundle install
+
+#### Bundler fails on json
+
+Example:
+```
+An error occurred while installing pg (0.19.0), and Bundler cannot continue.
+Make sure that `gem install pg -v '0.19.0'` succeeds before bundling.
+```
+
+If running the suggested gem installation fails as well, you can try to have bundler update that specific gem.
+
+>      > bundle update pg
+
+#### Bundler fails on pg or mysql2
+
+**You must install the database you want to use before running bundler!**
+
+Follow the installation instructions for the database you prefer to use (note that you may need root access to install these dependencies on your server):
+[MySQL Installation](https://dev.mysql.com/doc/refman/5.7/en/installing.html)
+[PostgreSQL Installation](https://wiki.postgresql.org/wiki/Detailed_installation_guides)
+
+If Bundler fails on mysql2 but you're not using MySQL or it fails on pg and you're not using PostgreSQL, just comment out the corresponding gem in the Gemfile and then rerun bundler.
 
 ## Post Installation Issues
 
