@@ -39,10 +39,18 @@ Make sure that `gem install pg -v '0.19.0'` succeeds before bundling.
 **You must install the database you want to use before running bundler!**
 
 Follow the installation instructions for the database you prefer to use (note that you may need root access to install these dependencies on your server):
-[MySQL Installation](https://dev.mysql.com/doc/refman/5.7/en/installing.html)
-[PostgreSQL Installation](https://wiki.postgresql.org/wiki/Detailed_installation_guides)
+
+- [MySQL Installation](https://dev.mysql.com/doc/refman/5.7/en/installing.html)
+- [PostgreSQL Installation](https://wiki.postgresql.org/wiki/Detailed_installation_guides)
 
 If Bundler fails on mysql2 but you're not using MySQL or it fails on pg and you're not using PostgreSQL, just comment out the corresponding gem in the Gemfile and then rerun bundler.
+```ruby
+# ------------------------------------------------
+#    DATABASE/SERVER
+gem 'mysql2', '~> 0.3.18'
+# gem 'pg'
+gem 'flag_shih_tzu'  # Allows for bitfields in activereccord
+```
 
 ## Post Installation Issues
 
