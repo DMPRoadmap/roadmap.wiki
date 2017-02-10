@@ -46,7 +46,7 @@ You may also find the following resources useful:
 
 >     > bundle install
 
->     > rake db:migrate
+>     > rake db:schema:load
 
 >     > rake db:seed    (Unless you are migrating data from an old DMPOnline system)
 
