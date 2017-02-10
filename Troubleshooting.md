@@ -21,7 +21,7 @@ If you are installing on a system that already has v8 installed then you may nee
 Example:
 ```
 An error occurred while installing json (1.8.3), and Bundler cannot continue.
-Make sure that `gem install pg -v '1.8.3'` succeeds before bundling.
+Make sure that `gem install json -v '1.8.3'` succeeds before bundling.
 ```
 
 If running the suggested gem installation fails as well, you can try to have bundler update that specific gem.
