@@ -17,10 +17,10 @@ Any individual with a GitHub account may propose a Contribution by submitting a 
 ![GitHub Workflow ](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
 
 * When you are ready to begin work on an enhancement or bug fix:
-  * Fork the project (if you have not already) or rebase your fork so that it is up to date with the current repository's '_**master**_' branch
+  * Fork the project (if you have not already) or rebase your fork so that it is up to date with the current repository's '_**development**_' branch
   * Create a new branch in your fork. This will ensure that you are able to work at your own pace and continue to pull in any updates made to this project. For example: ```> git checkout -b fix-plan-creation-js```
   * Make your changes in the new branch
-  * When you have finished your work, make sure that your version of the '_**master**_' branch is still up to date with this project. Then merge your new branch into your '_**master**_' branch.
+  * When you have finished your work, make sure that your version of the '_**development**_' branch is still up to date with this project. Then merge your new branch into your '_**development**_' branch.
   * Then create a new Pull Request (PR) to this project's '_**contributions**_' branch in GitHub 
   * The project team will then review your PR and communicate with you to convey any additional changes that would ensure that your work adheres to our guidelines.
 
