@@ -3,6 +3,15 @@ The goal of the DMPRoadmap project is to provide the community with a reliable a
 
 These guidelines are an attempt to ensure that we are able to provide the community with a reliable system, stable APIs, a clear roadmap, and a predictable release schedule. 
 
+* If you would like to contribute to the project. Please follow these steps to submit a contribution:
+  * Comment on the Github issue (or create one if one does not exist) and let us know that you're working on it.
+  * Fork the project (if you have not already) or rebase your fork so that it is up to date with the current repository's '_**development**_' branch
+  * Create a new branch in your fork. This will ensure that you are able to work at your own pace and continue to pull in any updates made to this project.
+  * Make your changes in the new branch
+  * When you have finished your work, make sure that your version of the '_**development**_' branch is still up to date with this project. Then merge your new branch into your '_**development**_' branch.
+  * Then create a new Pull Request (PR) to this project's '_**contributions**_' branch in GitHub 
+  * The project team will then review your PR and communicate with you to convey any additional changes that would ensure that your work adheres to our guidelines.
+
 Table of contents:
 * [Github Workflow](#github-workflow)
 * [Pull Requests](#pull-requests)
@@ -15,14 +24,6 @@ A contribution consists of any work that is voluntarily submitted to the project
 Any individual with a GitHub account may propose a Contribution by submitting a Pull Request (PR) to this project's '_**contributions**_' branch. The project team will evaluate each PR as time permits and communicate with the contributor via comments on the PR. We will not accept a contribution until it adheres to the guidelines outlined in this document. If your contribution fits well with the development roadmap, the team will merge it into the project and schedule it for the next upcoming release. 
 
 ![GitHub Workflow ](https://github.com/DMPRoadmap/roadmap/blob/master/public/github-contributor-infographic-final.png)
-
-* When you are ready to begin work on an enhancement or bug fix:
-  * Fork the project (if you have not already) or rebase your fork so that it is up to date with the current repository's '_**development**_' branch
-  * Create a new branch in your fork. This will ensure that you are able to work at your own pace and continue to pull in any updates made to this project. For example: ```> git checkout -b fix-plan-creation-js```
-  * Make your changes in the new branch
-  * When you have finished your work, make sure that your version of the '_**development**_' branch is still up to date with this project. Then merge your new branch into your '_**development**_' branch.
-  * Then create a new Pull Request (PR) to this project's '_**contributions**_' branch in GitHub 
-  * The project team will then review your PR and communicate with you to convey any additional changes that would ensure that your work adheres to our guidelines.
 
 ## Pull Requests
 Please use these checklists to help you prepare your Pull Request for submission. 
