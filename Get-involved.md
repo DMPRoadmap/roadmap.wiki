@@ -31,6 +31,8 @@ Please check our [development roadmap](https://github.com/DMPRoadmap/roadmap/wik
 ### 4) Translations
 The DMP Roadmap team is looking for help with translating the system to other languages. Currently, we have translations for Canadian French (French translation in progress), Spanish, and German.
 
+We use the [ISO 639-1 standard codes](http://www.andiamo.co.uk/resources/iso-language-codes) for languages
+
 **TODO: Add an explanation of how to help build translation files**
 
 ### 5) Contribute code
