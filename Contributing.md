@@ -41,10 +41,10 @@ ALL Pull Requests MUST be made to the '_**contributions**_' branch!
 * Did you update/add the Functional tests?
 * Did you update/add the Routing tests (if applicable)?
 * Did you update the corresponding view(s)?
-* Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)?
+* Did you include any updates/additions to localisation text config/locales/pot file?
 
 #### Checklist for changes to a view
-* Did you include any updates/additions to localized text to the config/locales files? If so did you update all versions (e.g. fr, es, de, en-US, en_UK, etc.)? 
+* Did you include any updates/additions to localisation text config/locales/pot file?
 * Did you update the corresponding controller?
 * Did you manually test the change in multiple browsers?
 * Did your change require modifications to the CSS, JS or image files? If so did you include them in your branded file locations or in the core system files? For example: lib/assets/javascripts is the default javascript directory. app/assets/javascripts are specific to your local installation. (See [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding) for more information)
