@@ -15,7 +15,7 @@ The team reserves the right to publish releases outside of the standard quarterl
 
 ## Tracking Features and Development
 * [Milestones](https://github.com/DMPRoadmap/roadmap/milestones) are assigned to multiple issues to group work being done that is related.  Correlates to a feature.
-* [Issue tracker](https://github.com/DMPRoadmap/roadmap/issues) to define work being done, using labels and milestones to group issues together. 
+* [Issue tracker](https://github.com/DMPRoadmap/roadmap/issues) to define work at more granular level, using labels and milestones to group issues together. 
 * Use the [project board](https://github.com/DMPRoadmap/roadmap/projects) to track the work of issues currently being addressed.
 * Pull request for a feature can be tied to issues automatically with “fixes” notation
 * After work is complete, perform a tag/release.  
