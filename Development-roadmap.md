@@ -27,7 +27,8 @@ We're developing machine-actionable DMP use cases!
 * Next stop on the tour: RDA Plenary 9 in Barcelona, Active DMP IG session, 6 April 9:30-11:00 
 
 ### Timeline
-We're working with our codev process and UX team to provide an estimate soon...    
+DCC/DMPonline aims to be running the roadmap code by the end of Q1 2017.
+UC3/DMPTool will migrate after we've added all of the features from the [Roadmap to MVP](development-roadmap) list and completed user acceptance testing; estimated by the end of Q2 2017.   
 
 ### [Releases](Releases)
 Check back post-MVP for regular release notes 
