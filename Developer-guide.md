@@ -14,9 +14,9 @@ These soft releases have been tested and are in a stable condition. They represe
 The team reserves the right to publish releases outside of the standard quarterly release window if necessary. 
 
 ## Tracking Features and Development
-* [Milestones](https://github.com/DMPRoadmap/roadmap/milestones) are assigned to multiple issues to group work being done that is related.  Correlates to a feature.
-* [Issue tracker](https://github.com/DMPRoadmap/roadmap/issues) to define work at more granular level, using labels and milestones to group issues together. 
-* Use the [project board](https://github.com/DMPRoadmap/roadmap/projects) to track the work of issues currently being addressed.
+* [Milestones](https://github.com/DMPRoadmap/roadmap/milestones) are assigned to multiple issues to group work being done that is related.  Correlates to a feature.  
+* [Issue tracker](https://github.com/DMPRoadmap/roadmap/issues) to define work at a more granular level, using labels and milestones to categorize issues.  Issues are also used to report bugs and feature requests from users.
+* The [project board](https://github.com/DMPRoadmap/roadmap/projects) is used to organize and prioritize current development.
 * Pull request for a feature can be tied to issues automatically with “fixes” notation
 * After work is complete, perform a tag/release.  
 * [Release notes](https://github.com/DMPRoadmap/roadmap/releases) need to be created for each release 
