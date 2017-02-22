@@ -1,8 +1,8 @@
 ## Requirements
 Roadmap is a Ruby on Rails application that requires the following: 
-1. Ruby >= 2.0.0p247
-2. Rails >= 4.0
-3. MySql >= 5.0 OR Postgres >= ?
+* Ruby >= 2.0.0p247
+* Rails >= 4.0
+* MySql >= 5.0 OR Postgres >= ?
 
 Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: http://rubyonrails.org
 
