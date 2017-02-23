@@ -3,7 +3,7 @@ DMPTuuli (Finland)
 https://www.dmptuuli.fi/
 
 DMP Melbourne (Australia)
-https://dmpmelbourne.dcc.ac.uk/
+https://dmp.research.unimelb.edu.au/
 
 ### Local installations of DMPonline ###
 DMP Assistant (Canada)
