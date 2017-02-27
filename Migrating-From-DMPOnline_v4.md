@@ -1,5 +1,6 @@
 To perform upgrade & data migration from DMPOnline_v4, please follow these steps:
 
+* `git fetch`
 * `git checkout v0.1.9_old_schema`
 
     ```ruby
