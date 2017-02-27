@@ -17,6 +17,10 @@ The team reserves the right to publish releases outside of the standard quarterl
 * [Milestones](https://github.com/DMPRoadmap/roadmap/milestones) are assigned to multiple issues to group work being done that is related.  Correlates to a feature.  
 * [Issue tracker](https://github.com/DMPRoadmap/roadmap/issues) to define work at a more granular level, using labels and milestones to categorize issues.  Issues are also used to report bugs and feature requests from users.
 * The [project board](https://github.com/DMPRoadmap/roadmap/projects) is used to organize and prioritize current development.
+** Pending - These are the issues that we intend to work on within the current phase of development
+** In Progress - Developers have begun work on the issue
+** Code Review - Development work has been completed and the work is scheduled for a code review
+** Ready for Pull Request - The work has been reviewed and the item is scheduled to be a part of the next pull reuest to [DMPRoadmap/roadmap development branch] (https://github.com/DMPRoadmap/roadmap/tree/development)
 * Pull request for a feature can be tied to issues automatically with “fixes” notation
 * After work is complete, perform a tag/release.  
 * [Release notes](https://github.com/DMPRoadmap/roadmap/releases) need to be created for each release 
