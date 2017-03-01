@@ -18,12 +18,14 @@ The db/schema.rb file will change during each step of the migration process. You
 
     ```ruby
     rake db:migrate
+    git stash
     ```
 
 4. `git checkout v0.2.1_new_schema`
 
     ```ruby
     rake db:migrate
+    git stash
     ```
 
 5. [Optional] You can always upgrade to the latest development version by running:
