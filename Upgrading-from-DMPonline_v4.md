@@ -9,6 +9,7 @@ First of all, make copies of your instance's configuration files, especially `co
     rake db:migrate
     rake migrate:seed
     rake migrate:permissions
+    git stash
     ```
 
 3. `git checkout v0.2.0_transitional_schema`
