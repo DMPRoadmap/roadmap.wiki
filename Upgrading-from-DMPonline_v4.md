@@ -22,3 +22,10 @@ First of all, make copies of your instance's configuration files, especially `co
     ```ruby
     rake db:migrate
     ```
+
+5. [Optional] You can always upgrade to the latest development version by running:
+
+    `git checkout development`
+    ```ruby
+    rake db:migrate
+    ```
