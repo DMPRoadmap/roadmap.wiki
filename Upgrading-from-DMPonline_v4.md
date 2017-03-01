@@ -2,6 +2,8 @@ To perform upgrade & data migration from DMPonline_v4, please follow these steps
 
 First of all, make copies of your instance's configuration files, especially `config/branding.yml` and `config/initializers/devise.rb` and make sure these are present during all `db:migrate` steps.
 
+The db/schema.rb file will change during each step of the migration process. You should run `git stash` before moving on to the next step so that git does not prevent you from progressing.
+
 1. `git fetch --all`
 2. `git checkout v0.1.9_old_schema`
 
