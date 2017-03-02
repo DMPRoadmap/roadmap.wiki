@@ -4,6 +4,8 @@ First of all, make copies of your instance's configuration files, especially `co
 
 The db/schema.rb or Gemfile.lock files may change during each step of the migration process. You should run `git stash` after running each section's migration steps. This will allow you to move on to the next step.
 
+**It is also highly recommended that you make a backup of your existing database prior to the migration!**
+
 1. `git fetch --all`
 
    `git checkout v0.1.9_old_schema`
