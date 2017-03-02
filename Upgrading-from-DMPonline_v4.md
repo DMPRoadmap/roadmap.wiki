@@ -5,32 +5,38 @@ First of all, make copies of your instance's configuration files, especially `co
 The db/schema.rb or Gemfile.lock files may change during each step of the migration process. You should run `git stash` after running each section's migration steps. This will allow you to move on to the next step.
 
 1. `git fetch --all`
-2. `git checkout v0.1.9_old_schema`
+
+   `git checkout v0.1.9_old_schema`
 
     ```ruby
     rake db:migrate
     rake migrate:seed
     rake migrate:permissions
-    git stash
+    rake migrate:fix_languages
     ```
 
-3. `git checkout v0.2.0_transitional_schema`
+  `git stash`
+
+2. `git checkout v0.2.0_transitional_schema`
 
     ```ruby
     rake db:migrate
-    git stash
     ```
 
-4. `git checkout v0.2.1_new_schema`
+  `git stash`
+
+3. `git checkout v0.2.1_new_schema`
 
     ```ruby
     rake db:migrate
-    git stash
     ```
+
+  `git stash`
 
 5. [Optional] You can always upgrade to the latest development version by running:
 
-    `git checkout development`
+  `git checkout development`
+
     ```ruby
     rake db:migrate
     ```
