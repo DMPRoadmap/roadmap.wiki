@@ -2,7 +2,7 @@ To perform upgrade & data migration from DMPonline_v4, please follow these steps
 
 First of all, make copies of your instance's configuration files, especially `config/branding.yml` and `config/initializers/devise.rb` and make sure these are present during all `db:migrate` steps.
 
-It may be necessary for you to comment out either the `pg` or `mysql2` gems from within the Gemfile depending on which database you use.
+It may be necessary for you to comment out either the `pg` or `mysql2` gems from within the Gemfile depending on which database you use for each of the steps below. You may also need to run bundle install prior to executing each of the steps.
 
 The db/schema.rb or Gemfile.lock files may change during each step of the migration process. You should run `git stash` after running each section's migration steps. This will allow you to move on to the next step.
 
