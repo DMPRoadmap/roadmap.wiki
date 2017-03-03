@@ -10,6 +10,8 @@ The db/schema.rb or Gemfile.lock files may change during each step of the migrat
 
    `git checkout v0.1.9_old_schema`
 
+   `bundle install`
+
     ```ruby
     rake db:migrate
     rake migrate:seed
