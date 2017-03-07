@@ -27,8 +27,6 @@ If you have multiple database instances defined, you may want to specify the env
 
 2. `git checkout v0.2.0_transitional_schema`
 
-   `bundle install`
-
     ```ruby
     rake db:migrate
     ```
@@ -36,8 +34,6 @@ If you have multiple database instances defined, you may want to specify the env
    `git stash`
 
 3. `git checkout v0.2.1_new_schema`
-
-   `bundle install`
 
     ```ruby
     rake db:migrate
