@@ -33,6 +33,8 @@ If you have multiple database instances defined, you may want to specify the env
 
    `git stash`
 
+    _Be aware that this step may take a long time, depending on how many records you have._
+
 3. `git checkout v0.2.1_new_schema`
 
     ```ruby
