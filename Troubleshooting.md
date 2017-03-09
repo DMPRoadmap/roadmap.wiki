@@ -86,6 +86,19 @@ end
 ```
 ___
 
+#### When I run a rake or rails task it tells me I have a version conflict
+
+```shell
+rake aborted!
+Gem::LoadError: You have already activated rake 12.0.0, but your Gemfile requires rake 11.3.0. Prepending `bundle exec` to your command may solve this.
+/Users/name/Documents/workspace/roadmap/config/boot.rb:6:in `<top (required)>'
+/Users/name/Documents/workspace/roadmap/config/application.rb:1:in `<top (required)>'
+/Users/name/Documents/workspace/roadmap/Rakefile:5:in `<top (required)>'
+```
+Use the suggested advise and prepend your command with `bundle exec` (e.g. `bundle exec rake db:migrate`)
+
+___
+
 #### A lot of the tests are failing but I haven't made any changes to the code.
 
 This could be due to your test database (SQLite) being out of date. The test database uses the data in db/seeds.rb by default but those records will only be inserted if they do not already exist. So, if an update added/removed a field from a table you may not have data for it in your test database. 
