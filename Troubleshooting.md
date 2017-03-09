@@ -66,6 +66,26 @@ This happens when you have not created a copy of the devise.rb.example initializ
 
 ___
 
+#### Undefined public_key for Recaptcha
+```shell
+NoMethodError: undefined method `public_key=' for #<Recaptcha::Configuration:0x007fb1375b8930>
+/Users/briley/Documents/workspace/roadmap/config/initializers/recaptcha.rb:2:in `block in <top (required)>'
+/Users/briley/Documents/workspace/roadmap/config/initializers/recaptcha.rb:1:in `<top (required)>'
+/Users/briley/Documents/workspace/roadmap/config/environment.rb:9:in `<top (required)>'
+Tasks: TOP => db:migrate => environment
+```
+
+This can happen during the upgrade/migration process from DMPOnline4 to DMPRoadmap. The recaptcha initializer is present but the gem is out of date or not configured correctly. To bypass the issue and continue with the upgrade just comment out the 3 Recaptcha config lines in the config/initializers/recaptcha.rb:
+```ruby
+Recaptcha.configure do |config|
+#  config.public_key  = 'replace_this_with_your_public_key'
+#  config.private_key = 'replace_this_with_your_private_key'
+#  config.proxy = 'http://someproxy.com:port'
+end
+
+```
+___
+
 #### A lot of the tests are failing but I haven't made any changes to the code.
 
 This could be due to your test database (SQLite) being out of date. The test database uses the data in db/seeds.rb by default but those records will only be inserted if they do not already exist. So, if an update added/removed a field from a table you may not have data for it in your test database. 
