@@ -1,11 +1,9 @@
 Please follow these instructions to upgrade from the [DMPonline_v4](https://github.com/DigitalCurationCentre/DMPonline_v4) codebase. Once you have completed these steps you will be able to run the application directly from the `master` branch of this repository or via one of our packaged [releases](https://github.com/DMPRoadmap/roadmap/releases) (recommended).
 
 **Notes:**
-It may be necessary for you to comment out either the `pg` or `mysql2` gems from within the Gemfile depending on which database you use for each of the steps below. 
-
-The db/schema.rb or Gemfile.lock files may change during each step of the migration process. Running `git stash` after running each section's upgrade steps will allow you to move on to the next phase.
-
-If you have multiple database instances defined in your config/database.yml file, you will want to specify the environment in the rake commands below by appending the environment to the end of each rake task. (e.g. `rake db:migrate RAILS_ENV=development`)
+- It may be necessary for you to comment out either the `pg` or `mysql2` gems from within the Gemfile depending on which database you use for each of the steps below. 
+- The db/schema.rb or Gemfile.lock files may change during each step of the migration process. Running `git stash` after running each section's upgrade steps will allow you to move on to the next phase.
+- If you have multiple database instances defined in your config/database.yml file, you will want to specify the environment in the rake commands below by appending the environment to the end of each rake task. (e.g. `rake db:migrate RAILS_ENV=development`)
 
 ### Pre-upgrade:
 - Clone this repository
