@@ -1,52 +1,51 @@
-To perform upgrade & data migration from DMPonline_v4, please follow these steps:
+Please follow these instructions to upgrade from the [DMPonline_v4](https://github.com/DigitalCurationCentre/DMPonline_v4) codebase. Once you have completed these steps you will be able to run the application directly from the `master` branch of this repository or via one of our packaged [releases](https://github.com/DMPRoadmap/roadmap/releases) (recommended).
 
-First of all, make copies of your instance's configuration files, especially `config/branding.yml` and `config/initializers/devise.rb` and make sure these are present during all `db:migrate` steps.
-
+**Notes:**
 It may be necessary for you to comment out either the `pg` or `mysql2` gems from within the Gemfile depending on which database you use for each of the steps below. 
 
-The db/schema.rb or Gemfile.lock files may change during each step of the migration process. You should run `git stash` after running each section's migration steps. This will allow you to move on to the next step.
+The db/schema.rb or Gemfile.lock files may change during each step of the migration process. Running `git stash` after running each section's upgrade steps will allow you to move on to the next phase.
 
-If you have multiple database instances defined, you may want to specify the environment in the rake commands below. (e.g. rake db:migrate RAILS_ENV=development)
+If you have multiple database instances defined in your config/database.yml file, you will want to specify the environment in the rake commands below by appending the environment to the end of each rake task. (e.g. `rake db:migrate RAILS_ENV=development`)
 
-**It is also highly recommended that you make a backup of your existing database prior to performing this migration!**
+### Pre-upgrade:
+- Clone this repository
+- Copy in the config/database.yml from your current DMPOnline_v4 codebase into the new DMPRoadmap code
+- **Make a backup of your database(s)!** (e.g. for mysql perform a: `mysqldump --single-transaction --routines=0 --triggers=0 --no-create-db -h[hostname] -u[username] -p > tmp/[environment]_backup_[today].sql` or contact your database administrator for assistance)
 
-1. `git fetch --all`
+### Upgrade Step 1 
+Tasks: transition to Rails 4.2, new user permissions and seed new lookup tables
 
-   `git checkout v0.1.9_old_schema`
+- `git fetch --all`
+- `git checkout dmponline4_upgrade_step1`
+- Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
+- `bundle install`
+- `rake db:migrate`
+- `rake migrate:seed`
+- `rake migrate:permissions`
+- `rake migrate:data_integrity`
+- `git stash`
 
-   `bundle install`
+### Upgrade Step 2: 
+Tasks: transformation from dmptemplate-phase-version-section-question to template-phase-section-question and project-plan-section-answer to plan-answer table hierarchies
 
-    ```ruby
-    rake db:migrate
-    rake migrate:seed
-    rake migrate:permissions
-    rake migrate:fix_languages
-    ```
+- `git checkout dmponline4_upgrade_step2`
+- Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
+- `rake db:migrate` (can take over 10 minutes depending on size of your database)
+- `git stash`
 
-  `git stash`
+### Upgrade Step 3: 
+Tasks: cleanup of temporary structures used in transformation process
 
-2. `git checkout v0.2.0_transitional_schema`
+- `git checkout dmponline4_upgrade_step3`
+- Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
+- `rake db:migrate`
+- `git stash`
 
-    ```ruby
-    rake db:migrate
-    ```
+### Post-upgrade
 
-   `git stash`
+Once you have finished the upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
+- `git checkout master`
+- Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
+- `rake db:migrate`
 
-    _Be aware that this step may take a long time, depending on how many records you have._
 
-3. `git checkout v0.2.1_new_schema`
-
-    ```ruby
-    rake db:migrate
-    ```
-
-   `git stash`
-
-5. [Optional] You can always upgrade to the latest development version by running:
-
-  `git checkout development`
-
-    ```ruby
-    rake db:migrate
-    ```
