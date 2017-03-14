@@ -1,5 +1,3 @@
-# User Experience
-
 The California Digital Library’s User Experience group is working as part of the DMPRoadmap team to apply user-centered design thinking in the specification, layout, and evaluation of features in the new DMP platform.
 
 Below is a map of the UX priorities for the Spring/Summer, 2017 development phase.
