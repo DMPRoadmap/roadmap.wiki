@@ -20,12 +20,12 @@
 
 ### Future enhancements
 We're developing machine-actionable DMP use cases!  
-* Check out our ideas on machine-actionable DMPs as they evolve
+* Check out our ideas on machine-actionable DMPs as they evolve:
 [Making DMPs actionable and public](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public) and 
 [Active, actionable DMPs](https://www.slideshare.net/sjDCC/active-actionable-dmps) 
 * Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc.  
 * Comment on PIDs in DMPs [slides from PIDapalooza, 10 Nov](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)
-* Stay tuned for outputs from [our workshop](http://www.dcc.ac.uk/sites/default/files/documents/IDCC17~/DMP-workshop-IDCC17.pdf) at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh 
+* Stay tuned for outputs from [our workshop](http://www.dcc.ac.uk/events/workshops/postcard-future-tools-and-services-perfect-dmp-world) at [IDCC 2017](http://www.dcc.ac.uk/events/idcc17), 20-23 Feb in Edinburgh 
 * Next stop on the tour: RDA Plenary 9 in Barcelona, Active DMP IG session, 6 April 9:30-11:00 
 
 ### Timeline
