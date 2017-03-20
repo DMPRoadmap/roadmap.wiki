@@ -5,7 +5,7 @@
 - [x] APIs to create plans, extract guidance, and generate usage statistics
 - [x] More robust institutional branding
 - [x] Admin controls for assigning admin rights to others
-- [ ] Refactoring code for performance improvements
+- [x] Refactoring code for performance improvements
 - [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
 - [ ] Shibboleth support through eduGain
 - [ ] Export template with guidance
@@ -18,6 +18,8 @@
 - [ ] Copy plan option for creating new plans
 - [ ] Toggle switch for navigating between Plan area and Admin area
 - [ ] Support for reviewing plans
+
+Check out the [User experience](user-experience) page for more details on UX involvement in the project and MVP features. 
 
 ### Future enhancements
 We're developing machine-actionable DMP use cases!  
