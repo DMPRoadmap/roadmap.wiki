@@ -5,7 +5,7 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Feature        | UX Team            | Timeframe/Status  |
 | ------------- |:-------------:| -----:|
 | Registration to login workflow      | JK | Completed |
-| Admins ability to manage user roles/permissions      | RH      |   3/24 |
+| Admins ability to manage user roles/permissions      | RH      |   3/31 |
 | Create plan workflow | JK      |    4/3 |
 | Change table layouts used for form field layout      | JK      |   4/3 |
 | Assess edit field/combo box | JK      |    4/3 |
