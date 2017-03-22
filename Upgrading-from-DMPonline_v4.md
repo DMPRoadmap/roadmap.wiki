@@ -8,7 +8,7 @@ Please follow these instructions to upgrade from the [DMPonline_v4](https://gith
 ### Pre-upgrade:
 - Clone this repository
 - Copy in the config/database.yml from your current DMPOnline_v4 codebase into the new DMPRoadmap code
-- **Make a backup of your database(s)!** (e.g. for mysql perform a: `mysqldump --single-transaction --routines=0 --triggers=0 --no-create-db -h[hostname] -u[username] -p > tmp/[environment]_backup_[today].sql` or contact your database administrator for assistance)
+- **Make a backup of your database(s)!** (e.g. for mysql perform a: `mysqldump roadmap --single-transaction --routines=0 --triggers=0 --no-create-db -h[hostname] -u[username] -p > tmp/[environment]_backup_[today].sql` or contact your database administrator for assistance)
 
 ### Upgrade Step 1 
 Tasks: transition to Rails 4.2, new user permissions and seed new lookup tables
