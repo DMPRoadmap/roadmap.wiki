@@ -11,7 +11,6 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Assess edit field/combo box | JK      |    4/3 |
 | Update global nav      | RH      |   4/3 |
 | New rich text editor implementation | JK      |    4/17 |
-| Plan status change workflow      | JK      |   4/24 |
 | Manage plan visibility and public sharing | JK      |    4/24 |
 | Notification preferences under user profile      | JK      |   5/1 |
 | Incorporate super admin functionality | RH      |    5/1 |
