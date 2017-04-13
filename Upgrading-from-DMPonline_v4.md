@@ -45,6 +45,7 @@ Once you have finished the upgrade process you will need to switch to the `maste
 - `git checkout master`
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `rake db:migrate`
+- `rake migrate:fix_languages`
 - `cp config/branding_example.yml config/branding.yml`
 - Update the `config/branding.yml` file with your organization's information
 - Copy over the following files from your old DMPonline_v4 directory into the DMPRoadmap directory. If you do not have these files in your old DMPonline_v4 directory you can simply copy the examples provided.
