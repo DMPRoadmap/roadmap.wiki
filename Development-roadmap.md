@@ -16,12 +16,13 @@
 - [ ] Copy plan option for creating new plans
 - [ ] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
+- [ ] Provide institutional access to plans
 
 Check out the [User experience](user-experience) page for more details on UX involvement in the project and MVP features. 
 
 ### Future enhancements
 - Substance editor
-- A lifecycle to indicate the status of plans and allow institutional access to plans
+- A lifecycle to indicate the status of plans 
 
 We're developing machine-actionable DMP use cases!  
 * Read and comment on our white paper in RIO Journal: Simms S, Jones S, Mietchen D, Miksa T (2017) Machine-actionable data management plans (maDMPs). Research Ideas and Outcomes 3: e13086. https://doi.org/10.3897/rio.3.e13086
