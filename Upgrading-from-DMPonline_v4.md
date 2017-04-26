@@ -44,10 +44,10 @@ Tasks: cleanup of temporary structures used in transformation process
 Once you have finished the upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
 - `git checkout master`
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
-- `rake db:migrate`
-- `rake migrate:fix_languages`
 - `cp config/branding_example.yml config/branding.yml`
 - Update the `config/branding.yml` file with your organization's information
+- `rake db:migrate`
+- `rake migrate:fix_languages`
 - Copy over the following files from your old DMPonline_v4 directory into the DMPRoadmap directory. If you do not have these files in your old DMPonline_v4 directory you can simply copy the examples provided.
   - `config/secrets.yml`
   - `config/initializers/devise.rb`
