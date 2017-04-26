@@ -6,10 +6,10 @@ Address ongoing communications; getting and allocating resources as needed; over
 
 ### Members
 Amber Budden, DataONE  
-Brian Riley, California Digital Library (DMPTool Technical Lead)  
-Elise Dunham, University of Illinois Urbana-Champaign  
+Brian Riley, California Digital Library (DMPTool Technical Lead)    
 Jessica Warner, Smithsonian Institution  
 John Chodacki, California Digital Library (UC3 Director)  
+Joshua Finnell, Los Alamos National Laboratory
 Marisa Strong, California Digital Library (UC3 Technical Manager)  
 Michael Witt, Purdue University  
 Perry Willett, California Digital Library (Digital Preservation Service Manager)  
