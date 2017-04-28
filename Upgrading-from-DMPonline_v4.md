@@ -57,5 +57,9 @@ Once you have finished the upgrade process you will need to switch to the `maste
 
 
 ### Troubleshooting
-- If you receive an error message during migration about Recaptcha and an undefined method `site_key` just open your `config/initializers/recaptcha.rb` and comment out the lines. The older code base that we begin the migration from uses an older version of the Recaptcha gem that uses the `public_key` method. 
-Recpatcha does not need to be configured properly for the migration to succeed. You should then uncomment the lines after the migration has finished.
+- If you receive complaints about the rake version just prefix the command with `bundle exec`. This will ensure that the command uses the version of rake defined in the Gemfile.lock (e.g. `bundle exec rake db:migrate`)
+```shell
+Gem::LoadError: You have already activated rake 12.0.0, but your Gemfile requires rake 11.3.0. Prepending `bundle exec` to your command may solve this.
+```
+- If you receive an error message during migration about Recaptcha and an undefined method called `site_key`, you should open your `config/initializers/recaptcha.rb` and comment out the lines. 
+The older code base that we begin the migration from uses an old version of the Recaptcha gem that uses a `public_key` method. When you are done with the migration, reopen this file and uncomment the lines!
