@@ -15,6 +15,7 @@ Tasks: transition to Rails 4.2, new user permissions and seed new lookup tables
 
 - `git fetch --all`
 - `git checkout dmponline4_upgrade_step1`
+- `git pull origin dmponline4_upgrade_step1` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `bundle install`
 - `rake db:migrate`
@@ -27,6 +28,7 @@ Tasks: transition to Rails 4.2, new user permissions and seed new lookup tables
 Tasks: transformation from dmptemplate-phase-version-section-question to template-phase-section-question and project-plan-section-answer to plan-answer table hierarchies
 
 - `git checkout dmponline4_upgrade_step2`
+- `git pull origin dmponline4_upgrade_step2` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `rake db:migrate` (can take over 10 minutes depending on size of your database)
 - `git stash`
@@ -35,6 +37,7 @@ Tasks: transformation from dmptemplate-phase-version-section-question to templat
 Tasks: cleanup of temporary structures used in transformation process
 
 - `git checkout dmponline4_upgrade_step3`
+- `git pull origin dmponline4_upgrade_step3` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `rake db:migrate`
 - `git stash`
@@ -43,6 +46,7 @@ Tasks: cleanup of temporary structures used in transformation process
 
 Once you have finished the upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
 - `git checkout master`
+- `git pull origin master` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `cp config/branding_example.yml config/branding.yml`
 - Update the `config/branding.yml` file with your organization's information
