@@ -56,3 +56,6 @@ Once you have finished the upgrade process you will need to switch to the `maste
 - `rake migrate:fix_languages`
 
 
+### Troubleshooting
+- If you receive an error message during migration about Recaptcha and an undefined method `site_key` just open your `config/initializers/recaptcha.rb` and comment out the lines. The older code base that we begin the migration from uses an older version of the Recaptcha gem that uses the `public_key` method. 
+Recpatcha does not need to be configured properly for the migration to succeed. You should then uncomment the lines after the migration has finished.
