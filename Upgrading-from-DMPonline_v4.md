@@ -20,7 +20,7 @@ Tasks: transition to Rails 4.2, new user permissions and seed new lookup tables
 - `rake db:migrate`
 - `rake migrate:seed`
 - `rake migrate:permissions`
-- `rake migrate:data_integrity`
+- `rake migrate:data_integrity` WARNING: this step will replace invalid user email addresses with a temporary email address. If it does, it will record the invalid email and the user info in the `log/migration.log` file. Please review this log after running the script. You may need to contact the user or their organisational admin to get their correct email address. If this file is empty or missing that means that no invalid email addresses were found and all data migrated successfully.
 - `git stash`
 
 ### Upgrade Step 2: 
