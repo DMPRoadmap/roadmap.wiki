@@ -111,3 +111,11 @@ rake db:schema:load RAILS_ENV=test
 rake test
 ```
 Do NOT forget to include the environment specification!!
+
+___
+
+#### All of the Omniauth controller tests are failing
+```shell
+NoMethodError: undefined method `provider' for #<Hash:0x0000000bff0400>
+```
+This happens when you have a provider defined in the `identifier_schemes` table but they do not have an entry in your `config/initializers/devise.rb` file. Just add the appropriate omniauth config in that file and the issue should get resolved.
