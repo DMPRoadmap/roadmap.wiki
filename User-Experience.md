@@ -21,3 +21,4 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Update homepage and info page content | RH      |    5/31 |
 | Usability testing      | All      |   6/5 |
 | Accessibility re-testing | All      |    6/5 |
+| Table for organization's limited visibility DMPs | JK  |
