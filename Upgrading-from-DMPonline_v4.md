@@ -58,6 +58,7 @@ Once you have finished the upgrade process you will need to switch to the `maste
 - Update your `config/initializers/recaptcha.rb` file to match the layout in `config/initializers/recaptcha.rb.example`. The recaptcha gem has been updated and the attribute names have changed. If applicable.
 - `rake db:migrate`
 - `rake migrate:fix_languages`
+- `rake migrate:single_published_template`
 
 
 ### Troubleshooting
