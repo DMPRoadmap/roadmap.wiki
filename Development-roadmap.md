@@ -7,7 +7,7 @@
 - [x] Admin controls for assigning admin rights to others
 - [x] Refactoring code for performance improvements
 - [ ] Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts
-- [ ] Shibboleth support through eduGain
+- [x] Shibboleth support through eduGain
 - [ ] Export template with guidance
 - [ ] Flag "test" plans
 - [ ] Public sharing option > Public DMPs library
