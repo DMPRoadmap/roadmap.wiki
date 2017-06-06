@@ -13,7 +13,7 @@
 - [ ] Public sharing option > Public DMPs library
 - [ ] Email notification system
 - [ ] Copy template option for creating new templates
-- [ ] Copy plan option for creating new plans
+- [x] Copy plan option for creating new plans
 - [ ] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
 - [ ] Provide institutional access to plans
