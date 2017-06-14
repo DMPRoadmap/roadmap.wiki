@@ -2,7 +2,7 @@
 The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
 
 ## Table of Contents
-1. [Shared Headers](#shared_headers)
+1. [Shared Headers](#shared-headers)
 2. [Templates](#templates)
 3. [Guidance](#guidance)
 4. [Plans](#plans)
