@@ -12,6 +12,7 @@ The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  
 For all api calls, the following headers are expected:
  - “Authorization:Token token=<API_TOKEN>”
  - "Content-Type: application/json"
+
 In the first, the <API_TOKEN> is found on the 'edit profile' page, as mentioned above.  This is used to authenticate the user, and determine which API endpoints they have the ability to use.
 
 ## Templates
