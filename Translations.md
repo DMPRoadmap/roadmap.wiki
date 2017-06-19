@@ -10,7 +10,7 @@ The portal is based on the well-known [Pootle](http://pootle.translatehouse.org/
     ![Sign up as a new user screenshot](https://user-images.githubusercontent.com/18707439/27284341-242b9e2a-54f0-11e7-8aff-e05840e39c5e.png)
 
 
-2. Request to be added to the [DMPRoadmap translation project](https://translate.dcc.ac.uk/projects/roadmap/) via the [contact us form](https://translate.dcc.ac.uk/contact/) or by emailing the DMPRoadmap team.
+2. Request to be added to the [DMPRoadmap translation project](https://translate.dcc.ac.uk/projects/roadmap/) via the [contact us form](https://translate.dcc.ac.uk/contact/) or by emailing the DMPRoadmap team on dmponline@dcc.ac.uk.
 
 
 3. Navigate to [DMPRoadmap](https://translate.dcc.ac.uk/projects/roadmap/) in the Projects list or practise translating on the [Tutorial project](https://translate.dcc.ac.uk/projects/tutorial/) if you wish.
