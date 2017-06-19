@@ -30,5 +30,5 @@ The portal is based on the well-known [Pootle](http://pootle.translatehouse.org/
 
 Additional documentation on Pootle and detailed instructions can be found here: 
 - [Online translation editor](http://docs.translatehouse.org/projects/pootle/en/latest/features/index.html#online-translation-editor)
-- [Navigation and keyboard shortcuts]http://docs.translatehouse.org/projects/pootle/en/latest/features/shortcuts.html)
+- [Navigation and keyboard shortcuts](http://docs.translatehouse.org/projects/pootle/en/latest/features/shortcuts.html)
 - [Translation suggestions](http://docs.translatehouse.org/projects/pootle/en/latest/features/suggestions.html)
