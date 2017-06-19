@@ -39,6 +39,7 @@ Tasks: cleanup of temporary structures used in transformation process
 - `git checkout dmponline4_upgrade_step3`
 - `git pull origin dmponline4_upgrade_step3` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
+- `bundle install`
 - `rake db:migrate`
 - `git stash`
 
@@ -56,6 +57,7 @@ Once you have finished the upgrade process you will need to switch to the `maste
   - `config/initializers/recaptcha.rb`
   - `config/initializers/wicked_pdf.rb`
 - Update your `config/initializers/recaptcha.rb` file to match the layout in `config/initializers/recaptcha.rb.example`. The recaptcha gem has been updated and the attribute names have changed. If applicable.
+- `bundle install`
 - `rake db:migrate`
 - `rake migrate:fix_languages`
 - `rake migrate:single_published_template`
