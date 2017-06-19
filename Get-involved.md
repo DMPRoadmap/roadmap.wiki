@@ -29,11 +29,13 @@ Please check our [development roadmap](https://github.com/DMPRoadmap/roadmap/wik
 **Don't forget to use the 'suggestion' label when creating your issue!**
 
 ### 4) Translations
-The DMP Roadmap team is looking for help with translating the system to other languages. Currently, we have translations for Canadian French (French translation in progress), Spanish, and German.
+The DMP Roadmap team is looking for help with translating the system to other languages. Currently, we have translations for Canadian French (French translation in progress), Spanish, and German. We use the [ISO 639-1 standard codes](http://www.andiamo.co.uk/resources/iso-language-codes) for languages.
 
-We use the [ISO 639-1 standard codes](http://www.andiamo.co.uk/resources/iso-language-codes) for languages
+Anyone can contribute translations on our translation portal ([Translation portal instructions](https://github.com/DMPRoadmap/roadmap/wiki/Translations)):
 
-**TODO: Add an explanation of how to help build translation files**
+* https://translate.dcc.ac.uk/
+
+
 
 ### 5) Contribute code
 The DMP Roadmap team is always interested in collaborating with other developers. If you are familiar with Ruby and the Rails framework and would like to help us work on our backlog of issues and enhancement requests, please follow the steps below to get involved. 
