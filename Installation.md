@@ -53,7 +53,7 @@ You may also find the following resources useful:
 
     cp config/initializers/wicked_pdf.rb.example config/initializers/wicked_pdf.rb
 
-    cp config/locales/*.static.yml.example config/locales/*.static.yml
+    cp config/locales/*.yml.example config/locales/*.yml
     ```
 
 * Create an environment variable for your instance's secret (as defined in `config/secrets.yml`). You should use the following command to generate secrets for each of your environments, storing the production one in the environment variable:
