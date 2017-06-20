@@ -28,6 +28,12 @@ If running the suggested gem installation fails as well, you can try to have bun
 
 >      > bundle update pg
 
+If you run into Build Errors when installing gem json -v 1.8.3 on OSX(v10.12), make sure for the following are installed:
+
+*  xcode-select --install [active developer directory for Xcode and BSD tools] 
+*  brew install coreutils
+
+
 #### Bundler fails on pg or mysql2
 
 Example:
@@ -51,7 +57,6 @@ gem 'mysql2', '~> 0.3.18'
 # gem 'pg'
 gem 'flag_shih_tzu'  # Allows for bitfields in activereccord
 ```
-
 ## Post Installation Issues
 
 #### I installed the system and migrated my legacy DMPOnline data into the database but none of my users are able to login!
