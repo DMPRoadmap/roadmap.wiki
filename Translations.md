@@ -26,6 +26,10 @@ The portal is based on the well-known [Pootle](http://pootle.translatehouse.org/
 
     ![translation interface screenshot](https://user-images.githubusercontent.com/18707439/27285063-38c2bc26-54f3-11e7-968a-cf99dc2ffa21.png)
 
+### Tips 
+* You can scroll through all the translations using `CTRL+down` (or `CTRL+up`)
+* You can increase the number of translation lines on screen by going to _Settings_ -> _Translation_ -> _Number of Rows_
+
 ## Additional documentation
 
 Additional documentation on Pootle and detailed instructions can be found here: 
