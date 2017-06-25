@@ -16,7 +16,7 @@ Some institutions and funders (e.g. Cancer Research UK) have more than one templ
 
 Please note that the research organisation and funder boxes are dropdown fields. If you start to type an entry, this will open up the dropdown. Please select an entry from the list as typed responses will not be accepted and you may get an error that the plan can’t be created.
 
-Invalid entry
+![Invalid entry](https://drive.google.com/open?id=0B8mT8Dan3eZxdU9yNHlEUUl6NWc)
 
 ## Make guidance selections
 You can now adjust the guidance display as you are writing your plan. This allows you to search for more if there is not enough support, or lets you switch off guidance if it is too detailed. Guidance selections are made on the ‘Plan Details’ page.
