@@ -7,7 +7,7 @@ The DMP Roadmap uses several branches to manage development work and ensure that
 * _**any other branches**_: represent development work that is likely unstable
 
 ## Releases
-The DMP Roadmap team operates in a semi-agile manner and participates in a bi-weekly sprint cycle when possible. You can always see what we're working on in our current sprint by following our [current sprint project](https://github.com/DMPRoadmap/roadmap/projects/1). The team finalizes the work at the end of the sprint and merges it into the _**master**_ branch. 
+The DMP Roadmap team operates in a semi-agile manner and participates in a bi-weekly sprint cycle when possible. You can always see what we're working on in our current sprint by following our [current sprint project](https://github.com/DMPRoadmap/roadmap/projects/3). The team finalizes the work at the end of the sprint and merges it into the _**master**_ branch. 
 
 These soft releases have been tested and are in a stable condition. They represent a subset of updates that will be included in the next upcoming release. Each release is represented by a git tag and the specific bug fixes and enhancements addressed by the release will be outlined in the release notes.
 
