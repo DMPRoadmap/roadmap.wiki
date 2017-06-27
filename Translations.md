@@ -26,6 +26,10 @@ The portal is based on the well-known [Pootle](http://pootle.translatehouse.org/
 
     ![translation interface screenshot](https://user-images.githubusercontent.com/18707439/27285063-38c2bc26-54f3-11e7-968a-cf99dc2ffa21.png)
 
+6. Context may appear to the left of the string being translated to help you understand what it refers to:
+
+    ![Screenshot showing context](https://user-images.githubusercontent.com/18707439/27587465-69c72da8-5b3c-11e7-963d-99c10247ac6c.png)
+
 ### Tips 
 * You can scroll through all the translations using `CTRL+down` (or `CTRL+up`)
 * You can increase the number of translation lines on screen by going to _Settings_ -> _Translation_ -> _Number of Rows_
