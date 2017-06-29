@@ -27,6 +27,7 @@ The team reserves the right to publish releases outside of the standard quarterl
 * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
 * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
 * [Administration](Administration)
+* [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
 * [Contributing](https://github.com/DMPRoadmap/roadmap/wiki/Contributing)
 * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
 * [Migrating from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPOnline_v4)
