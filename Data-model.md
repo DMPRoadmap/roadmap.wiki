@@ -1,1 +1,1 @@
-![Data model](https://github.com/DMPRoadmap/roadmap/blob/development/doc/data_model.png)
+[[https://github.com/DMPRoadmap/roadmap/blob/development/doc/data_model.png]]
