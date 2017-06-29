@@ -1,0 +1,1 @@
+![Data model](https://github.com/DMPRoadmap/roadmap/blob/3340fcc6f84954a898963704e26964455790f774/doc/data_model.png)
