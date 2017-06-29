@@ -1,4 +1,0 @@
-- [Home](Home)
-- [About](About)
-- [Developer Guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
-- 
