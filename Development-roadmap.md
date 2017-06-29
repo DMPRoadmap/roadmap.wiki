@@ -1,5 +1,5 @@
 ###  Roadmap to MVP
-- [x] Migration to Rails v.4.2
+- [x] Migration to Rails v.4.2.7
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
 - [x] OAuth link for ORCID
 - [x] APIs to create plans, extract guidance, and generate usage statistics
