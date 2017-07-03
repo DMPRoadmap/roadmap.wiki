@@ -24,12 +24,11 @@ The team reserves the right to publish releases outside of the standard quarterl
 * [Release notes](https://github.com/DMPRoadmap/roadmap/releases) are created for each new release 
 
 ## Table of Contents
+* [Contributing code](https://github.com/DMPRoadmap/roadmap/wiki/Contributing-code)
+* [Docker / Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)* [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
 * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
-* [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
 * [Administration](Administration)
 * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
-* [Contributing](https://github.com/DMPRoadmap/roadmap/wiki/Contributing)
 * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
-* [Migrating from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPOnline_v4)
+* [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
 * [Migrating from DMPTool](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPTool)
-* [Docker / Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
