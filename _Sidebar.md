@@ -1,7 +1,7 @@
 * [DMPRoadmap Wiki home](https://github.com/DMPRoadmap/roadmap/wiki)
 * [About](https://github.com/DMPRoadmap/roadmap/wiki/About)
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
-* [Releases]()
+* [Releases](https://github.com/DMPRoadmap/roadmap/wiki/Releases)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
 * [Developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
     * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
