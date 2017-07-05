@@ -3,7 +3,7 @@
 * [About](https://github.com/DMPRoadmap/roadmap/wiki/About)
 * [User guide](https://github.com/DMPRoadmap/roadmap/wiki/User-guide)
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
-* [Releases](https://github.com/DMPRoadmap/roadmap/wiki/Releases)
+* [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
     * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
 * [Developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
