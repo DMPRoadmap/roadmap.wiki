@@ -34,7 +34,7 @@ We're developing machine-actionable DMP use cases!
 * Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc. 
 
 ### Timeline
-DCC/DMPonline/DMPTuuli is running the roadmap code!
+DCC/DMPonline/DMPTuuli is running the roadmap code!   
 UC3/DMPTool will migrate after we've added all of the features from the [Roadmap to MVP](development-roadmap) list and completed user acceptance testing; estimated by the end of August 2017.   
 
 ### [Releases](Releases)
