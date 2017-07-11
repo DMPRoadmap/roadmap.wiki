@@ -13,7 +13,7 @@
 - [x] Email notification system
 - [ ] Copy template option for creating new templates
 - [x] Copy plan option for creating new plans
-- [ ] Toggle switch for navigating between Plan area and Admin area
+- [x] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
 - [ ] Provide institutional access to plans
 
