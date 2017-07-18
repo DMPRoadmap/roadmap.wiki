@@ -11,7 +11,7 @@
 - [x] Flag "test" plans
 - [x] Public sharing option > Public DMPs library
 - [x] Email notification system
-- [ ] Copy template option for creating new templates
+- [x] Copy template option for creating new templates
 - [x] Copy plan option for creating new plans
 - [x] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
