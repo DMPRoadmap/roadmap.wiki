@@ -4,13 +4,14 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 
 | Feature        | UX Team            | Timeframe/Status  |
 | ------------- |:-------------:| -----:|
-| Registration to login workflow      | JK | Completed |
+| Registration to login workflow      | JK | In progress |
 | Admins ability to manage user roles/permissions      | RH      |   Completed |
 | Create plan workflow | JK      |    Completed |
 | Change table layouts used for form field layout      | JK      |   Completed |
 | Assess edit field/combo box | JK      |    Completed |
 | Update global nav      | RH      |   Completed |
 | New rich text editor implementation | JK      |    Deferred |
+| Updates to guidance display     | JK | In progress |
 | Manage plan status, visibility, and public sharing | JK      |    5/29 |
 | Notification preferences under user profile      | JK      |   Completed |
 | Recovery email address & password entry to edit      | JK      |   Lower priority still to do |
