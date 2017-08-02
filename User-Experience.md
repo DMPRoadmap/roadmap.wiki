@@ -14,7 +14,7 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Updates to guidance display     | JK | In progress |
 | Manage plan status, visibility, and public sharing | JK      |    Completed|
 | Notification preferences under user profile      | JK      |   Completed |
-| Recovery email address & password entry to edit      | JK      |   Lower priority still to do |
+| Recovery email address & password entry to edit      | JK      |   In progress |
 | Incorporate dashboard functionality | RH      |     |
 | Incorporate super admin functionality | RH      |     |
 | Assess "new template" layout     | RH      |    |
