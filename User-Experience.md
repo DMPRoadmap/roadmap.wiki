@@ -17,7 +17,6 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Recovery email address & password entry to edit      | JK      |   Completed |
 | Incorporate dashboard functionality | RH      |     |
 | Incorporate super admin functionality | RH      |     |
-| Assess "new template" layout     | RH      |    |
 | Institutional branding under admin area | RH      |     |
 | Assess color combinations for platform instances (DCC, CDL, Roadmap)      | RH      |   First draft |
 | Update homepage and info page content | RH      |     |
