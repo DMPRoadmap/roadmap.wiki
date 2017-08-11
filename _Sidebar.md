@@ -10,6 +10,7 @@
     * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
     * [Docker/Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
     * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
+    * [API documentation](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation)
     * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
     * [Administration](Administration)
     * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
