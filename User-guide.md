@@ -46,11 +46,11 @@ We plan to add notifications to alert you to changes and explain what questions 
 ## Add guidance or example answers to a funder question
 If you want to add guidance to a specific question, you can now do this directly when customising a funder template. Click to 'customise' or 'edit customisation' from the funder template table, and navigate to the relevant section. You will see a button to 'Add annotations' adjacent to every question.
 
-![Add annotations](https://github.com/DMPRoadmap/roadmap-docs/blob/master/dmponline-screenshots/org-page.PNG)
+![Add annotations](https://github.com/DMPRoadmap/roadmap-docs/blob/master/dmponline-screenshots/Add-annotations.PNG)
 
 Once you click to 'Add annotations' two new fields will appear: one to add guidance and one to add an example answer.
 
-![Add annotations 2](https://github.com/DMPRoadmap/roadmap-docs/blob/master/dmponline-screenshots/org-page.PNG)
+![Add annotations 2](https://github.com/DMPRoadmap/roadmap-docs/blob/master/dmponline-screenshots/Add-annotations-2.PNG)
 
 ## Edit organisation details
 Under the ‘Organisation details’ tab, you can add details about your university services. 
