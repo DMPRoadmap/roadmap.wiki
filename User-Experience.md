@@ -18,7 +18,6 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Incorporate dashboard functionality | RH      |     |
 | Incorporate super admin functionality | RH      |     |
 | Institutional branding under admin area | RH      |     |
-| Assess color combinations for platform instances (DCC, CDL, Roadmap)      | RH      |   First draft |
-| Usability testing      | All      |   7/31 |
-| Accessibility re-testing | All      |    7/31 |
+| Usability testing      | All      |   TBD |
+| Accessibility re-testing | All      |    TBD |
 | Table for organization's limited visibility DMPs | JK  |  Completed |
