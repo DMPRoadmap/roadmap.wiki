@@ -29,7 +29,7 @@ You may also find the following resources useful:
 
 ## Installation
 * Create your database 
-  * For MySQL: Select UTF-8 Unicode (`utf8`) encoding.
+  * For MySQL: Select UTF-8 Unicode (`utf8mb4`) encoding.
 
 * Fork the repository and then clone it onto your server
     ```bash
