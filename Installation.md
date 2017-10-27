@@ -43,6 +43,8 @@ You may also find the following resources useful:
     cp config/database_example.yml config/database.yml
 
     cp config/secrets_example.yml config/secrets.yml
+
+    cp config/branding_example.yml config/branding.yml
     ```
 
 * Make copies of the example gem initializer files and update the values for your installation
