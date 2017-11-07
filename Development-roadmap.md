@@ -7,7 +7,7 @@
 - [x] Admin controls for assigning admin rights to others
 - [x] Refactoring code for performance improvements
 - [x] Shibboleth support through eduGain
-- [ ] Export template with guidance 
+- [x] Export templates 
 - [x] Flag "test" plans
 - [x] Public sharing option > Public DMPs library
 - [x] Email notification system
