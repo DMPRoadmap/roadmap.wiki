@@ -11,13 +11,12 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Assess edit field/combo box | JK      |    Completed |
 | Update global nav      | RH      |   Completed |
 | New rich text editor implementation | JK      |    Deferred |
-| Updates to guidance display     | JK | In progress |
+| Updates to guidance display     | JK | Completed |
 | Manage plan status, visibility, and public sharing | JK      |    Completed|
 | Notification preferences under user profile      | JK      |   Completed |
 | Recovery email address & password entry to edit      | JK      |   Completed |
-| Incorporate dashboard functionality | RH      |     |
-| Incorporate super admin functionality | RH      |     |
-| Institutional branding under admin area | RH      |     |
+| Incorporate dashboard functionality | RH      |  Completed   |
+| Incorporate super admin functionality | RH      |  In progress   |
 | Usability testing      | All      |   TBD |
 | Accessibility re-testing | All      |    TBD |
 | Table for organization's limited visibility DMPs | JK  |  Completed |
