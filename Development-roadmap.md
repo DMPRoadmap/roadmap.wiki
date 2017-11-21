@@ -16,7 +16,7 @@
 - [x] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
 - [ ] Provide institutional access to plans
-- [ ] Support for admins to provide feedback on plans
+- [x] Support for admins to provide feedback on plans
 
 Check out the [User experience](user-experience) page for more details on UX involvement in the project and MVP features. 
 
