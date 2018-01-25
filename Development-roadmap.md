@@ -15,7 +15,7 @@
 - [x] Copy plan option for creating new plans
 - [x] Toggle switch for navigating between Plan area and Admin area
 - [ ] Usage information
-- [ ] Provide institutional access to plans
+- [x] Provide institutional access to plans
 - [x] Support for admins to provide feedback on plans
 
 Check out the [User experience](user-experience) page for more details on UX involvement in the project and MVP features. 
@@ -36,7 +36,7 @@ We're developing machine-actionable DMP use cases!
 
 ### Timeline
 DCC/DMPonline/DMPTuuli is running the roadmap code!   
-UC3/DMPTool will migrate after we've added all of the features from the [Roadmap to MVP](development-roadmap) list and completed user acceptance testing; estimated by the end of Jan 2018.   
+UC3/DMPTool will migrate after we've added all of the features from the [Roadmap to MVP](development-roadmap) list and completed user acceptance testing; estimated by the beginning of Mar 2018.   
 
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 Check back for regular release notes post-MVP.  
