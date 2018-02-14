@@ -6,6 +6,7 @@ Address ongoing communications; getting and allocating resources as needed; over
 
 ### Members
 Amber Budden, DataONE  
+Bethany Myers, University of California Los Angeles    
 Brian Riley, California Digital Library (DMPTool Technical Lead)    
 Jessica Warner, Smithsonian Institution  
 John Chodacki, California Digital Library (UC3 Director)  
@@ -18,6 +19,4 @@ Sarah Jones, Digital Curation Centre (DMPonline Service Manager)
 Sherry Lake, University of Virginia  
 Stephanie Simms, California Digital Library (DMPTool Service Manager)  
 Stephen Abrams, California Digital Library (UC3 Associate Director)  
-Tony Aponte, University of California Los Angeles  
-
 
