@@ -1,10 +1,8 @@
 ## DCC team members ##
-Sarah Jones, Senior Institutional Support Officer / DMPonline Product Manager  
+Sarah Jones, Associate Director / DMPonline Product Manager  
 Jimmy Angelakos, DMPonline Technical Lead / Service Operations Manager  
-Sam Rust, Developer (full-time for Roadmap)  
-Ray Carrick, Developer (part-time for Roadmap)  
-Jose Lloret, Developer (part-time for Roadmap)
-
+Sam Rust, Developer (part-time for Roadmap)  
+Jose Lloret, Developer (full-time for Roadmap)
 Diana Sisu, DCC Customer Relations (assistance with DMPonline queries and testing) 
 
 ## UC3 team members ##
