@@ -32,11 +32,11 @@ We're developing machine-actionable DMP use cases!
 [Active, actionable DMPs](https://www.slideshare.net/sjDCC/active-actionable-dmps)  
 [PIDs in DMPs](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)   
 [IDCC workshop materials](http://www.dcc.ac.uk/events/workshops/postcard-future-tools-and-services-perfect-dmp-world) 
-* Send us your ideas via [email](mailto:uc3@ucop.edu), [GitHub Issues](https://github.com/DMPRoadmap/roadmap/issues), etc. 
+* Visit [activedmps.org](http://activedmps.org/) to learn more and get involved 
 
 ### Timeline
 DCC/DMPonline/DMPTuuli is running the roadmap code!   
-UC3/DMPTool will migrate after we've added all of the features from the [Roadmap to MVP](development-roadmap) list and completed user acceptance testing; estimated by the beginning of Mar 2018.   
+UC3/DMPTool is also running the roadmap code (as of 27 Feb)!   
 
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
-Check back for regular release notes post-MVP.  
+MVP release notes forthcoming...  
