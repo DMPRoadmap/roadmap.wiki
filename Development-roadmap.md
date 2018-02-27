@@ -14,7 +14,7 @@
 - [x] Copy template option for creating new templates
 - [x] Copy plan option for creating new plans
 - [x] Toggle switch for navigating between Plan area and Admin area
-- [ ] Usage information
+- [x] Usage information
 - [x] Provide institutional access to plans
 - [x] Support for admins to provide feedback on plans
 
