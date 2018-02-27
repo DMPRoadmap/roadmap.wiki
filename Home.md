@@ -7,7 +7,7 @@ The Digital Curation Centre and UC3 team at the California Digital Library have 
 The new platform will be separate from the services each of our teams runs on top of it. Our shared goal: go live with a combined DMP Roadmap platform by Q1 2018. Future enhancements will focus on making DMPs machine-actionable so please continue sharing your use cases!
 * Track our progress via the [DMPonline blog](http://www.dcc.ac.uk/drupal/blog) and/or [DMPTool blog](https://blog.dmptool.org/)  
 * Join the developer community listserv: www.jiscmail.ac.uk/DMPONLINE-DEV 
-* Request an invitation to join the developer [#community Slack team](https://www.jiscmail.ac.uk/cgi-bin/webadmin?A2=dmponline-dev;2db3e510.1703)
+* Request an invitation to join the developer #community Slack team by emailing [DMPonline@dcc.ac.uk](mailto:DMPonline@dcc.ac.uk subject=Request%20to%20join%20the%20%23community%20Slack%20channel) with a note of the email addresses that should be added
 * Follow us on Twitter [@DMPonline](https://twitter.com/DMPonline), [@TheDMPTool](https://twitter.com/TheDMPTool)
 
 ***
