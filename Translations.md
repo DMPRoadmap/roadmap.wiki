@@ -18,3 +18,6 @@ Coming soon:
 To add a new language or update an existing translation you can follow one of two routes. The first is via an online web portal system called Pootle and the other is to manually update the app.po file directly. Please refer to the following sections for instructions:
 - [Translations through the Pootle web portal](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
 - [Translations made directly to the app.po files](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files)
+
+Several of the plugins/gem files used by the DMPRoadmap system still use the Rails i18n system for translations. These files must also be updated. 
+- [Translating DMPRoadmap plugins](github.com/DMPRoadmap/roadmap/wiki/Translating-plugins)
