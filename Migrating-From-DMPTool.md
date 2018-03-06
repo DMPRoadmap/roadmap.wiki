@@ -1,1 +1,0 @@
-Migration instructions scheduled for release in Q3 2017
