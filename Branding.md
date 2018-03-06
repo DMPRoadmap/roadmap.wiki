@@ -21,6 +21,8 @@ If you have a need to customize the codebase further you can approach your chang
 
 The direction you choose will largely be based on the complexity of the customization. In some situations you will have a mixture of both approaches. Whatever you do, be sure to document your changes carefully.
 
+**Always do your work in a separate branch from the standard master/development/contributions branches in the DMPRoadmap codebase**
+
 ### Creating a subdirectory for your changes and updating the core code to use your files instead of its own 
 
 Example: The DMPTool needed to change the layout of the Home page and the application's menu system.
@@ -46,3 +48,5 @@ The `app/views/layouts/application.html.erb` file was then updated to use our cu
 
 If you only need to make small changes to the codebase we recommend that you simply update the core file. For example the DMPTool 's user base is more familiar with the term 'Funder Requirements' than 'DMP Templates' so we directly updated the title of that page. 
 
+**Pros:** It is easier to implement this type of customization and easier for others to see your customization since it has been made to the original file(s)
+**Cons:** If your changes are complex it may become difficult to resolve conflicts with the DMPRoadmap codebase over time. Its easy to miss your customization being overridden by the latest DMPRoadmap code changes.
