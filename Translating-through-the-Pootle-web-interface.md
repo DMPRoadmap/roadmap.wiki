@@ -40,3 +40,7 @@ Additional documentation on Pootle and detailed instructions can be found here:
 - [Online translation editor](http://docs.translatehouse.org/projects/pootle/en/latest/features/index.html#online-translation-editor)
 - [Navigation and keyboard shortcuts](http://docs.translatehouse.org/projects/pootle/en/latest/features/shortcuts.html)
 - [Translation suggestions](http://docs.translatehouse.org/projects/pootle/en/latest/features/suggestions.html)
+
+## After you have finished translating:
+1. Contact the DMPRoadmap project team to let them know that the new translations are available.
+2. The DMPRoadmap team will then extract the updated translations from Pootle and commit the changes to the codebase
