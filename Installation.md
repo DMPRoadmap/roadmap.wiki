@@ -75,7 +75,14 @@ You may also find the following resources useful:
     ```
     _If you are migrating from a legacy DMPonline system follow [this guide instead](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-DMPonline_v4)._
 
-* Start the application
+* Install npm and webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)).
+    ```bash
+    cd lib/assets
+    npm install
+    npm run bundle
+    ```
+
+* Once webpack is running, open a second window/tab and start the application
     ```bash
     rails server
     ```
