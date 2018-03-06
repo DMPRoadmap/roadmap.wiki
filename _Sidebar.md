@@ -6,6 +6,8 @@
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
     * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
+        * [Via the online Pootle translation portal](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
+        * [Directly to app.po files](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files)
 * [Developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
     * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
     * [Docker/Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
