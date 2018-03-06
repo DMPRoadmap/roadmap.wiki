@@ -26,25 +26,23 @@ The direction you choose will largely be based on the complexity of the customiz
 Example: The DMPTool needed to change the layout of the Home page and the application's menu system.
 
 Since this type of customization made extensive changes to several of the application's views it made sense for us to create copies of those files. If any changes are made to the underlying DMPRoadmap code for these files we can manually update our copies if applicable. 
+```bash
+contents of app/views/
+  - dmptool/
+      - _footer.html.erb
+      - _header.html.erb
+  - _branding.html.erb
+  _ _footer.html.erb
+  - _header.html.erb
+  - application.html.erb
+```
+The `app/views/layouts/application.html.erb` file was then updated to use our customized versions of the header and footer. `<%= render partial: "layouts/dmptool/header" %>`
 
- 
-
-**Pros:** The custom code is isolated and would not be accidentally broken by a change in the core codebase. It makes it a bit easier to share your customization with other members of the community since the code is isolated.
+**Pros:** The custom code is isolated and would not be accidentally broken by a change in the core codebase. The only change we need to worry about when syncing up with the DMPRoadmap codebase are the lines in `application.html.erb` that point to our customized copies. It makes it a bit easier to share your customization with other members of the community since the code is isolated.
 
 **Cons:** When the underlying DMPRoadmap code changes you need to pay closer attention to the release notes to see if a change was made to one of the files you copied and if so you would need to manually update your customized copy.
 
 ### Directly changing/overriding the core codebase
 
+If you only need to make small changes to the codebase we recommend that you simply update the core file. For example the DMPTool 's user base is more familiar with the term 'Funder Requirements' than 'DMP Templates' so we directly updated the title of that page. 
 
-
-### Javascript Files
-- 
-
-All of the application's assets are stored in `lib/assets` and managed by Webpack. If you need to 
-
-To modify your installation:
-- **Stylesheets, Javascript files and Images** are stored in the lib/assets directory and managed by Webpack. We recommend that you  
-- **Views** the base application_controller.rb is designed to look inside the app/views/branded directory before looking in the standard controller directories. To override a view just place a copy of it in the branded folder and make your changes (be sure to retain the directory structure, for example app/views/branded/devise/registrations/new.html.erb instead of app/views/branded/new.html.erb)
-- **Application name** The application name and other common variables are stored in config/branding.yml
-
-The changes listed above are excluded from the Git repository by default, so there is no fear of accidentally submitting your changes back to this project.
