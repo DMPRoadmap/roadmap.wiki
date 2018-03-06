@@ -84,6 +84,7 @@ If Webpack is running, check your browser to determine what file(s) are missing 
     Rails.env.production? ? "#{name}-#{ASSET_FINGERPRINT}" : name
   end
 ```
+___
 
 #### Undefined public_key for Recaptcha
 ```shell
