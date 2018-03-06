@@ -71,6 +71,20 @@ This happens when you have not created a copy of the devise.rb.example initializ
 
 ___
 
+#### Some or all of the CSS/JS/Image files are missing when I view the site in my browser
+
+This typically occurs when Webpack has either not properly bundled your assets or there is an issue with the way it is bundling your assets. 
+- Make sure Webpack is running `npm run bundle` (or `npm run bundle -- -p` to daemonize Webpack)
+
+If Webpack is running, check your browser to determine what file(s) are missing and then look in the `public/` directory for those files. 
+- If the files exist in the directory, try restarting your rails server. It may not have refreshed and loaded the latest asset files
+- If the browser is looking for a fingerprinted asset (e.g. `images/246b1bb5382010260210d60f286d03c8.jpg`) but your `public/images` directory contains my_image.jpg instead or vice versa. Then there is a configuration issue with your application. By default the application only fingerprints assets in production. Refer to the `app/helpes/application_helper.rb` to see if you need to adjust this default configuration:
+```ruby
+  def fingerprinted_asset(name)
+    Rails.env.production? ? "#{name}-#{ASSET_FINGERPRINT}" : name
+  end
+```
+
 #### Undefined public_key for Recaptcha
 ```shell
 NoMethodError: undefined method `public_key=' for #<Recaptcha::Configuration:0x007fb1375b8930>
