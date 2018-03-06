@@ -22,7 +22,9 @@ To add a new language or update an existing translation you can follow one of tw
 Several of the plugins/gem files used by the DMPRoadmap system still use the Rails i18n system for translations. These files must also be updated. 
 - [Translating DMPRoadmap plugins](github.com/DMPRoadmap/roadmap/wiki/Translating-plugins)
 
-**Please note:** You should use the [ISO 639-1 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) when creating a new translation. If you need/want to create a country specific variation for one of the ISO 639 macro-languages you should use the ISO 3166 2 character alpha codes to designate the country/region. For example `en` is the ISO 639 code for English and `en-US` and `en-GB` are the variations for the United States and Great Britain. If you are uncertain which code to use, please contact the DMPRoadmap project team.
+## Standards 
+You should use the [ISO 639-1 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) when creating a new translation. If you need/want to create a country specific variation for one of the ISO 639 macro-languages you should use the [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1) 2 character alpha codes to designate the country/region. 
+For example `en` is the ISO 639 code for English and `en-US` and `en-GB` are the ISO 3166 country code specific variations for the United States and Great Britain. If you are uncertain which code to use, please contact the DMPRoadmap project team.
 
 ## Steps to activate/enable a new translation
 
