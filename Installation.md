@@ -3,6 +3,7 @@ Roadmap is a **Ruby on Rails** application that requires the following:
 * **Ruby** between `2.1.10` and `2.2.7` (`2.4.0+` to be tested soon)
 * **Rails** between `4.2.0` and `4.2.9` (`5.0.0+` to be tested soon)
 * **PostgreSQL** `>= 9.2` or **MySQL** / **MariaDB** `>= 5.5`
+* **Node.js** for management of assets (DMPRoadmap is no longer using the Rails assets pipeline) 
 
 Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: http://rubyonrails.org
 
