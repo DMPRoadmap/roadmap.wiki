@@ -38,13 +38,3 @@ msgstr "Partager la note"
 6. Add your language identifier to the 'db/seeds.rb' file so that it is available for new installations (optional)
 8. Commit your changes and push your branch back up to Github
 9. Submit a Pull Request back to this repository to get your translations integrated into the core codebase (See the [contributing code guide](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md) for more details
-
-## Steps to activate/enable a new translation
-
-The list of which translations are available to your users is controlled by the `languages` database table. To make a translation available to your users:
-1. Run the following rake task to add the language: `rake gettext:add_language[ja,日本語]`. If you want the translation to be the default for your application, provide an additional argument at the end of the command: `rake gettext:add_language[ja,日本語,1]`. This will make the new language the default. 
-
-To remove a translation:
-1. Run the following rake task: `rake gettext:remove_language[ja]`
-
-Note: If the app.po files are new or have been updated you should restart your application to ensure that the new copy is being used by the application.
