@@ -21,8 +21,12 @@ msgstr "No se ha indicado un valor obligatorio"
 * Do not remove any HTML you may see in the translatable text. For example, do not remove the HTML list tags `<ol>` and `<li>` found in `Steps to login:<ol><li>Click on the 'Sign in' link</li><li>Select the appropriate option</li></ol>`
 * Do not add your own HTML markup to translatable text unless the existing translation already contains HTML markup. Text containing HTML markup is handled differently, so the code needs to be changed to allow for HTML markup if it is not already setup to do so.
 
-**Remove the fuzzy comment:**
-* DMPRoadmap also makes use of an online translation tool call Pootle which, when downloaded and merged with the codebase, adds some markup to identify translations that it has suggested automatically (without user intervention). These suggested translations include an extra line: `#, fuzzy` which instructions the system to ignore the translation until it has been verified. If you see this in your app.po file, confirm/fix the translation and remove the `#, fuzzy` comment line.
+**Fuzzy and Obsolete translations:**
+New translations will be marked "fuzzy", search for this, translate the text and then remove the `#, fuzzy` line. If you do not remove the line the translation will be ignored. 
+
+Obsolete translations are marked with `~#`, they usually can be removed completely since they are no longer needed. Remove the entire section, the `~#` line and the `msgid` and `msgstr` that follow.
+ 
+Example of a new translation with the `#, fuzzy` comment:
 ```yaml
 #, fuzzy
 msgid " Share note"
