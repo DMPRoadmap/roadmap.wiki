@@ -13,19 +13,6 @@ msgid "A required setting has not been provided"
 msgstr "No se ha indicado un valor obligatorio"
 ```
 
-**Please keep a translation on a single line, do not break the translation across multiple lines!** 
-
-For example this Correct:
-```yaml
-msgstr "This is a multiple line translation.\nSpread across multiple lines\nThat works properly."
-```
-This is Invalid:
-```yaml
-msgstr "This is a multiple line translation."
-"Spread across multiple lines"
-"That works properly."
-```
-
 ### Notes on translating:
 **Placeholders:**
 * Do not translate any text contained in the `%{}` placeholders. They are associated with variables defined elsewhere in the system. For example `You are now a member of %{organization_name} organization` is replaced with the name of the user's organization at run time: `You are now a member of University of Somewhere organization`. 
