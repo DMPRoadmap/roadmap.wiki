@@ -14,6 +14,7 @@ msgstr "No se ha indicado un valor obligatorio"
 ```
 
 **Please keep a translation on a single line, do not break the translation across multiple lines!** 
+
 For example this Correct:
 ```yaml
 msgstr "This is a multiple line translation.\nSpread across multiple lines\nThat works properly."
