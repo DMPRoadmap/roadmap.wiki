@@ -61,6 +61,14 @@ Once you have finished the upgrade process you will need to switch to the `maste
 - `rake db:migrate`
 - `rake migrate:fix_languages`
 - `rake migrate:single_published_template`
+- `rake migrate:init_plan_visibility`
+- `rake migrate:plan_data_contacts:`
+- `rake migrate:move_orcids`
+- `rake migrate:move_shibs`
+- `rake upgrade:v0_3_3`
+- `rake upgrade:v1_0_0`
+- `rake initialize_data:rda_ques`
+
 
 
 ### Troubleshooting
