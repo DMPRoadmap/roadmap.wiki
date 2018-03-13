@@ -74,6 +74,8 @@ Once you have finished the data model upgrade process you will need to switch to
 - We have switched from using rails' asset pipeline to using npm and webpack, see [here](https://github.com/DMPRoadmap/roadmap/blob/development/lib/assets/README.md) for details.
 - We have also migrated our themes to a new set, see the [Themes wiki page](https://github.com/roadmap/wiki) for details on what changed and how to update your data
 
+### Theme migrations
+Read all about the DMPRoadmap new Themes and how to migrate them for your existing instance on the [Themes wiki page](https://github.com/DMPRoadmap/roadmap/wiki/Themes#migrating-from-dmponlinev4).
 
 ### Troubleshooting
 - If you receive complaints about the rake version just prefix the command with `bundle exec`. This will ensure that the command uses the version of rake defined in the Gemfile.lock (e.g. `bundle exec rake db:migrate`)
