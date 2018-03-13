@@ -43,10 +43,9 @@ Tasks: cleanup of temporary structures used in transformation process
 - `rake db:migrate`
 - `git stash`
 
-### Post-upgrade
-
-Once you have finished the upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
-- `git checkout master`
+### Upgrade Step 4: (up to v0.3.8)
+Once you have finished the data model upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
+- `git checkout tags/v0.3.8`
 - `git pull origin master` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `cp config/branding_example.yml config/branding.yml`
@@ -66,9 +65,13 @@ Once you have finished the upgrade process you will need to switch to the `maste
 - `rake migrate:move_orcids`
 - `rake migrate:move_shibs`
 - `rake upgrade:v0_3_3`
+
+### Upgrade to v1.0.0
+- `git checkout origin/master` 
 - `rake upgrade:v1_0_0`
 - `rake initialize_data:rda_ques`
-
+- We have switched from using rails' asset pipeline to using npm and webpack, see [here](https://github.com/DMPRoadmap/roadmap/blob/development/lib/assets/README.md) for details.
+- We have also migrated our themes to a new set, see the [Themes wiki page](https://github.com/roadmap/wiki) for details on what changed and how to update your data
 
 
 ### Troubleshooting
