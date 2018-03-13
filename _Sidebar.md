@@ -4,7 +4,7 @@
 * [User guide](https://github.com/DMPRoadmap/roadmap/wiki/User-guide)
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
-* [Themes](https://github.com/DMPRoadmap/roadmap/Themes)
+* [Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
     * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
         * [Through Pootle](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
