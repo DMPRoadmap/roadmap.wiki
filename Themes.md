@@ -1,3 +1,5 @@
+We consulted on the DMP themes last year and iterated these down from 29 to 14. You can see the revised list of themes and new joint DCC and UC3 guidance here. We have also done a mapping to explain how themes have been merged which you can find below. This will be useful when editing your guidance.
+
 PDF of themes available in the [roadmap docs repo](https://github.com/DMPRoadmap/roadmap-docs/blob/master/DMP-themes-Jan2017.pdf)   
 
 | **Theme** | **DCC & UC3 Guidance** |
