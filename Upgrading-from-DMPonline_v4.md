@@ -60,15 +60,15 @@ Once you have finished the data model upgrade process you will need to switch to
 - `rake db:migrate`
 - `rake migrate:fix_languages`
 - `rake migrate:single_published_template`
-- `rake migrate:init_plan_visibility`
-- `rake migrate:plan_data_contacts:`
-- `rake migrate:move_orcids`
-- `rake migrate:move_shibs`
-- `rake upgrade:v0_3_3`
+- `rake bugfix:v0_3_3`
 
 ### Upgrade to v1.0.0
 - `git checkout origin/master`
 - `rake db:migrate`
+- `rake migrate:init_plan_visibility`
+- `rake migrate:plan_data_contacts`
+- `rake migrate:move_orcids`
+- `rake migrate:move_shibs`
 - `rake upgrade:v1_0_0`
 - `rake initialize_data:rda_ques`
 - We have switched from using rails' asset pipeline to using npm and webpack, see [here](https://github.com/DMPRoadmap/roadmap/blob/development/lib/assets/README.md) for details.
