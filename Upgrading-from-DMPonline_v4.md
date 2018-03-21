@@ -46,7 +46,6 @@ Tasks: cleanup of temporary structures used in transformation process
 ### Upgrade Step 4: (up to v0.3.8)
 Once you have finished the data model upgrade process you will need to switch to the `master` branch and run through any further migrations that may have been introduced since January 2017.
 - `git checkout tags/v0.3.8`
-- `git pull origin master` This is not necessary if you have just cloned the repo
 - Comment out the `pg` or `mysql2` gem in the Gemfile if necessary
 - `cp config/branding_example.yml config/branding.yml`
 - Update the `config/branding.yml` file with your organization's information
