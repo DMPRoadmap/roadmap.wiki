@@ -63,6 +63,7 @@ Once you have finished the data model upgrade process you will need to switch to
 
 ### Upgrade to v1.0.0
 - `git checkout origin/master`
+- `bundle install`
 - `rake db:migrate`
 - `rake migrate:init_plan_visibility`
 - `rake migrate:plan_data_contacts`
