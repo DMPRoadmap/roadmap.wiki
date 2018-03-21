@@ -59,7 +59,7 @@ Once you have finished the data model upgrade process you will need to switch to
 - `rake db:migrate`
 - `rake migrate:fix_languages`
 - `rake migrate:single_published_template`
-- `rake migrate:v0_3_3`
+- `rake bugfix:v0_3_3`
 
 ### Upgrade to v1.0.0
 - `git checkout origin/master`
