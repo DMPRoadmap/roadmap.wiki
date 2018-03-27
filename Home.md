@@ -8,7 +8,7 @@ The new platform is separate from the services each of our teams runs on top of 
 * Track our progress via the [DMPonline blog](http://www.dcc.ac.uk/drupal/blog) and/or [DMPTool blog](https://blog.dmptool.org/)  
 * Join the user community listserv: https://www.jiscmail.ac.uk/DMPONLINE-USER-GROUP 
 * Request an invitation to join the developer #community Slack team by emailing [DMPonline@dcc.ac.uk](mailto:DMPonline@dcc.ac.uk) with a note of the email addresses that should be added
-* Follow us on Twitter [@DMPonline](https://twitter.com/DMPonline), [@TheDMPTool](https://twitter.com/TheDMPTool)
+* Follow us on Twitter [@DMPonline](https://twitter.com/DMPonline), [@TheDMPTool](https://twitter.com/TheDMPTool), [@ActiveDMPs](https://twitter.com/ActiveDMPs)
 
 ***
 ## [Development roadmap](Development-roadmap) ##
