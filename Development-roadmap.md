@@ -1,3 +1,5 @@
+### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
+
 ###  Roadmap to MVP
 - [x] Migration to Rails v.4.2.7
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
@@ -33,10 +35,5 @@ We're developing machine-actionable DMP use cases!
 [PIDs in DMPs](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)   
 [IDCC workshop materials](http://www.dcc.ac.uk/events/workshops/postcard-future-tools-and-services-perfect-dmp-world) 
 * Visit [activedmps.org](http://activedmps.org/) to learn more and get involved 
+  
 
-### Timeline
-DCC/DMPonline/DMPTuuli is running the roadmap code!   
-UC3/DMPTool is also running the roadmap code (as of 27 Feb)!   
-
-### [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
-MVP release notes forthcoming...  
