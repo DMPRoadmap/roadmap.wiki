@@ -1,7 +1,6 @@
 # Table of Contents
-* [DMPRoadmap Wiki home](https://github.com/DMPRoadmap/roadmap/wiki)
+* [Home](https://github.com/DMPRoadmap/roadmap/wiki)
 * [About](https://github.com/DMPRoadmap/roadmap/wiki/About)
-* [User guide](https://github.com/DMPRoadmap/roadmap/wiki/User-guide)
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
