@@ -1,6 +1,6 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
 
-###  Roadmap to MVP
+###  New features included in MVP (see release notes for more details)
 - [x] Migration to Rails v.4.2.7
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
 - [x] OAuth link for ORCID
