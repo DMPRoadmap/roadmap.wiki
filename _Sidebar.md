@@ -5,7 +5,7 @@
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
-    * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
+* [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
         * [Through Pootle](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
         * [Through app.po files](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files)
         * [Translating plugins](github.com/DMPRoadmap/roadmap/wiki/Translating-plugins)
