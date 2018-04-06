@@ -1,5 +1,7 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
 
+### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4): development resources focused here for the coming months
+
 ###  New features included in MVP (see release notes for more details)
 - [x] Migration to Rails v.4.2.7
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
