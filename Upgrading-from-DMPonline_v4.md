@@ -72,7 +72,7 @@ Once you have finished the data model upgrade process you will need to switch to
 - `rake upgrade:v1_0_0`
 - `rake initialize_data:rda_ques`
 - We have switched from using rails' asset pipeline to using npm and webpack, see [here](https://github.com/DMPRoadmap/roadmap/blob/development/lib/assets/README.md) for details.
-- We have also migrated our themes to a new set, see the [Themes wiki page](https://github.com/roadmap/wiki) for details on what changed and how to update your data
+- We have also migrated our themes to a new set, see the [Themes wiki page](https://github.com/DMPRoadmap/roadmap/wiki/Themes#theme-changes) for details on what changed and how to update your data
 
 ### Theme migrations
 Read all about the DMPRoadmap new Themes and how to migrate them for your existing instance on the [Themes wiki page](https://github.com/DMPRoadmap/roadmap/wiki/Themes#migrating-from-dmponlinev4).
