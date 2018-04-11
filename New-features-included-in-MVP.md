@@ -1,4 +1,4 @@
-###  New features included in MVP (see release notes for more details)
+See [v1.0.0 release notes](https://github.com/DMPRoadmap/roadmap/releases/tag/v1.0.0) for more details
 - [x] Migration to Rails v.4.2.7
 - [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
 - [x] OAuth link for ORCID
