@@ -1,5 +1,5 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
-
+[List of new features included in MVP](New-features-included-in-MVP)
 
 ### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
 development resources will be focused here for the coming months
