@@ -1,42 +1,22 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
 
-### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)    
+
+### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
 development resources will be focused here for the coming months
 
-###  New features included in MVP (see release notes for more details)
-- [x] Migration to Rails v.4.2.7
-- [x] Bring DMP Assistant’s internationalization upstream for multi-lingual support
-- [x] OAuth link for ORCID
-- [x] APIs to create plans, extract guidance, and generate usage statistics
-- [x] More robust institutional branding
-- [x] Admin controls for assigning admin rights to others
-- [x] Refactoring code for performance improvements
-- [x] Shibboleth support through eduGain
-- [x] Export templates 
-- [x] Flag "test" plans
-- [x] Public sharing option > Public DMPs library
-- [x] Email notification system
-- [x] Copy template option for creating new templates
-- [x] Copy plan option for creating new plans
-- [x] Toggle switch for navigating between Plan area and Admin area
-- [x] Usage information
-- [x] Provide institutional access to plans
-- [x] Support for admins to provide feedback on plans
-
-Check out the [User experience](user-experience) page for more details on UX involvement in the project and MVP features. 
+***
 
 ### Future enhancements
-- Substance editor
+- Implement Substance editor (to replace TinyMCE, refactor commenting)
 - A lifecycle to indicate the status of plans
-- Add the concept of locales so specific organizations, funders, and templates can be defined and filtered out for certain users/contexts 
+- Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
+    - autosaving info on this page   
+    - redesigning page layout so there is only one "Submit" button   
+    - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs    
 
-We're developing machine-actionable DMP use cases!  
-* Read and comment on our white paper in RIO Journal: Simms S, Jones S, Mietchen D, Miksa T (2017) Machine-actionable data management plans (maDMPs). Research Ideas and Outcomes 3: e13086. https://doi.org/10.3897/rio.3.e13086
-* Check out our ideas on machine-actionable DMPs as they evolve visually (i.e., in slide form):  
-[Making DMPs actionable and public](http://www.slideshare.net/StephanieSimms/making-dmps-actionable-and-public)  
-[Active, actionable DMPs](https://www.slideshare.net/sjDCC/active-actionable-dmps)  
-[PIDs in DMPs](http://www.slideshare.net/StephanieSimms/pids-in-dmps-spinning-tracks-with-syntax)   
-[IDCC workshop materials](http://www.dcc.ac.uk/events/workshops/postcard-future-tools-and-services-perfect-dmp-world) 
-* Visit [activedmps.org](http://activedmps.org/) to learn more and get involved 
+### We're developing machine-actionable DMP use cases!  
+* Visit [activedmps.org](https://activedmps.org/) to learn more and get involved 
+* Read and comment on our white paper in RIO Journal: Simms S, Jones S, Mietchen D, Miksa T (2017) Machine-actionable data management plans (maDMPs). Research Ideas and Outcomes 3: e13086. https://doi.org/10.3897/rio.3.e13086 
+
   
 
