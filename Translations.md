@@ -1,5 +1,8 @@
 ## Overview
 
+DMPRoadmap supports several languages. You can change your language setting via the menu bar on any screen:
+
+
 DMPRoadmap uses the FastGettext gem for managing internationalization. Several of the gems however continue to use the standard Rails I18n system so their specific translations files continue to reside in the `config/locales/` directory.
 
 FastGetText stores translations in the `config/locale` directory. This directory contains the master app.pot file and various subdirectories containing available translations. Those subdirectories each contain their own app.po file.
@@ -10,10 +13,6 @@ The current list of translations offered are:
 - en-US - English (United States)
 - es - Español
 - fr - Français
-
-Coming soon: 
-- ja - 日本語 
-- pt-BR - Português (Brasil)
 
 To add a new language or update an existing translation you can follow one of two routes. The first is via an online web portal system called Pootle and the other is to manually update the app.po file directly. Please refer to the following sections for instructions:
 - [Translations through the Pootle web portal](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
