@@ -1,44 +1,159 @@
 ## Overview
 
-DMPRoadmap uses the FastGettext gem for managing internationalization. Several of the gems however continue to use the standard Rails I18n system so their specific translations files continue to reside in the `config/locales/` directory.
+You can update or provide a new language translation by forking this repository, updating/adding the appropriate files and then submitting your work to us via a GitHub Pull Request.
 
-## How to translate
+### Step 1: Fork this repository
+You must have a Github account to share your translations with us. To create an account please visit the [Sign up](https://github.com/join) page.
 
-All translatable text will appear in you language's `config/locale/[language code]/app.po` file. Open this file and start translating. Be sure to leave the 'msgid' value as is and add your translation to the matching 'msgstr' entry. Here is a sample of entries in the 'es' translation file.
-```yaml
-msgid "A pertinent ID as determined by the funder and/or organisation."
-msgstr "El ID tal como lo determinó la institución u organismo financiador."
+Once you have signed up/logged in you can return to the [DMPRoadmap repository home page](https://github.com/DMPRoadmap/roadmap) and create a [Fork](https://help.github.com/articles/fork-a-repo/).
 
-msgid "A required setting has not been provided"
-msgstr "No se ha indicado un valor obligatorio"
+### Step 2: Pull the repository down to your machine
+If you would like to add a new language translation or update existing translations, you will need to pull down the code from your fork to your local machine. Make sure that you have '[git](https://git-scm.com/)' installed.
+
+For OSX and Linux users, open a terminal session and run the following commands:
+Where `[lanuage_code]` refers to the language you will be working with. If you have previously provided translations and want to simply update them this time you should run the following command
+
+If this is your first time pulling down the DMPRoadmap code:
+```shell
+> git clone https://github.com/[your fork]/roadmap.git
+> cd roadmap/
+> git checkout [language_code]
 ```
 
+If you already have the roadmap code on your machine, run the following from the `roadmap/` directory to pull down the latest updates. [Sync your fork](https://help.github.com/articles/fork-a-repo/) of the repository with the original DMPRoadmap repository and then run the following commands:
+```shell
+> git checkout master
+> git branch -D [language_code]   <-- Only run this if you've provided translations in the past
+> git checkout -b [language_code]
+```
+
+### Step 3: Update/Add the translations for your language
+
+All of the language translations are located in `config/locale/`. If you see a directory for your language then you may simply open the `app.po` file located in that directory. If your language is not present then you will need to add it. You can do that through the following commands:
+```shell
+> mkdir config/locale/[language_code]
+> cp config/locale/app.pot config/locale/[language_code]/app.po
+```
+
+#### Basic structure of a PO file
+
+The PO file contains some comments at the top that identify when the file was updated, who updated it, and what language it contains. Please be sure to update these when creating or updating the file.
+
+The PO file contains an entry for each translatable text entry in the code. Each entry consists of a key 'msgid' and a translation 'msgstr'. You should NOT ever change the 'msgid' values. The system uses these values to find your translation. 
+
+Each time we release a new version of the codebase we will run a script that updates all of the language 'app.po' files. When this happens it do one of 4 things. 
+1. **No change:** If the 'msgid' has not changed it will continue to use your translation
+2. **New entry:** If there is a new 'msgid' it will appear in the file with `#, fuzzy` above it and an empty 'msgstr'. 
+3. **Entry was removed:** If a 'msgid' was removed it will appear in the file with a `#` prefix (e.g. `#msgid` and `#msgstr`. 
+4. **An entry was changed:** If the 'msgid' was changed you will see the `#msgid` and `#msgstr` markup that contains your original translation. The new version of the 'msgid' will appear with the `#, fuzzy` markup above it and an empty 'msgstr'.
+
+For example: 
+```yaml
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the app package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: app 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2018-06-06 11:32:33-0700\n"           <-- Be sure to update the revision date
+"Last-Translator: john.doe@example.org\n"                <-- Provide us with your name/email 
+"Language-Team: Scottish Gaelic <LL@li.org>\n"           <-- Provide the name of the language here
+"Language: gd\n"                                         <-- Also note the language here
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid " (DCC-UK) and "                                   <-- GetText uses 'msgid' as a key. DO NOT change it!
+msgstr "(DCC-UK) agus"                                   <-- Your translations go in 'msgstr'
+
+msgid " (e.g. School/ Department) "
+msgstr " (me Sgoil / Roinn) "
+
+#, fuzzy                                                 <-- Indicates a new entry
+msgid " Customised By: "
+msgstr ""
+
+#msgid " Plan"                                           <-- '#' before the msgid/msgstr indicate an obsolete entry
+#msgstr " Plana"
+
+```
+
+#### Updating a new entry
+
+To update a new entry you will need to remove the 'fuzzy' comment. Then add you translation to the 'msgstr' portion.
+```yaml
+#, fuzzy                                                 <-- Remove this line
+msgid " Customised By: "
+msgstr ""                                                <-- Add your translation here
+```
+
+#### Removing an obsolete entry
+
+While not entirely necessary, it is good practice to clean out any obsolete entries from your file. To do so, simply delete both the '#msgid' and '#msgstr' lines
+```yaml
+#msgid " Plan"                                           <-- Remove this line
+#msgstr " Plana"                                         <-- Remove this line
+```
+
+#### Updating a changed entry
+
+When an entry changes, the old version is marked as obsolete and the new entry is marked with the `#, fuzzy` comment. You should copy your old version of the translation over and adjust it as necessary.
+```yaml
+#msgid "Your plan could not be updated."                 <-- Remove this line
+#msgstr "Cha b 'urrainn do phlana agad ùrachadh."        <-- Copy this entry to the new 'msgstr' below and then remove this line
+
+#, fuzzy
+msgid "Your plan could not be saved without a title."    
+msgstr "Cha b 'urrainn do phlana agad a bhith air a shàbhaladh gun tiotal."  <-- Update the copied entry
+```
+
+
 ### Notes on translating:
-**Placeholders:**
+
+#### Line separation
+Each 'msgid' and 'msgstr' combination should be separated by exactly one blank line (with no spaces in it). For example:
+```yaml
+
+msgid "First entry"
+msgstr "A 'chiad inntrigeadh"
+
+msgid "Second entry"
+msgstr "An dàrna inntrigeadh"
+
+msgid "Third entry"
+msgstr "An treas inntrigeadh"
+
+```
+
+#### Whitespace:
+If a 'msgid' starts or ends with whitespace, you should retain this in your translation. It is likely combined with another portion of text within the code. For example:
+```yaml
+#msgid "Plan "
+#msgstr "Plana "
+``
+'Plan ' in the example above may precede the name of the plan in the code and be represented as `Plan "My test plan"`. If you do not retain the whitespace the user would see `Plana"My test plan"`
+
+#### Placeholders:
 * Do not translate any text contained in the `%{}` placeholders. They are associated with variables defined elsewhere in the system. For example `You are now a member of %{organization_name} organization` is replaced with the name of the user's organization at run time: `You are now a member of University of Somewhere organization`. 
 
 **HTML markup**
 * Do not remove any HTML you may see in the translatable text. For example, do not remove the HTML list tags `<ol>` and `<li>` found in `Steps to login:<ol><li>Click on the 'Sign in' link</li><li>Select the appropriate option</li></ol>`
 * Do not add your own HTML markup to translatable text unless the existing translation already contains HTML markup. Text containing HTML markup is handled differently, so the code needs to be changed to allow for HTML markup if it is not already setup to do so.
 
-**Fuzzy and Obsolete translations:**
-New translations will be marked "fuzzy", search for this, translate the text and then remove the `#, fuzzy` line. If you do not remove the line the translation will be ignored. 
-
-Obsolete translations are marked with `~#`, they usually can be removed completely since they are no longer needed. Remove the entire section, the `~#` line and the `msgid` and `msgstr` that follow.
- 
-Example of a new translation with the `#, fuzzy` comment:
-```yaml
-#, fuzzy
-msgid " Share note"
-msgstr "Partager la note"
+### Step 4: Commit your changes and push them back up to your fork on Github
+```shell
+> git commit -a -m "Description of your changes (e.g. Added new Scottish Gaelic (gd) translations)"
+> git push origin [language_code]
 ```
 
-## Steps to translate:
-1. Fork this repository and create a new branch for your translations (e.g. ja-translations) `git branch -b ja-translations`
-2. Run the rake task to ensure that all of the most recent translatable text is identified `bundle exec rake gettext:find`
-3. Run the rake task to add your language if it does not already exist in 'config/locale/': `bundle exec rake gettext:add_language[ja]`. (Use the correct ISO-639 language code and include the regional identifier if necessary. For example 'en-US' instead of 'en')
-4. Update the .po file for your language (e.g. 'config/locale/ja/app.po')
-5. Update the translations for the application's plugins: [Translating plugins](github.com/DMPRoadmap/roadmap/wiki/Translating-plugins)
-6. Add your language identifier to the 'db/seeds.rb' file so that it is available for new installations (optional)
-8. Commit your changes and push your branch back up to Github `git commit -a -m "updated translations for ja"` and `git push origin ja-translations`
-9. Submit a Pull Request back to this repository to get your translations integrated into the core codebase. See the [Contributing code guide](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md) for details on how to submit a PR to DMPRoadmap
+### Step 5: Send us your translations
+Once you have finished your changes, follow the instructions on our [Contributions page](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md) to submit a PR for the team to review. 
+
+If any issues are found during the review process, we will contact you via GitHub's PR commenting feature and request any changes.
+
+Once your code has been accepted it will become a part of the next release.
