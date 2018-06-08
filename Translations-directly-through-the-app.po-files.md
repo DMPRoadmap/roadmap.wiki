@@ -145,13 +145,25 @@ If a 'msgid' starts or ends with whitespace, you should retain this in your tran
 * Do not remove any HTML you may see in the translatable text. For example, do not remove the HTML list tags `<ol>` and `<li>` found in `Steps to login:<ol><li>Click on the 'Sign in' link</li><li>Select the appropriate option</li></ol>`
 * Do not add your own HTML markup to translatable text unless the existing translation already contains HTML markup. Text containing HTML markup is handled differently, so the code needs to be changed to allow for HTML markup if it is not already setup to do so.
 
-### Step 4: Commit your changes and push them back up to your fork on Github
+### Step 4: Update the core Rails and Gem localization files
+You will also need to add/edit your language's core Rails YAML localization file as well as the corresponding Bootstrap, Contact_Us and Devise YAML files. 
+
+If your language does not exist, make a copy of the `en_GB` version and rename it with your language's code. For example: 
+```shell
+cp config/locales/en_GB.yml config/locales/gd.yml
+cp config/locales/bootstrap/en_GB.bootstrap.yml config/locales/bootstrap/gd.bootstrap.yml
+cp config/locales/contact_us/contact_us.en_GB.yml config/locales/contact_us/contact_us.gd.yml
+cp config/locales/devise/devise.en_GB.yml config/locales/devise/devise.gd.yml
+```
+Note that you do not need to provide translations for the Devise invitable files.
+
+### Step 5: Commit your changes and push them back up to your fork on Github
 ```shell
 > git commit -a -m "Description of your changes (e.g. Added new Scottish Gaelic (gd) translations)"
 > git push origin [language_code]
 ```
 
-### Step 5: Send us your translations
+### Step 6: Send us your translations
 Once you have finished your changes, follow the instructions on our [Contributions page](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md) to submit a PR for the team to review. 
 
 If any issues are found during the review process, we will contact you via GitHub's PR commenting feature and request any changes.
