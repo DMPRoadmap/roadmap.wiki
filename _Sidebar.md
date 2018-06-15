@@ -18,6 +18,6 @@
     * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
     * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
     * [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
-    * [Migrating from DMPTool](https://github.com/DMPRoadmap/roadmap/wiki/Coding Conventions)
+    * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
     * [OAuth Providers](https://github.com/DMPRoadmap/roadmap/wiki/OAuth-Providers)
     * [User Experience](https://github.com/DMPRoadmap/roadmap/wiki/User-Experience)
