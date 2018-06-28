@@ -38,11 +38,15 @@ Please also note that our current test coverage is not exhaustive. There are sti
 
 #### UI Tests
 
-##### View Tests
+Summary of our lack of UI tests coming soon ...
 
 ##### JS Tests
 
+Explanation of `npm test` and our very spotty coverage coming soon ...
+
 ### Ideal future environment
+
+The ideal scenario coming soon ...
 
 ### What you should do NOW when writing tests for this application
 
