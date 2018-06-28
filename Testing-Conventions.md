@@ -1,5 +1,3 @@
-#Testing Conventions
-
 ## Summary
 
 DMPRoadmap's test environment and standards are still evolving. The project started out with close to zero tests. The tests in the code today have been created over time by different developers and with changing approaches/methodologies. It is still not in an ideal situation and continues to grow along with the project.
@@ -34,10 +32,22 @@ failing.
     - Issues: Fixtures are the basic data structures used by MiniTest
   - A mixture of factory like functions for instantiating new objects
     - Reason: Test data should be instantiated when its needed! Each test should create only the records it needs for the given test.
-    - Issues: These are homegrown functions and not using a standard gem like FactoryGirl to help us manage mocks and data management
+    - Issues: These are homegrown functions and not using a standard gem like FactoryGirl to help us manage mocks and data management. There is also a mix of different types of these factory methods in use. We encourage the use of the ones prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
 
+Please also note that our current test coverage is not exhaustive. There are still a lot of functions and blocks out there that have no corresponding tests. If you happen to update one of those untested sections of code, please consider building out tests for it and submitting it along with your PR.
+
+#### UI Tests
+
+##### View Tests
+
+##### JS Tests
 
 ### Ideal future environment
 
+### What you should do NOW when writing tests for this application
 
-  
+If you have the time and inclination, then we encourage you to move us towards the ideal future mentioned above. We understand though that is not always realistic. So, what should you do in the short term?
+- Make use of the existing factory helpers that are prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
+- Use the `def setup` method in your test file to create any objects that will be used across all of your tests
+- Test both positive and negative outcomes
+- If you've updated a section of code and notice that it has no tests. Consider adding the test for us!
