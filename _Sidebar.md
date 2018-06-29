@@ -17,7 +17,7 @@
     * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
         * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
         * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
-        * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
+        * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing Conventions)
         * [OAuth Providers](https://github.com/DMPRoadmap/roadmap/wiki/OAuth-Providers)
     * [Docker/Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
     * [API documentation](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation)
