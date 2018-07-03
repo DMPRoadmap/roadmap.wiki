@@ -21,18 +21,18 @@ DMPRoadmap's test environment and standards are still evolving. The project star
 
 Our current framework consists of a few large issues. The first has to do with data and the second has to do with the engine. You can get a better understanding of these discrepancies by reviewing the [test_helper.rb](https://github.com/DMPRoadmap/roadmap/blob/master/test/test_helper.rb). In this file you will notice:
 - Engine:
-  - We are using MiniTest and it is not inherently an issue. The current trend in Rails applications is to use RSPec and FactoryGirl for testing though and it may prove to be beneficial to move in that direction to make tests easier to follow and create by external partners. We originally went with MiniTest due to its lightweight footprint. 
+  - We are using MiniTest and it is not inherently an issue. The current trend in Rails applications is to use RSPec and FactoryBot for testing though and it may prove to be beneficial to move in that direction to make tests easier to follow and create by external partners. We originally went with MiniTest due to its lightweight footprint. 
 - Data:
   - The `db/seeds.rb` file is loaded. 
     - Reason: This was initially done to prevent the need for having to maintain a separate `seeds.rb` file and a set of test records. 
-    - Issues: The data is loaded to the test database and persists beyond the duration of the tests. Its separate from the individual tests so its not always clear what data is available.
+    - Issues: The data is loaded to the test database and persists beyond the duration of the tests. Its separate from the individual tests so its not always clear what data is available.  Additionally, changes to this data due to tests persist as well
   - We commented out the use of fixtures.
     - Reason: Fixtures are inherently fragile due to the fact that they are loaded outside of ActiveRecord. This means that you could insert a user for example who has no email address. You might not discover this however until a `registration_controller.rb` test is run and you attempt to edit the user record which sends you a 302 status code. You would assume the controller was at fault when in fact it was the `user.valid?` method that was 
 failing.
     - Issues: Fixtures are the basic data structures used by MiniTest
   - A mixture of factory like functions for instantiating new objects
     - Reason: Test data should be instantiated when its needed! Each test should create only the records it needs for the given test.
-    - Issues: These are homegrown functions and not using a standard gem like FactoryGirl to help us manage mocks and data management. There is also a mix of different types of these factory methods in use. We encourage the use of the ones prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
+    - Issues: These are homegrown functions and not using a standard gem like FactoryBot to help us manage mocks and data management. There is also a mix of different types of these factory methods in use. We encourage the use of the ones prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
 
 Please also note that our current test coverage is not exhaustive. There are still a lot of functions and blocks out there that have no corresponding tests. If you happen to update one of those untested sections of code, please consider building out tests for it and submitting it along with your PR.
 
