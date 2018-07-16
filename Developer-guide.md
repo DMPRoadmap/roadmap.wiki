@@ -2,9 +2,8 @@
 The DMP Roadmap uses several branches to manage development work and ensure that the _**master**_ branch always represents a stable version of the system.
 
 * _**master**_: the latest stable version (not necessarily a marked release ... see [releases](#releases) below)
-* _**contributions**_: the latest contributions from external contributors. Bug fixes and enhancements in this branch have not yet been released. This branch may or may not be stable.
-* _**development**_: the latest bug fixes and enhancements that the project team is working on. These changes have not yet been released. This branch may or may not be stable.
-* _**any other branches**_: represent development work that is likely unstable
+* _**development**_: the latest bug fixes and enhancements. These changes have not yet been released. This branch may or may not be stable.
+* _**any other branches**_: represent bug fix and feature development that is not guaranteed to be stable
 
 ## Releases
 The DMP Roadmap team operates in a semi-agile manner and participates in a bi-weekly sprint cycle when possible. You can always see what we're working on in our current sprint by following our [current sprint project](https://github.com/DMPRoadmap/roadmap/projects/3). The team finalizes the work at the end of the sprint and merges it into the _**master**_ branch. 
