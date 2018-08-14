@@ -1,57 +1,113 @@
-## Summary
+# DMPRoadmap Testing Conventions
 
-DMPRoadmap's test environment and standards are still evolving. The project started out with close to zero tests. The tests in the code today have been created over time by different developers and with changing approaches/methodologies. It is still not in an ideal situation and continues to grow along with the project.
+This project started out with close to zero tests. Please help us improve our test coverage by ensuring that any new code you push is well-tested, and by adding additional tests where you see they are needed.
+
+## Running the tests
+
+We use [RSpec][rspec] for unit testing, and [RSpec][rspec] with [Capybara][capybara] for integration testing.
+
+You can run the entire Ruby test suite with the following command: 
+
+``` bash
+$ bundle exec rspec spec
+```
+
+(Using the bundle keyword helps to ensure we're using the rspec executable in the bundled [RSpec][rspec] version).
 
 ## Basic Guidelines
 
-* Tests MUST pass before a PR can be accepted and merged
-* All models should have unit tests defined
-  - You should test any functions that have been defined for both positive and negative outcomes 
-  - You should test model attribute validations
-  - You should test any callbacks: after_save, before_validation, etc.)
-  - You should test any scopes to ensure that they return the correct data
-* All controllers should have functional controller tests defined
-  - Controller tests should only verify: status codes, that the correct render or redirect happened and, in the case of create/update/destroy endpoints, that the underlying object was properly modified.
-  - You should include tests for failures as well: Unauthorized, invalid or missing params, etc.
-* All concerns, services and helpers should have tests defined
-  - These objects are more complex and often require that you instantiate other classes (e.g. You would need to instantiate the Paginable::PlansController in order to test the Paginable concern). You should focus your tests though as specifically as possible on the underlying concern/service/helper.
-  - You should test both positive and negative scenarios 
+- Tests MUST pass before a PR can be accepted and merged
+- Format your tests as recommended in the [Better Specs][better-specs] guide
+- Test any methods that have been defined for both positive and negative outcomes 
+- Test model associations (use [Shoulda][shoulda])
+- Test model attribute validations (use [Shoulda][shoulda])
+- Test model callbacks: `after_save`, `before_validation`, etc.
+- Test model scopes to ensure that they filter the correct data
+- Do not test private methods
+- Do not unit test controllers. These tests are normally difficult to maintain and rely heavily on stubbed data
+- Use [RSpec][rspec] feature specs for testing controllers with UI endpionts
+- Use [RSpec][rspec] request specs for testing controllers with JSON endpoints
+- Define one assertion per [RSpec][rspec] example (unless in feature specs)
 
-### Current testing environment
+## Factories, not fixtures
 
-Our current framework consists of a few large issues. The first has to do with data and the second has to do with the engine. You can get a better understanding of these discrepancies by reviewing the [test_helper.rb](https://github.com/DMPRoadmap/roadmap/blob/master/test/test_helper.rb). In this file you will notice:
-- Engine:
-  - We are using MiniTest and it is not inherently an issue. The current trend in Rails applications is to use RSPec and FactoryBot for testing though and it may prove to be beneficial to move in that direction to make tests easier to follow and create by external partners. We originally went with MiniTest due to its lightweight footprint. 
-- Data:
-  - The `db/seeds.rb` file is loaded. 
-    - Reason: This was initially done to prevent the need for having to maintain a separate `seeds.rb` file and a set of test records. 
-    - Issues: The data is loaded to the test database and persists beyond the duration of the tests. Its separate from the individual tests so its not always clear what data is available.  Additionally, changes to this data due to tests persist as well
-  - We commented out the use of fixtures.
-    - Reason: Fixtures are inherently fragile due to the fact that they are loaded outside of ActiveRecord. This means that you could insert a user for example who has no email address. You might not discover this however until a `registration_controller.rb` test is run and you attempt to edit the user record which sends you a 302 status code. You would assume the controller was at fault when in fact it was the `user.valid?` method that was 
-failing.
-    - Issues: Fixtures are the basic data structures used by MiniTest
-  - A mixture of factory like functions for instantiating new objects
-    - Reason: Test data should be instantiated when its needed! Each test should create only the records it needs for the given test.
-    - Issues: These are homegrown functions and not using a standard gem like FactoryBot to help us manage mocks and data management. There is also a mix of different types of these factory methods in use. We encourage the use of the ones prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
+This test suite relies on [Factories][factory-bot], not fixtures. This is preferrable, since fixtures are inserted to the database without running ActiveRecord validations and checks. Factories allow us to run each test on a unique record, whereas fixtures give us only a small set of pre-defined test objects. This allows us to catch more potential bugs.
 
-Please also note that our current test coverage is not exhaustive. There are still a lot of functions and blocks out there that have no corresponding tests. If you happen to update one of those untested sections of code, please consider building out tests for it and submitting it along with your PR.
+To learn more about how to use Factories, please read the [Getting Started guide](https://www.rubydoc.info/gems/factory_bot/file/GETTING_STARTED.md)
 
-#### UI Tests
+## Fake it when you make it
 
-Summary of our lack of UI tests coming soon ...
+Use the [Faker][faker] gem to generate dummy data for testing.
 
-##### JS Tests
+**Bad**
+
+``` ruby
+@user = User.new(email: 'foo.bar@example.com')
+expect(@user).to be_valid
+```
+
+**Good**
+
+``` ruby
+@user = User.new(email: Faker::Internet.email)
+expect(@user).to be_valid
+```
+
+## Headless Chrome
+
+Running the feature specs requires [Headless Chrome][headless-chrome]. 
+
+You can check you have the minimum requireqments by running the following bash shell command:
+
+``` bash
+chromedriver --version
+```
+
+This should be at least `ChromeDriver 2.41.578706 (5f725d1b4f0a4acbf5259df887244095596231db)`
+
+To update your ChromeDriver version, use: 
+
+``` bash
+chromedriver-update
+```
+
+## Coverage
+
+The test suite has SimpleCov installed. This should be used to monitor the quality of code as we progress. We are aiming for a healthy minimum coverage level of  80% to ensure the quality of the code is preserved over time.
+
+## UI Tests
+
+UI tests are written in [RSpec][rspec] using the [Capyabra][capybara] gem. Tests are run using [Selenium][selenium] with [Headless Chrome][headless-chrome].
+
+
+### UI Tests With JS 
+
+**NOTE:** Ensure the `:js` flag is used in any feature Specs that rely on Javascript to run. For performance, we run feature specs in a lighter driver unless Javascript testing is required. To run a given test in Capybara with Selenium **you must explicitly specify the js flag**.
+
+Example:
+
+``` ruby
+require "rails_helper"
+describe "Account creation", type: :feature do 
+  scenario "User creates an account", :js do # <= see the :js flag here?
+    # Run tests that require Javascript in the browser.
+  end
+end
+
+```
+
+## JS Tests
 
 Explanation of `npm test` and our very spotty coverage coming soon ...
 
-### Ideal future environment
 
-The ideal scenario coming soon ...
+---
 
-### What you should do NOW when writing tests for this application
-
-If you have the time and inclination, then we encourage you to move us towards the ideal future mentioned above. We understand though that is not always realistic. So, what should you do in the short term?
-- Make use of the existing factory helpers that are prefixed with `init_` (e.g. `def init_researcher(org, **props)`) which allow you to passing in a hash of attribute values that you can use to overwrite the defaults for any of the model's attributes.
-- Use the `def setup` method in your test file to create any objects that will be used across all of your tests
-- Test both positive and negative outcomes
-- If you've updated a section of code and notice that it has no tests. Consider adding the test for us!
+[faker]: https://github.com/stympy/faker
+[factory-bot]: https://github.com/thoughtbot/factory_bot_rails
+[rspec]: http://rspec.info
+[better-specs]: https://betterspecs.org
+[shoulda]: https://github.com/thoughtbot/shoulda
+[capybara]: https://github.com/teamcapybara/capybara
+[selenium]: https://www.seleniumhq.org/
+[headless-chrome]: https://chromium.googlesource.com/chromium/src/+/lkgr/headless/README.md
