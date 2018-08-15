@@ -2,7 +2,7 @@
 Roadmap is a **Ruby on Rails** application that requires the following: 
 * **Ruby** >= `2.4.4`
 * **Rails** >= `4.2.10` (`5.0.0+` to be tested soon)
-* **PostgreSQL** `>= 9.2` or **MySQL** / **MariaDB** `>= 5.5`
+* **PostgreSQL** `>= 9.2` or **MySQL** `>= 5.5`
 * **Node.js** for management of assets (DMPRoadmap is no longer using the Rails assets pipeline) 
 * **ImageMagick** used by the Dragonfly gem to manage logos
 
@@ -19,11 +19,6 @@ Further details on how to install the database server and create your first user
   * Install: http://dev.mysql.com/downloads/mysql/
   * Create a user: http://dev.mysql.com/doc/refman/5.7/en/create-user.html
   * Create the database: http://dev.mysql.com/doc/refman/5.7/en/creating-database.html
-
-* MariaDB documentation:
-  * Install: https://mariadb.com/kb/en/mariadb/getting-installing-and-upgrading-mariadb/
-  * Create a user: https://mariadb.com/kb/en/mariadb/create-user/
-  * Create the database: https://mariadb.com/kb/en/mariadb/create-database/
 
 You may also find the following resources useful:
 * The Getting Started Guide: http://guides.rubyonrails.org/getting_started.html
