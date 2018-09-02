@@ -5,6 +5,9 @@ https://www.dmptuuli.fi/
 DMP Melbourne (Australia)
 https://dmp.research.unimelb.edu.au/
 
+DMP Maastricht (Netherlands)
+https://dmp.dh.maastrichtuniversity.nl/
+
 ### Local installations of DMPonline ###
 DMP Assistant (Canada)
 https://assistant.portagenetwork.ca/
