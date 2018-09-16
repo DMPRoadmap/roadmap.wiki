@@ -1,8 +1,11 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
-[List of new features included in MVP](New-features-included-in-MVP)
 
 ### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
-development resources will be focused here for the coming months
+### Prioritized roadmap
+- Improve usability/display for commenting
+- Evaluate/improve request feedback workflow
+- Usage dashboard: additional stats (e.g. n plans by template) and complete downloadable org reports; redesign graphs
+- Provide 'plans' views for funders based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
 
 ***
 
@@ -14,8 +17,7 @@ development resources will be focused here for the coming months
     - redesigning page layout so there is only one "Submit" button   
     - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
 - Enable Super Admins to edit static pages (DMPTool uses markdown files, but these have become unwieldy with addition of translatable markup)  
-- Enhance the usage graphs to add other views e.g. plans by template
-- Provide 'plans' views for funders based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
+
 
 ### We're developing machine-actionable DMP use cases!  
 * Visit [activedmps.org](https://activedmps.org/) to learn more and get involved 
