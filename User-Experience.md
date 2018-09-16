@@ -17,6 +17,6 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Recovery email address & password entry to edit      | JK      |   Completed |
 | Incorporate dashboard functionality | RH      |  Completed   |
 | Incorporate super admin functionality | RH      |  In progress   |
-| Usability testing      | All      |   TBD |
-| Accessibility re-testing | All      |    TBD |
+| Usability testing      | All      |   Ongoing |
+| Accessibility re-testing | All      |    Completed |
 | Table for organization's limited visibility DMPs | JK  |  Completed |
