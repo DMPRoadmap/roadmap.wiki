@@ -16,7 +16,7 @@ Below is a map of the UX priorities for the Spring/Summer, 2017 development phas
 | Notification preferences under user profile      | JK      |   Completed |
 | Recovery email address & password entry to edit      | JK      |   Completed |
 | Incorporate dashboard functionality | RH      |  Completed   |
-| Incorporate super admin functionality | RH      |  In progress   |
+| Incorporate super admin functionality | RH      |  Completed   |
 | Usability testing      | All      |   Ongoing |
 | Accessibility re-testing | All      |    Completed |
 | Table for organization's limited visibility DMPs | JK  |  Completed |
