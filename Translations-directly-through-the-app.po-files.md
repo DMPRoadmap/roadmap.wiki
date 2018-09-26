@@ -161,6 +161,16 @@ Be sure to update the first line in each of those files from `en_GB:` to your la
 
 ### Step 5: Add a database entry for your new language
 If you are adding a new translation, please update the `db/seeds.rb` file so that it includes your new language and will make it available for new installations of the system.
+```json
+languages = [
+  ...
+  {abbreviation: 'gd',
+   description: 'Scottish Gaelic (Gàidhlig)',
+   name: 'Gàidhlig',
+   default_language: false},
+  ...
+]
+```
 
 ### Step 6: Commit your changes and push them back up to your fork on Github
 ```shell
