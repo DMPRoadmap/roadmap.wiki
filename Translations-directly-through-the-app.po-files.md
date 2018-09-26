@@ -29,7 +29,7 @@ If you already have the roadmap code on your machine, run the following from the
 
 ### Step 3: Update/Add the translations for your language
 
-All of the language translations are located in `config/locale/`. If you see a directory for your language then you may simply open the `app.po` file located in that directory. If your language is not present then you will need to add it. You can do that through the following commands:
+All of the language translations are located in `config/locale/` and `config/locales/`. If you see a directory for your language then you may simply open the `app.po` file located in that directory. If your language is not present then you will need to add it. You can do that through the following commands:
 ```shell
 > mkdir config/locale/[language_code]
 > cp config/locale/app.pot config/locale/[language_code]/app.po
@@ -39,9 +39,9 @@ All of the language translations are located in `config/locale/`. If you see a d
 
 The PO file contains some comments at the top that identify when the file was updated, who updated it, and what language it contains. Please be sure to update these when creating or updating the file.
 
-The PO file contains an entry for each translatable text entry in the code. Each entry consists of a key 'msgid' and a translation 'msgstr'. You should NOT ever change the 'msgid' values. The system uses these values to find your translation. 
+The PO file contains an entry for each translatable text entry in the code. Each entry consists of a key 'msgid' and a translation 'msgstr'. You should NO change the 'msgid' values. The system uses these values to locate your translation when displaying a page. 
 
-Each time we release a new version of the codebase we will run a script that updates all of the language 'app.po' files. When this happens it do one of 4 things. 
+Each time we release a new version of the codebase we will run a script that updates all of the language 'app.po' files. When this happens it does one of 4 things. 
 1. **No change:** If the 'msgid' has not changed it will continue to use your translation
 2. **New entry:** If there is a new 'msgid' it will appear in the file with `#, fuzzy` above it and an empty 'msgstr'. 
 3. **Entry was removed:** If a 'msgid' was removed it will appear in the file with a `#` prefix (e.g. `#msgid` and `#msgstr`. 
@@ -78,7 +78,7 @@ msgstr " (me Sgoil / Roinn) "
 msgid " Customised By: "
 msgstr ""
 
-#msgid " Plan"                                           <-- '#' before the msgid/msgstr indicate an obsolete entry
+#msgid " Plan"                                           <-- '#' before the msgid/msgstr indicates an obsolete entry
 #msgstr " Plana"
 
 ```
@@ -131,7 +131,7 @@ msgstr "An treas inntrigeadh"
 ```
 
 #### Whitespace:
-If a 'msgid' starts or ends with whitespace, you should retain this in your translation. It is likely combined with another portion of text within the code. For example:
+If a 'msgid' starts or ends with whitespace, you should retain this in your translation. The text is likely combined with another portion of text within the application's code. For example:
 ```yaml
 #msgid "Plan "
 #msgstr "Plana "
@@ -139,11 +139,11 @@ If a 'msgid' starts or ends with whitespace, you should retain this in your tran
 'Plan ' in the example above may precede the name of the plan in the code and be represented as `Plan "My test plan"`. If you do not retain the whitespace the user would see `Plana"My test plan"`
 
 #### Placeholders:
-* Do not translate any text contained in the `%{}` placeholders. They are associated with variables defined elsewhere in the system. For example `You are now a member of %{organization_name} organization` is replaced with the name of the user's organization at run time: `You are now a member of University of Somewhere organization`. 
+* Do not translate any values contained in the `%{}` placeholders. They are associated with variables defined elsewhere in the system. For example `You are now a member of %{organization_name} organization` is replaced with the name of the user's organization at run time: `You are now a member of University of Somewhere organization`. 
 
 **HTML markup**
 * Do not remove any HTML you may see in the translatable text. For example, do not remove the HTML list tags `<ol>` and `<li>` found in `Steps to login:<ol><li>Click on the 'Sign in' link</li><li>Select the appropriate option</li></ol>`
-* Do not add your own HTML markup to translatable text unless the existing translation already contains HTML markup. Text containing HTML markup is handled differently, so the code needs to be changed to allow for HTML markup if it is not already setup to do so.
+* Do not add your own HTML markup to translatable text unless the existing translation already contains HTML markup. Text containing HTML markup is handled differently by the application, so the code needs to be changed to allow for HTML markup if it is not already setup to do so.
 
 ### Step 4: Update the core Rails and Gem localization files
 You will also need to add/edit your language's core Rails YAML localization file as well as the corresponding Bootstrap, Contact_Us and Devise YAML files. 
@@ -156,6 +156,8 @@ cp config/locales/contact_us/contact_us.en_GB.yml config/locales/contact_us/cont
 cp config/locales/devise/devise.en_GB.yml config/locales/devise/devise.gd.yml
 ```
 Note that you do not need to provide translations for the Devise invitable files.
+
+Be sure to update the first line in each of those files from `en_GB:` to your language code!
 
 ### Step 5: Commit your changes and push them back up to your fork on Github
 ```shell
