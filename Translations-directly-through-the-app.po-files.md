@@ -159,14 +159,19 @@ Note that you do not need to provide translations for the Devise invitable files
 
 Be sure to update the first line in each of those files from `en_GB:` to your language code!
 
-### Step 5: Commit your changes and push them back up to your fork on Github
+### Step 5: Add a database entry for your new language
+If you are adding a new translation, please update the `db/seeds.rb` file so that it includes your new language and will make it available for new installations of the system.
+
+### Step 6: Commit your changes and push them back up to your fork on Github
 ```shell
 > git commit -a -m "Description of your changes (e.g. Added new Scottish Gaelic (gd) translations)"
 > git push origin [language_code]
 ```
 
-### Step 6: Send us your translations
+### Step 7: Send us your translations
 Once you have finished your changes, follow the instructions on our [Contributions page](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md) to submit a PR for the team to review. 
+
+Please include the rake task command that should be run by existing installations to enable your new language (e.g. `rake get text:add_language_to_db[gd,Gàidhlig,0]`) in your PR comments.
 
 If any issues are found during the review process, we will contact you via GitHub's PR commenting feature and request any changes.
 
