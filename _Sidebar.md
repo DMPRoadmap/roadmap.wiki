@@ -18,6 +18,5 @@
         * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
         * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
         * [OAuth Providers](https://github.com/DMPRoadmap/roadmap/wiki/OAuth-Providers)
-    * [Docker/Vagrant instant development environment](https://github.com/DMPRoadmap/roadmap-devenv)
     * [API documentation](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation)
     * [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
