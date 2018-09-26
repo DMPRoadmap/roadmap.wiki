@@ -1,10 +1,10 @@
 ## Overview
 
-DMPRoadmap uses the FastGettext gem for managing internationalization. Several of the gems however continue to use the standard Rails I18n system so their specific translations files continue to reside in the `config/locales/` directory.
+DMPRoadmap uses the FastGettext gem for managing internationalization. The FastGettext files are located in `config/locale` and consist of a master `app.pot` file and separate `[language_code]/app.po` files for each translation. 
 
-FastGetText stores translations in the `config/locale` directory. This directory contains the master app.pot file and various subdirectories containing available translations. Those subdirectories each contain their own app.po file.
+Several of the gems we use however continue to use the standard Rails I18n system so their specific translations files continue to reside in the `config/locales/` directory.
 
-We use the standard ISO-639 language codes
+Every language must have corresponding files for FastGettext and I18n.
 
 For a list of currently supported languages, please refer to the [./config/locale](https://github.com/DMPRoadmap/roadmap/tree/master/config/locale) directory.
 
@@ -18,4 +18,6 @@ Several of the plugins/gem files used by the DMPRoadmap system still use the Rai
 ## Standards 
 You should use the [ISO 639-1 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) when creating a new translation. If you need/want to create a country specific variation for one of the ISO 639 macro-languages you should use the [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1) 2 character alpha codes to designate the country/region. 
 
-For example `en` is the ISO 639 code for English and `en-US` and `en-GB` are the ISO 3166 country code specific variations for the United States and Great Britain. If you are uncertain which code to use, please contact the DMPRoadmap project team.
+For example `en` is the ISO 639 code for English and `en-US` and `en-GB` are the ISO 3166 country code specific variations for the United States and Great Britain. If you are uncertain which code to use, please contact the DMPRoadmap project team. 
+
+Please note that FastGettext uses an underscore for its file names and not a dash (e.g. `en_GB` instead of `en-GB`)
