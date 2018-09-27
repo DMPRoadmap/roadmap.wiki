@@ -62,7 +62,7 @@ Once you have finished the data model upgrade process you will need to switch to
 - `rake bugfix:v0_3_3`
 
 ### Upgrade to v1.0.0
-- `git checkout origin/master`
+- `git checkout tags/v1.0.0`
 - `bundle install`
 - `rake db:migrate`
 - `rake migrate:init_plan_visibility`
@@ -76,6 +76,9 @@ Once you have finished the data model upgrade process you will need to switch to
 
 ### Theme migrations
 Read all about the DMPRoadmap new Themes and how to migrate them for your existing instance on the [Themes wiki page](https://github.com/DMPRoadmap/roadmap/wiki/Themes#migrating-from-dmponlinev4).
+
+### Next Steps
+From here on out, upgrade your tool in accordance with our releases, which can be [found here](https://github.com/DMPRoadmap/roadmap/releases).  Pull each one sequentially, install gems or migrate, if gems or migrations have been added, and follow along the instructions with the release.  After doing this for all releases, pull the latest code from the Master branch, which may have some bugfixes that have been added since the latest release.
 
 ### Troubleshooting
 - If you receive complaints about the rake version just prefix the command with `bundle exec`. This will ensure that the command uses the version of rake defined in the Gemfile.lock (e.g. `bundle exec rake db:migrate`)
