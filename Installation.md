@@ -58,7 +58,7 @@ You may also find the following resources useful:
     rake secret
     ``` 
 
-* Run bundler and perform the DB migrations
+* Run bundler and load the latest DB schema
     ```bash
     gem install bundler  # (if bundler is not yet installed)
 
