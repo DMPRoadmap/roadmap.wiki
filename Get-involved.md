@@ -29,9 +29,11 @@ Please check our [development roadmap](https://github.com/DMPRoadmap/roadmap/wik
 **Don't forget to use the 'suggestion' label when creating your issue!**
 
 ### 4) Translations
-The DMP Roadmap team is looking for help with translating the system to other languages. Currently, we have translations for Canadian French (French translation in progress), Spanish, and German. We use the [ISO 639-1 standard codes](http://www.andiamo.co.uk/resources/iso-language-codes) for languages.
+The DMP Roadmap team is looking for help with translating the system to other languages. Currently, we have translations for English, French and Portuguese(Brazil). We use the [ISO 639-1 standard codes](http://www.andiamo.co.uk/resources/iso-language-codes) for languages.
 
-Anyone can contribute translations for this system via our [translation portal](https://translate.dcc.ac.uk/) (see the [translation portal instructions](https://github.com/DMPRoadmap/roadmap/wiki/Translations) for more information) or by manually updating/adding translation files and sending us a Pull Request (see the [app.po file instructions](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files) for more information)
+Anyone can contribute translations for this system via:
+- Our [translation portal](https://translate.dcc.ac.uk/) (see the [translation portal instructions](https://github.com/DMPRoadmap/roadmap/wiki/Translations) for more information) 
+- By manually updating/adding translation files and sending us a Pull Request (see the [app.po file instructions](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files) for more information)
 
 ### 5) Contribute code
 The DMP Roadmap team is always interested in collaborating with other developers. If you are familiar with Ruby and the Rails framework and would like to help us work on our backlog of issues and enhancement requests, please follow the steps below to get involved. 
