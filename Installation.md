@@ -70,7 +70,7 @@ You may also find the following resources useful:
     ```
     _If you are migrating from a legacy DMPonline system follow [this guide instead](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-DMPonline_v4)._
 
-* Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). The following commands will start up Webpack which will compile and then begin watching your JS and SCSS files for changes (similar to the functionality of Rails server). If you are deploying to a production or staging server we recommend adding '-p' arg to the `npm run bundle -- -p` command. This will compile your assets and add a unique fingerprint id to the files (Webpack will not continue to run and watch your files).
+* Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). The following commands will start up Webpack which will compile and then begin watching your JS and SCSS files for changes (similar to the functionality of Rails server). If you are deploying to a production or staging server we recommend adding '-p' and the '--no-watch' args to the `npm run bundle -- -p --no-watch` command. This will compile your assets and add a unique fingerprint id to the files (Webpack will not continue to run and watch your files).
     ```bash
     cd lib/assets
     npm install
