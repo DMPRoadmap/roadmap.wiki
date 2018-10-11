@@ -57,7 +57,7 @@ This release also involved some changes to the basic infrastructure of the syste
   - thin
   - mysql
   - postgres
-- You will need to setup a job (e.g. via CRON) that runs the `rake stat:build` task on a regular basis to refresh your usage statistics
+- You will need to setup a job (e.g. via CRON) that runs the `rake stat:build_monthly` task at the beginning of each month 
 
 # Changes to the developer guide
 
