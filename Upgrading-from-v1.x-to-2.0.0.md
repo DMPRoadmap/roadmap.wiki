@@ -27,6 +27,8 @@ Review the output of the task and correct any data issues that were reported. Yo
 
 The second script repairs any invalid data based on the rules you have created. It will then run through a script that initializes the new `versional_id` fields and fixes any issues you may have with the language codes stored in the DB.
 
+Please run `rake upgrade:v2_0_0_part_2`
+
 *Please note that the task that updates the `versional_id` fields can take in excess of 15 minutes depending on the size of your database.
 
 ## Updating your deployment scripts
