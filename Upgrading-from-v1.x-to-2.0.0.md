@@ -13,6 +13,12 @@ _We highly recommend that you backup your existing database and that you perform
 - Removed unused fields: `guidances.question_id`, `orgs.wayfless_entity`, `orgs.parent_id`, `orgs.banner_text`, `orgs.logo_file_name`, `phases.slug`, `plans.slug`, `users.orcid_id`, `users.shibboleth_id`
 - Various index changes in support of the above changes
 
+## Part One
+
+The first script repairs any existing records in your `guidance_groups`, `notes` or `orgs` tables that would become invalid by the new validation rules added during the `db:migrate` step. It then runs the database migrations and finally runs a script that scans your tables for invalid data. We have added validation logic to the models in the codebase that may cause issues with your existing data. Please review the output of the script and fix any issues that it reports.
+
+*TODO: Add explanation of issues reported and how to address them via data_cleanup rules*
+
 ## Data cleanup
 
 Extensive changes were made to improve data validation for this release. The following tasks should be run to correct any existing data that would become invalidated by these changes:
