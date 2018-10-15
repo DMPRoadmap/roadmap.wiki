@@ -17,41 +17,17 @@ _We highly recommend that you backup your existing database and that you perform
 
 The first script repairs any existing records in your `guidance_groups`, `notes` or `orgs` tables that would become invalid by the new validation rules added during the `db:migrate` step. It then runs the database migrations and finally runs a script that scans your tables for invalid data. We have added validation logic to the models in the codebase that may cause issues with your existing data. Please review the output of the script and fix any issues that it reports.
 
+Please run `rake upgrade:v2_0_0_part_1`.
+
+Review the output of the task and correct any data issues that were reported. You can either fix them manually in your database or add new rules to the `lib/data_cleanup/rules` directory. Any rules you add will be picked up and run in part 2.
+
 *TODO: Add explanation of issues reported and how to address them via data_cleanup rules*
 
-## Data cleanup
+## Part Two
 
-Extensive changes were made to improve data validation for this release. The following tasks should be run to correct any existing data that would become invalidated by these changes:
+The second script repairs any invalid data based on the rules you have created. It will then run through a script that initializes the new `versional_id` fields and fixes any issues you may have with the language codes stored in the DB.
 
-Run the task to identify data that needs to be fixed:
-```shell
-> rake data_cleanup:find_known_invalidations
-```
-
-Review the report and then run the following script to clean up the records identified above:
-```shell
-> rake data_cleanup:clean_invalid_records
-```
-
-Once the cleanup task is complete (can take a while depending on the size of your database) you should run the `find_known_invalidations` task again to ensure that it cleaned up all of the bad records.
-
-## Data migration
-
-Once you have cleaned up the data you should run through the normal database migrations
-
-```shell
-> rake db:migrate
-```
-
-## Rake tasks
-
-Run the following rake task after the migrations have finished to correct any issues with your ISO language codes and to initialize the new `versionable_id` fields for templates, phases, sections, questions and annotations.
-
-_Please note that if you are not currently on version v1.1.4 you should run the specific Rake upgrade tasks for each incremental version, [v0_3_3, v1_0_0, v1_1_2] before running the following task. For example if you are on version 1.0.0 then you will need to run `rake upgrade:v1_1_2` prior to the task below._
-
-```shell
-> rake upgrade:v2_0_0
-```
+*Please note that the task that updates the `versional_id` fields can take in excess of 15 minutes depending on the size of your database.
 
 ## Updating your deployment scripts
 
