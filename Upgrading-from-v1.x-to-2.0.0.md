@@ -32,7 +32,7 @@ The Part one script runs 3 separate steps to prepare your system for Roadmap v2.
 
 The 3rd script will output a report to your console. Please review the report and resolve any issues that have been reported to prepare your data for the new version.
 
-In the example below, we can see that there are 36 orphaned records in my answers table, one orphaned guidance group, 2 language records with an invalid abbreviation (languages should now follow the ISO format, 'pt-BR'), and one template record with a missing family_id and 3 user records that do not have a unique email address:
+In the example below, we can see that there are 36 orphaned records in my answers table, one orphaned guidance group, and one template record with a missing family_id and 3 user records that do not have a unique email address:
 ```shell
 Checking Annotation records
   0 records with a empty text field
@@ -58,20 +58,6 @@ Checking GuidanceGroup records
   1 orphaned records due to nil or missing org
   0 records that do not have a valid value for [:optional_subset], should be [true, false]
   0 records that do not have a valid value for [:published], should be [true, false]
-Checking IdentifierScheme records
-  0 records that are not unique per (name)
-  0 records with a empty name field
-  0 records that are an invalid length for fields [:name] should be <= 30
-  0 records that do not have a valid value for [:active], should be [true, false]
-Checking Language records
-  0 records with a empty name field
-  0 records that are an invalid length for fields [:name] should be <= 20
-  0 records with a empty abbreviation field
-  0 records that are not unique per (abbreviation)
-  0 records that are an invalid length for fields [:abbreviation] should be <= 5
-  2 records that do not have valid [:abbreviation]
-  0 records that do not have a valid value for [:default_language], should be [true, false]
-Checking Note records
 
 ...
 
