@@ -15,7 +15,7 @@ _We highly recommend that you backup your existing database and that you perform
 
 ## Overview of model validations
 - Guidance records must now have at least one associated theme if they are published.
-- Guidance and Templates can no longer be published if they belong to the 'Other' Org, `orgs.is_other`
+- Guidance and Templates can no longer be published if they belong to the 'Other' Org, `orgs.is_other = true`
 - 
 
 ## Database upgrade
