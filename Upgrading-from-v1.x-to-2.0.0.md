@@ -35,7 +35,7 @@ Many new validations were introduced to enforce referential integrity, data type
 
 ## Database upgrade
 
-The new version of the Roadmap codebase includes an effort to improve data integrity. This was accomplished by adding data validation checks at the database and Model levels. You will need to run through 2 separate scripts to ensure that these new validations do not have issues with your existing data.
+You will need to run through the following steps to upgrade your system to v2.0.0 and ensure that your existing database records are valid:
 
 ### Part One
 
@@ -47,12 +47,12 @@ The Part one script runs 3 separate steps to prepare your system for Roadmap v2.
   - `guidance_groups.published` - any NULL values will be set to 'false'
   - `notes.archived` - any NULL values will be set to 'false'
   - `orgs.is_other` - any NULL values will be set to 'false' 
-2. The standard Rails database migrations will be run
-3. A script that checks your existing data to determine if any records would become invalid due to the new validations added to each of the models
+2. The standard Rails database migrations will then be run
+3. A script that checks your existing data to determine if any records would become invalid due to the new validations added to each of the models. This script runs SQL queries to do a quick scan of your data. It is intended to give you an idea of the extent of any issues you may have before running the more in depth scripts in part two.
 
-The 3rd script will output a report to your console. Please review the report and resolve any issues that have been reported to prepare your data for the new version.
+The final script will output a report to your console. That looks something like this:
 
-In the example below, we can see that there are 36 orphaned records in my answers table, one orphaned guidance group, and one template record with a missing family_id and 3 user records that do not have a unique email address:
+In the example below, we can see that there are 36 orphaned records in my answers table and 3 user records that do not have a unique email address:
 ```shell
 Checking Annotation records
   0 records with a empty text field
@@ -65,61 +65,42 @@ Checking Answer records
   0 orphaned records due to nil or missing user
   36 orphaned records due to nil or missing question
   0 records that are not unique per (question_id, plan_id)
-Checking ExportedPlan records
-  0 orphaned records due to nil or missing plan
-  0 records with a empty format field
-Checking Guidance records
-  0 records with a empty text field
-  0 orphaned records due to nil or missing guidance_group
-  0 records that do not have a valid value for [:published], should be [true, false]
-Checking GuidanceGroup records
-  0 records with a empty name field
-  0 records that are not unique per (name, org_id)
-  1 orphaned records due to nil or missing org
-  0 records that do not have a valid value for [:optional_subset], should be [true, false]
-  0 records that do not have a valid value for [:published], should be [true, false]
 
 ...
 
-Checking Template records
-  0 records that have an invalid [:links]. See the TemplateLinksValidator for further details
-  0 records with a empty title field
-  0 orphaned records due to nil or missing org
-  0 records with a empty locale field
-  0 records with a empty version field
-  0 records that are not unique per (version, family_id)
-  0 records with a empty visibility field
-  1 records with a empty family_id field
-  0 records with a empty title field
-Checking Theme records
-  0 records with a empty title field
-Checking TokenPermissionType records
-  0 records with a empty token_type field
-  0 records that are not unique per (token_type)
 Checking User records
   0 records with a empty email field
   3 records that are not unique per (email)
 ```
 
-Any issues you find in the report were either caused by bugs in an older version of the codebase or were problems carried over when you upgraded your system from DMPonline_v3.
+## Part two
+
+If you were fortunate enough to only find a few invalid records in the report from part one, you can go ahead and clean them up manually. We advise documenting any queries you run though in the event that you need to run them again on another instance of your database.
+
+### Finding invalid records
+
+Please run the following script to run a thorough investigation of every record in your database. (Note that this can take in excess of one hour depending on the size of your database):
+> rake data_cleanup:find_invalid_records
+
+This script will output another report detailing any additional records that are still invalid
 
 ### Correct any data issues
 
-You should now take the time to correct any issues reported in part one. You can either fix them manually in your database or add new rules to the `lib/data_cleanup/rules` directory. Any rules you add to this directory will be picked up and run during part two.
+Review the report from the prior rake task and then either correct the issues manually or create your own data cleanup rules that can then be run through the `rake data_cleanup:clean_invalid_records` task. This task will pick up any rules you have added to the `lib/data_cleanup/rules` directory.
 
-*TODO: Add explanation of issues reported and how to address them via data_cleanup rules*
+Please watch the following video for a detailed overview of this process:
+**TODO: PLACE LINK TO SCREENCAST HERE**
 
-### Part Two
+Iterate through the find/clean steps until you can run `rake data_cleanup:find_invalid_records` and verify that all of your existing data is valid.
 
-The second script will first repair any invalid data based on rules you have added to `lib/data_cleanup/rules` in the prior section above. 
-1. Cleans up any invalid records by processing the rules you have defined in the prior section.
-2. Runs a script to initialize all of the new versional_id fields that were added to the `phases`, `sections`, `questions` and `annotations` tables.
-3. Normalizes your `languages` abbreviations
-4. Populates the new usage statistics tables
+## Part Three
 
-*If you have a lot of invalid data cleanup to do, you may want to run that script individually for each of your rules as you create them. To do so, please run `rake data_cleanup:clean_invalid_records` and then `rake data_cleanup:find_known_invalidations` to verify that your rules have in fact fixed the problem(s).*
+The final script will perform a few other tasks to initialize some of the new tables and fields. 
+1. Runs a script to initialize all of the new versional_id fields that were added to the `phases`, `sections`, `questions` and `annotations` tables.
+2. Normalizes your `languages` abbreviations
+3. Populates the new usage statistics tables
 
-*Please note that the task that updates the `versional_id` fields can take in excess of 15 minutes depending on the size of your database.
+*Please note that the task that updates the `versional_id` fields can take in excess of 15 minutes depending on the size of your database.*
 
 ## Updating your deployment scripts
 
@@ -132,7 +113,3 @@ This release also involved some changes to the basic infrastructure of the syste
   - mysql
   - postgres
 - You will need to setup a job (e.g. via CRON) that runs the `rake stat:build_monthly` task at the beginning of each month 
-
-# Changes to the developer guide
-
-We have also updated our Wiki to improve our developer guides. Please review the updated documentation.
