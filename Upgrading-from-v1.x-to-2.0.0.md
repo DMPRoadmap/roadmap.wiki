@@ -13,6 +13,11 @@ _We highly recommend that you backup your existing database and that you perform
 - Removed unused fields: `guidances.question_id`, `orgs.wayfless_entity`, `orgs.parent_id`, `orgs.banner_text`, `orgs.logo_file_name`, `phases.slug`, `plans.slug`, `users.orcid_id`, `users.shibboleth_id`
 - Various index changes in support of the above changes
 
+## Overview of model validations
+- Guidance records must now have at least one associated theme if they are published.
+- Guidance and Templates can no longer be published if they belong to the 'Other' Org, `orgs.is_other`
+- 
+
 ## Database upgrade
 
 The new version of the Roadmap codebase includes an effort to improve data integrity. This was accomplished by adding data validation checks at the database and Model levels. You will need to run through 2 separate scripts to ensure that these new validations do not have issues with your existing data.
