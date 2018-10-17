@@ -96,11 +96,11 @@ Iterate through the find/clean steps until you can run `rake data_cleanup:find_i
 ## Part Three
 
 The final script will perform a few other tasks to initialize some of the new tables and fields. 
-1. Runs a script to initialize all of the new versional_id fields that were added to the `phases`, `sections`, `questions` and `annotations` tables.
+1. Runs a script to initialize all of the new versionable_id fields that were added to the `phases`, `sections`, `questions` and `annotations` tables.
 2. Normalizes your `languages` abbreviations
 3. Populates the new usage statistics tables
 
-*Please note that the task that updates the `versional_id` fields can take in excess of 15 minutes depending on the size of your database.*
+*Please note that the task that updates the `versionable_id` fields can take in excess of 15 minutes depending on the size of your database.*
 
 ## Updating your deployment scripts
 
