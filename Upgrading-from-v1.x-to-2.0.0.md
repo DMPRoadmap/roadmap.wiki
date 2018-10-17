@@ -1,10 +1,13 @@
 # Upgrading from v1.x to 2.0.0
 
-The 2.0.0 release represents a major upgrade to the Roadmap codebase. Please follow the instructions below to ensure that your site functions properly after upgrade.
+The 2.0.0 release represents a major upgrade to the Roadmap codebase. One important aspect of these changes involves an emphasis on data validation. Prior iterations of the Roadmap system did not have robust data validation and it is likely that data imported from DMPonline_v3 or other systems introduced invalid records. 
 
-_We highly recommend that you backup your existing database and that you perform these tasks in a development environment first so that you can  confirm the functionality of your system before running the upgrade in your production environment!_
+These new validations will cause invalid records to fail when accessed or updated by your users so it is imperative that you follow the instructions below to ensure that your site functions properly after the upgrade.
 
-## Overview of data model changes
+_We highly recommend that you backup your existing database before running through these steps to prepare your system for Roadmap 2.0.0!_
+
+## Overview of Database changes
+
 - Added new table `stats` to facilitate the Usage Statistics page available to Admins
 - Added new `versionable_id` field to the following tables to help ensure accurate transfer of template customizations when a funder template changes: `annotations`, `questions`, `sections`, `phases`
 - Added `default: false` to boolean fields: `guidance_groups.published`, `guidance_groups.optional_subset`, `notes.archived`, `orgs.is_other`
@@ -14,9 +17,21 @@ _We highly recommend that you backup your existing database and that you perform
 - Various index changes in support of the above changes
 
 ## Overview of model validations
+
+Many new validations were introduced to enforce referential integrity, data types, etc. The following list contains highlights of some of these validations. Please review the validation section of each of the models for a complete list of changes.
+
+- Annotation type must be unique per question (currently only 2 options: example answer or guidance)
 - Guidance records must now have at least one associated theme if they are published.
+- Language abbreviations must follow the ISO standard using dashes instead of underscores (e.g. pt-BR not pt_BR)
+- Org now requires a contact_name, contact_email, feedback_msg and feedback_subject when feedback_enabled is true
 - Guidance and Templates can no longer be published if they belong to the 'Other' Org, `orgs.is_other = true`
-- 
+- User must be associated with an Org
+- Templates must now have a family_id
+- User must have a firstname and surname
+- Question, Annotation and Note text cannot be blank
+- Org names must now be unique and they must have an abbreviation
+- Template, Phase, Section, Plan and Theme title cannot be blank
+- Phase, Section and Question numbers must be unique for their given context (e.g. Section #23 cannot have 2 question #1s)
 
 ## Database upgrade
 
