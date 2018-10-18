@@ -89,7 +89,7 @@ This script will output another report detailing any additional records that are
 Review the report from the prior rake task and then either correct the issues manually or create your own data cleanup rules that can then be run through the `rake data_cleanup:clean_invalid_records` task. This task will pick up any rules you have added to the `lib/data_cleanup/rules` directory.
 
 Please watch the following video for a detailed overview of this process:
-**TODO: PLACE LINK TO SCREENCAST HERE**
+[DMPRoadmap v2.0.0 DataCleanup](https://www.youtube.com/watch?v=SZyFRTW5LKU&feature=youtu.be)
 
 Iterate through the find/clean steps until you can run `rake data_cleanup:find_invalid_records` and verify that all of your existing data is valid.
 
