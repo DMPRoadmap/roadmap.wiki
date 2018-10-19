@@ -3,7 +3,7 @@ Roadmap is a **Ruby on Rails** application that requires the following:
 * **Ruby** >= `2.4.4`
 * **Rails** >= `4.2.10` (`5.0.0+` to be tested soon)
 * **PostgreSQL** `>= 9.2` or **MySQL** `>= 5.5`
-* **Node.js** for management of assets (DMPRoadmap is no longer using the Rails assets pipeline) 
+* **Node.js** for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
 * **ImageMagick** used by the Dragonfly gem to manage logos
 
 Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: http://rubyonrails.org
@@ -35,22 +35,9 @@ You may also find the following resources useful:
     cd roadmap
     ```
 
-* Make copies of the yaml configuration files and update the values for your installation
+* Make copies of the YAML configuration files and copy the gem initializer files
     ```bash
-    cp config/database_example.yml config/database.yml
-
-    cp config/secrets_example.yml config/secrets.yml
-
-    cp config/branding_example.yml config/branding.yml
-    ```
-
-* Make copies of the example gem initializer files and update the values for your installation
-    ```bash
-    cp config/initializers/devise.rb.example config/initializers/devise.rb
-
-    cp config/initializers/recaptcha.rb.example config/initializers/recaptcha.rb
-
-    cp config/initializers/wicked_pdf.rb.example config/initializers/wicked_pdf.rb
+    bin/setup
     ```
 
 * Create an environment variable for your instance's secret (as defined in `config/secrets.yml`). You should use the following command to generate secrets for each of your environments, storing the production one in the environment variable:
@@ -70,11 +57,9 @@ You may also find the following resources useful:
     ```
     _If you are migrating from a legacy DMPonline system follow [this guide instead](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-DMPonline_v4)._
 
-* Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). The following commands will start up Webpack which will compile and then begin watching your JS and SCSS files for changes (similar to the functionality of Rails server). If you are deploying to a production or staging server we recommend adding '-p' and the '--no-watch' args to the `npm run bundle -- -p --no-watch` command. This will compile your assets and add a unique fingerprint id to the files (Webpack will not continue to run and watch your files).
-    ```bash
-    cd lib/assets
-    npm install
-    npm run bundle
+* Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). To install node dependencies, run the Webpacker rake task:
+    ``` bash
+    rake webpacker:yarn_install
     ```
 
 * Once webpack is running, open a second window/tab and start the application
