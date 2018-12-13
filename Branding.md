@@ -10,8 +10,7 @@ If you are installing your own instance of DMPRoadmap it is likely that you will
 - Keep your branch up to date as new releases of DMPRoadmap come out. `git checkout master` and `git pull origin master` followed by `git checkout my-dmp-app` and `git merge master`. 
 - Git will tell you if there are any conflicts. If so resolve them and do a `git add path/to/file.extension` and `git merge --continue` to finalize the merge.
 
-## Basic branding
-### Stylesheets
+## Stylesheets
 Stylesheet customizations can be broken down into two areas:
 - Changing variables
   - Due to the nature of cascading stylesheets you must define variables before using them (e.g. `$color: red; p { background-color: $color; } $color: green;` would result in paragraphs with a red background in the browser). If you would like to override the standard DMPRoadmap colors we recommend:
@@ -23,11 +22,12 @@ Stylesheet customizations can be broken down into two areas:
     - Create a file called `app/assets/stylsheets/my_app/blocks/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
     - Add a line to the main `app/assets/stylsheets/application.scss` to make sure my customization gets loaded (e.g. `@import "my_app/blocks/*";`). Be sure to place this line at the end of `application.scss` so that it overrides the previous styling in the cascade.
 
+For more information on stylesheets and how they are structured within the DMPRoadmap codebase please see the README sections for [CSS Variables](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/variables), [CSS Utils](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/utils) and [CSS Blocks](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/blocks)
 
-### Images
+## Images
 - If you just want to use your own logo instead of the DMPRoadmap logo, we recommend simply replacing `lib/assets/images/logo.png`. Be sure that your replacement is a PNG format and its dimensions are similar to the original file.
 
-### Views
+## Views
 
 The codebase contains logic that will look for a particular view/partial in the `app/views/branded` directory first before looking in the standard `app/views` directories. To customize a view simply create a copy of it and place it into the appropriate directory under `app/views/branded` (follow the same subdirectory patterns). For example: `app/views/branded/home/index.html.erb` or `app/views/branded/paginable/plans/_privately_visible.html.erb`
 
@@ -35,7 +35,7 @@ The codebase contains logic that will look for a particular view/partial in the 
 
 **Cons:** When the underlying DMPRoadmap code changes you need to pay closer attention to the release notes to see if a change was made to one of the files you copied and if so you would need to manually update your customized copy.
 
-### Controllers, models and other non-CSS or non-View files
+## Controllers, models and other non-CSS or non-View files
 
 If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixing that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if I wanted to add a new public facing page for my users I could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
 
