@@ -100,3 +100,14 @@ Gem::LoadError: You have already activated rake 12.0.0, but your Gemfile require
 /Users/name/Documents/workspace/roadmap/Rakefile:5:in `<top (required)>'
 ```
 Use the suggested advise and prepend your command with `bundle exec` (e.g. `bundle exec rake db:migrate`)
+___
+
+#### Some or all of my assets (images, stylesheets, javascripts) are missing
+
+This sometimes happens when Webpacker gets out of sync. Try running the following command and then restart the rails server:
+>      > rake assets:precompile
+
+If your assets are still missing try clearing out the public folder, precompiling the assets and restarting the rails server again:
+>      > rm -rf public/assets
+>      > rm -rf public/packs
+>      > rake assets:precompile
