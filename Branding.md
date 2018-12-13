@@ -1,5 +1,7 @@
 ## Overview
 
+**Always do your work in a separate branch from the standard master/development/contributions branches in the DMPRoadmap codebase**
+
 If you are installing your own instance of DMPRoadmap it is likely that you will want to add your own branding. Following these basic guidelines will help ensure that your codebase is able to be kept up to date with the latest DMPRoadmap codebase:
 
 - Create a new branch for your own branding/customizations `git checkout -b my-dmp-app` 
@@ -10,43 +12,62 @@ If you are installing your own instance of DMPRoadmap it is likely that you will
 
 ## Basic branding
 ### Stylesheets
-- Rather than modifying the core DMPRoadmap stylesheets we recommend that you add a new one and set it up to override the core stylesheets. For example, create a new `lib/assets/stylesheets/my-dmp-app.scss` and then add the following line to the end of the root `lib/assets/stylsheets/application.scss` file. This will ensure that your styles are loaded properly. It also means that the one line of code you added to application.scss is the only thing you need to worry about keeping in sync with the core codebase
+Stylesheet customizations can be broken down into two areas:
+- Changing variables
+  - Due to the nature of cascading stylesheets you must define variables before using them (e.g. `$color: red; p { background-color: $color; } $color: green;` would result in paragraphs with a red background in the browser). If you would like to override the standard DMPRoadmap colors we recommend:
+    - Replacing the values in the `app/assets/stylesheets/variables/*.scss` files directly.
+    - Creating your own variable overrides file `app/assets/stylesheets/variables/_my_app.scss` and importing it in `app/assets/stylesheets/application.scss` between the `@import "bootstrap/*";` and `@import "blocks/*";` lines.
+- Other style changes
+  - Rather than modifying the core DMPRoadmap stylesheets we recommend that you create a subdirectory in 
+`app/assets/stylesheets/` and store your customizations there. For example if I wanted to change the color of a table row when the user hovers over it I would:
+    - Create a file called `app/assets/stylsheets/my_app/blocks/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
+    - Add a line to the main `app/assets/stylsheets/application.scss` to make sure my customization gets loaded (e.g. `@import "my_app/blocks/*";`). Be sure to place this line at the end of `application.scss` so that it overrides the previous styling in the cascade.
+
 
 ### Images
 - If you just want to use your own logo instead of the DMPRoadmap logo, we recommend simply replacing `lib/assets/images/logo.png`. Be sure that your replacement is a PNG format and its dimensions are similar to the original file.
 
-## Customizations
+### Views
 
-If you have a need to customize the codebase further you can approach your changes in several different ways. The key though is to determine what will work best for your team and enable you to keep your code in sync with the core DMPRoadmap codebase on a regular basis without compromising your local customizations. 
+The codebase contains logic that will look for a particular view/partial in the `app/views/branded` directory first before looking in the standard `app/views` directories. To customize a view simply create a copy of it and place it into the appropriate directory under `app/views/branded` (follow the same subdirectory patterns). For example: `app/views/branded/home/index.html.erb` or `app/views/branded/paginable/plans/_privately_visible.html.erb`
 
-The direction you choose will largely be based on the complexity of the customization. In some situations you will have a mixture of both approaches. Whatever you do, be sure to document your changes carefully.
-
-**Always do your work in a separate branch from the standard master/development/contributions branches in the DMPRoadmap codebase**
-
-### Creating a subdirectory for your changes and updating the core code to use your files instead of its own 
-
-Example: The DMPTool needed to change the layout of the Home page and the application's menu system.
-
-Since this type of customization made extensive changes to several of the application's views it made sense for us to create copies of those files. If any changes are made to the underlying DMPRoadmap code for these files we can manually update our copies if applicable. 
-```bash
-contents of app/views/
-  - dmptool/
-      - _footer.html.erb
-      - _header.html.erb
-  - _branding.html.erb
-  _ _footer.html.erb
-  - _header.html.erb
-  - application.html.erb
-```
-The `app/views/layouts/application.html.erb` file was then updated to use our customized versions of the header and footer. `<%= render partial: "layouts/dmptool/header" %>`
-
-**Pros:** The custom code is isolated and would not be accidentally broken by a change in the core codebase. The only change we need to worry about when syncing up with the DMPRoadmap codebase are the lines in `application.html.erb` that point to our customized copies. It makes it a bit easier to share your customization with other members of the community since the code is isolated.
+**Pros:** The custom code is isolated and would not be accidentally broken by a change in the core codebase. It makes it a bit easier to share your customization with other members of the community since the code is isolated.
 
 **Cons:** When the underlying DMPRoadmap code changes you need to pay closer attention to the release notes to see if a change was made to one of the files you copied and if so you would need to manually update your customized copy.
 
-### Directly changing/overriding the core codebase
+### Controllers, models and other non-CSS or non-View files
 
-If you only need to make small changes to the codebase we recommend that you simply update the core file. For example the DMPTool 's user base is more familiar with the term 'Funder Requirements' than 'DMP Templates' so we directly updated the title of that page. 
+If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixing that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if I wanted to add a new public facing page for my users I could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
 
-**Pros:** It is easier to implement this type of customization and easier for others to see your customization since it has been made to the original file(s)
-**Cons:** If your changes are complex it may become difficult to resolve conflicts with the DMPRoadmap codebase over time. Its easy to miss your customization being overridden by the latest DMPRoadmap code changes.
+It would be better though to add them to a separate `lib/my_app/controllers/public_pages.rb` file that could then be used as a mixin:
+```ruby
+  # contents of lib/my_app/controllers/public_pages.rb
+  module Dmptool
+    module Controller
+      module PublicPages
+
+        # The sign in/account creation options page accessed via the 'Get Started' button
+        # on the home page
+        def get_started
+          skip_authorization
+          render "/shared/_get_started"
+        end
+
+      end
+    end
+  end
+
+  # contents of app/controllers/public_pages_controller.rb
+  class PublicPagesController < ApplicationController
+    after_action :verify_authorized, except: [:template_index, :plan_index]
+
+    include Dmptool::Controller::PublicPages
+
+    ...
+  end
+
+```
+
+With this approach we only need to ensure that out include statement is in the controller during future merges of the latest DMPRoadmap codebase.
+
+The mixing approach though doesn't always work. Sometimes you may need to update the existing files directly. If you do need to do this, we recommend commenting out the original line of code and adding your changed version below it. We also recommend placing comments around the change to help highlight it during future merges.
