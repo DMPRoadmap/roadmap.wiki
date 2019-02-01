@@ -111,3 +111,9 @@ If your assets are still missing try clearing out the public folder, precompilin
 >      > rm -rf public/assets
 >      > rm -rf public/packs
 >      > rake assets:precompile
+
+#### The Tinymce editors are not visible in the UI
+
+This can be caused by several issues. 
+- JS Issue: If you inspect the web page and see JS errors in the console then the error is preventing the Tinymce editors from loading properly. See the issue above about recompiling your assets. If that does not help you will need to investigate the JS issue and resolve.
+- CSS Issue: If you inspect the web page and see that the `content` and or `skins` css files are returning a 404 error then you need to copy the fiiles into your public directory `cp -r [project root]/node_modules/tinymce/skins [project root]/public`
