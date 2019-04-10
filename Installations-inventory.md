@@ -37,11 +37,7 @@ https://github.com/cau-vfu/DMPonline_v4 (GitHub fork)
 DMPonline (Denmark) 
 https://dmponline.deic.dk/
 
-DMP Tool (South Africa - DIRISA) http://dmp.dirisa.ac.za/
-
 DMPonline (South Africa - University of Cape Town) - http://dmp.lib.uct.ac.za/ 
-
-CPUT Data Management Plan - (South Africa - Cape Peninsula University of Technology) - https://www.cput.ac.za/lib/research/rdm/researchplan
 
 QUT Data Management Plan (Australia - Queensland University of Technology) - https://dmp.qut.edu.au/
 
