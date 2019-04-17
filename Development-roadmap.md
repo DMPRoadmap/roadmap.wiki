@@ -10,8 +10,13 @@
 ***
 
 ### Future enhancements
+- Conditional questions 
+- Plan versioning / a lifecycle to indicate the status of plans
+- Allow admins to pre-define a subset of ‘good’ institutionally shared plans
+- Integrate with ethics processes / export to tools like Infonethica or Privacy Perfect
+- Assign DOIs to public DMPs (allow orgs ability to control DOI creation if desired)
+- Customisation by sub-unit e.g. department / school
 - Implement Substance editor (to replace TinyMCE, refactor commenting)
-- A lifecycle to indicate the status of plans
 - Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
     - autosaving info on this page   
     - redesigning page layout so there is only one "Submit" button   
