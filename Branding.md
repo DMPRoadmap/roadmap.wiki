@@ -25,7 +25,7 @@ Stylesheet customizations can be broken down into two areas:
 For more information on stylesheets and how they are structured within the DMPRoadmap codebase please see the README sections for [CSS Variables](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/variables), [CSS Utils](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/utils) and [CSS Blocks](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/blocks)
 
 ## Images
-- If you just want to use your own logo instead of the DMPRoadmap logo, we recommend simply replacing `lib/assets/images/logo.png`. Be sure that your replacement is a PNG format and its dimensions are similar to the original file.
+- If you just want to use your own logo instead of the DMPRoadmap logo, we recommend simply replacing `app/assets/images/logo.png`. Be sure that your replacement is a PNG format and its dimensions are similar to the original file.
 
 ## Views
 
