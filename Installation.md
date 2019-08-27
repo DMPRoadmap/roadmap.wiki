@@ -3,7 +3,7 @@ Roadmap is a **Ruby on Rails** application that requires the following:
 * **Ruby** >= `2.4.4`
 * **Rails** >= `4.2.10` (`5.0.0+` to be tested soon)
 * **PostgreSQL** `>= 9.2` or **MySQL** `>= 5.5`
-* **Node.js** for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
+* **Node.js** `8.x` for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
 * **ImageMagick** used by the Dragonfly gem to manage logos
 
 Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: http://rubyonrails.org
