@@ -15,9 +15,9 @@
 - Integrate with other tools e.g. ethics processes / export to tools like Infonethica or Privacy Perfect
 - Plan versioning / a lifecycle to indicate the status of plans
 - Usability / workflow optimisation
--- Request feedback and commenting
--- Guidance selection
--- Create plan wizard
+    - Create plan wizard
+    - Request feedback and commenting
+    - Guidance selection
 - Enable Super Admins (or admins) to edit static pages 
 - Allow admins to pre-define a subset of ‘good’ institutionally shared plans
 - Customisation by sub-unit e.g. department / school
