@@ -31,10 +31,5 @@
 - Increasing test coverage 
 - Usability / workflow optimisation
 - Utilise maDMPs by integrating with other tools e.g. CRIS systems, repositories, ethics tools like Infonethica or Privacy Perfect
-
-### We're developing machine-actionable DMP use cases!  
-* Visit [activedmps.org](https://activedmps.org/) to learn more and get involved 
-* Read and comment on our white paper in RIO Journal: Simms S, Jones S, Mietchen D, Miksa T (2017) Machine-actionable data management plans (maDMPs). Research Ideas and Outcomes 3: e13086. https://doi.org/10.3897/rio.3.e13086 
-
   
 
