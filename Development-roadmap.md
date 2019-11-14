@@ -13,7 +13,7 @@
 ### Development roadmap for Spring / Summer 2020
 - Updates to translations to allow templates & guidance content to also be translated 
 - Amend the default template into a machine-actionable DMP conforming to the RDA Common standard with integrations to metadata standards directory, re3data, licence picker etc
-- Assign DOIs to public DMPs (allow orgs ability to control DOI creation if desired)
+- Assign DOIs to public DMPs 
 - Revise create plan wizard
 - Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
     - autosaving info on this page   
