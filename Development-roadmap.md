@@ -15,10 +15,10 @@
 - Amend the default template into a machine-actionable DMP conforming to the RDA Common standard with integrations to metadata standards directory, re3data, licence picker etc
 - Assign DOIs to public DMPs (allow orgs ability to control DOI creation if desired)
 - Revise create plan wizard
-- Guidance selection
-         - autosaving info on this page   
-         - redesigning page layout so there is only one "Submit" button   
-         - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs 
+- Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
+    - autosaving info on this page   
+    - redesigning page layout so there is only one "Submit" button   
+    - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
 
 ### Development roadmap for Autumn / Winter 2020
 - Allow admins to pre-define a subset of ‘good’ institutionally shared plans
@@ -31,19 +31,6 @@
 - Increasing test coverage 
 - Usability / workflow optimisation
 - Utilise maDMPs by integrating with other tools e.g. CRIS systems, repositories, ethics tools like Infonethica or Privacy Perfect
-
-
-
-
-
-### Older items that are done or being cut
-- Implement Substance editor (to replace TinyMCE, refactor commenting)
-- Improve usability/display for commenting
-- Evaluate/improve request feedback workflow
-- Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
-    - autosaving info on this page   
-    - redesigning page layout so there is only one "Submit" button   
-    - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
 
 ### We're developing machine-actionable DMP use cases!  
 * Visit [activedmps.org](https://activedmps.org/) to learn more and get involved 
