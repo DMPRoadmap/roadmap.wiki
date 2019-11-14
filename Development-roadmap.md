@@ -7,9 +7,13 @@
 - Improvements in admin search options
 - One click plan creation (feature from DMP OpiDoR) 
 - Regional filtering
+- Export to Zenodo & RIO Journal
 - Usage dashboard: additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
 
 ### Future enhancements
+- Updates to translations to allow templates & guidance content to also be translated 
+- Infrastructure improvements (migrate to Rails 5 and Ruby update)
+- Increasing test coverage
 - Develop minimal maDMP as default template with integrations to metadata standards directory, re3data, licence picker etc
 - Assign DOIs to public DMPs (allow orgs ability to control DOI creation if desired)
 - Integrate with other tools e.g. ethics processes / export to tools like Infonethica or Privacy Perfect
@@ -19,6 +23,7 @@
     - Request feedback and commenting
     - Guidance selection
 - Enable Super Admins (or admins) to edit static pages 
+- Multiple datasets
 - Allow admins to pre-define a subset of ‘good’ institutionally shared plans
 - Customisation by sub-unit e.g. department / school
 
