@@ -1,28 +1,35 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
 
 ### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
-### Prioritized roadmap
-- Improve usability/display for commenting
-- Evaluate/improve request feedback workflow
-- Usage dashboard: additional stats (e.g. n plans by template) and complete downloadable org reports; redesign graphs
-- Provide 'plans' views for funders based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
 
-***
+### Prioritized roadmap
+- Conditional questions
+- Improvements in admin search options
+- One click plan creation (feature from DMP OpiDoR) 
+- Regional filtering
+- Usage dashboard: additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
 
 ### Future enhancements
-- Conditional questions 
-- Plan versioning / a lifecycle to indicate the status of plans
-- Allow admins to pre-define a subset of ‘good’ institutionally shared plans
-- Integrate with ethics processes / export to tools like Infonethica or Privacy Perfect
+- Develop minimal maDMP as default template with integrations to metadata standards directory, re3data, licence picker etc
 - Assign DOIs to public DMPs (allow orgs ability to control DOI creation if desired)
+- Integrate with other tools e.g. ethics processes / export to tools like Infonethica or Privacy Perfect
+- Plan versioning / a lifecycle to indicate the status of plans
+- Usability / workflow optimisation
+-- Request feedback and commenting
+-- Guidance selection
+-- Create plan wizard
+- Enable Super Admins (or admins) to edit static pages 
+- Allow admins to pre-define a subset of ‘good’ institutionally shared plans
 - Customisation by sub-unit e.g. department / school
+
+### Older items that are done or being cut
 - Implement Substance editor (to replace TinyMCE, refactor commenting)
+- Improve usability/display for commenting
+- Evaluate/improve request feedback workflow
 - Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
     - autosaving info on this page   
     - redesigning page layout so there is only one "Submit" button   
     - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
-- Enable Super Admins to edit static pages (DMPTool uses markdown files, but these have become unwieldy with addition of translatable markup)  
-
 
 ### We're developing machine-actionable DMP use cases!  
 * Visit [activedmps.org](https://activedmps.org/) to learn more and get involved 
