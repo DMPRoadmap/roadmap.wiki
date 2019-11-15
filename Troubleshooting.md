@@ -15,7 +15,7 @@ The following are a series of common issues people have encountered. Please let 
 
 *Shibboleth - Institutional Sign In*
 * [I do not see an institutional login option on the home page](#10-i-do-not-see-an-institutional-login-option-on-the-home-page)
-* [After I login via Shibboleth I am told that my credentials were successfully linked but I am not able to re-login via Shibboleth afterward](#10-shibboleth-not-correctly-linking-to-user-accounts)
+* [After I login via Shibboleth I am told that my credentials were successfully linked but I am not able to re-login via Shibboleth afterward](#11-shibboleth-not-correctly-linking-to-user-accounts)
 
 ## Installation Issues:
 
