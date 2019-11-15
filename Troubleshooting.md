@@ -195,7 +195,7 @@ Any institutions that have an IdP should then have an entry in the `org_identifi
 
 Also ... Make sure your traffic is over HTTPS! Shibboleth requires this.
 
-*Its still not working!*
+#### Its still not working!
 If you are still not directed to the institution's IdP for login, then there is an issue with the above configuration and shibd is not receiving your request. 
 
 In this case check your apache/nginx logs to make sure the call to Shibboleth.sso is happening. If it is not, recheck the configuration outlined above. If it is then the issue lies somewhere within the shibd service. Check the Shibboleth SP logs for more information. You may need to [increase the log level](https://wiki.shibboleth.net/confluence/display/SP3/Logging) to get useful information.
