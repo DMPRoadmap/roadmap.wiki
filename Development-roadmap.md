@@ -5,7 +5,7 @@
 ### Current schedule (Nov 2019 - Feb 2020)
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
-- One click plan creation (feature from DMP OPIDoR) 
+- One click plan creation (feature from DMP OPIDoR) (https://github.com/DMPRoadmap/roadmap/pull/2284)
 - Regional filtering 
 - Export to Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 - Usage dashboard [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-3014138): additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
