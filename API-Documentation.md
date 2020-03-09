@@ -108,7 +108,7 @@ You can also filter the results by passing along any combination of the followin
 With any of these last three keys, you can instead express multiple of the same key by appending `[]` to the key.  For example `/api/v0/plans?user[]=15&user[]=16&user=[78]`
 
 Note that you can combine these filters. For example: 
-  `/api/v0/plans?template[]=184&template[]=199&created_after=2019-10-01`
+  `/api/v0/plans?template[]=187&template[]=199&created_after=2019-10-01`
 
 ```json
 [
