@@ -104,7 +104,8 @@ You can also filter the results by passing along any combination of the followin
 - specific templates - Will only return the plans matching the template ids you specify. For example `/api/v0/plans?template=184`
 - specific users - Will only return the plans associated with the user ids you specify. For example `/api/v0/plans?user=15`
 - specific plans - Will only return the plans matching the ids you specify. For example `/api/v0/plans?plan=15`
-With any of these keys, you can instead express multiple of the same key by appending `[]` to the key.  For example `/api/v0/plans?user[]=15&user[]=16&user=[78]`
+
+With any of these last three keys, you can instead express multiple of the same key by appending `[]` to the key.  For example `/api/v0/plans?user[]=15&user[]=16&user=[78]`
 
 Note that you can combine these filters. For example: 
   `/api/v0/plans?template[]=184&template[]=199&created_after=2019-10-01`
