@@ -75,6 +75,7 @@ The API will respond with an HTTP status of 200 and the following JSON output:
   "total_items": 0,
   "items": []
 }
+```
 
 ## Retrieve a list of available DMP Templates:
 
