@@ -123,8 +123,6 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
           "identifier": "437"
         }
       }
-    },{
-      // etc.
     }
   ]
 }
@@ -202,7 +200,7 @@ If a new DMP was successfully created an HTTP 201 Created:
   "message": "CREATED", 
   "total_items": 0, 
   "items": [
-    /* See an example of the full DMP JSON below in the 'Retrieve a Plan' section */
+    "dmp": "<< See an example of the full DMP JSON below in the 'Retrieve a Plan' section >>"
   ],
   "errors": [],
 }
@@ -363,15 +361,11 @@ The User/ApiClient can specify the `page=[n]` and `per_page=[n]` values in the q
 The JSON response will contain useful information for that the caller can then use to step through the pages to retrieve the full set of information:
 ```JSON
 {
-  // Other application/request information (see examples above)
   "page": 2,
   "per_page": 20,
   "total_items": 58,
   "prev": "/api/v1/templates?page=1&per_page=20",
   "next": "/api/v1/templates?page=3&per_page=20",
-  "items": [
-    // Template data (see above for examples)
-  ]
 }
 ```
 
