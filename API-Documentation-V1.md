@@ -202,7 +202,7 @@ If a new DMP was successfully created an HTTP 201 Created:
   "message": "CREATED", 
   "total_items": 0, 
   "items": [
-    // See an example of the full DMP JSON below in the 'Retrieve a Plan' section
+    /* See an example of the full DMP JSON below in the 'Retrieve a Plan' section */
   ],
   "errors": [],
 }
