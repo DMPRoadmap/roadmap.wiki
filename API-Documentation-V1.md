@@ -5,13 +5,26 @@ _**DRAFT**_
 
 This version of the DMPRoadmap API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This schema is a recommendation for the transfer of DMP metadata between systems. The specification was created by the [RDA Common Standard Working Group](https://rd-alliance.org/groups/dmp-common-standards-wg) 
 
-## Notes:
+# Table of Contents
+1. [Notes](#notes)
+2. [Heartbeat](#heartbeat)
+3. [Authentication](#authentication)
+4. [Authorization](#authorization)
+5. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
+6. [Create a plan](#create-a-plan)
+7. [Retrieve a plan](#retrieve-a-plan)
+8. [Forthcoming endpoints](#forthcoming-endpoints)
+9. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
+10. [Pagination](#pagination)
+11. [Testing](#testing)
+
+## Notes
 - The `dmp_id` is currently returned as a URL. This will change to a DOI for installations that desire this functionality and have implemented a doi minting plugin (e.g. Datacite, Crossref, etc.). We plan to implement this over the summer.
 - DMPRoadmap does not currently support a separate and distinct Project. The Project title and DMP title are the same for now.
 - DMPRoadmap does not currently support multiple datasets. This means that all exported DMPs will contain a 'Generic Dataset' until we support multiple datasets. We plan to implement these over the summer/fall.
 - DMPRoadmap does not yet support the `ethical_issues` entries. We plan to implement these over the summer.
 
-## Heartbeat:
+## Heartbeat
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
 
 ### GET /api/v1/heartbeat:
@@ -35,7 +48,7 @@ The API will respond with an HTTP status of 200 and the following JSON output:
 }
 ```
 
-## Authentication:
+## Authentication
 This version of the API uses JSON Web Token technology to manage a session. It supports access by Users and ApiClients.
 
 Organizational Admins can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
@@ -70,7 +83,7 @@ DMPRoadmap will then either return a HTTP 401 Unauthorized if the authentication
 }
 ```
 
-## Authorization:
+## Authorization
 The User/ApiClient can begin accessing the other API endpoints once they have been authenticated. They must pass along the JSON Web Token (`access_token` in the JSON response above) that they received from the authentication step to verify their identity in subsequent calls to the API.
 
 The token should be sent in the HTTP Headers of each request:
@@ -94,7 +107,7 @@ If any API request is missing the authorization token or the token has expired t
   "errors": ["Missing token || Invalid token"],
 }
 ```
-## Retrieve a list of available DMP Templates:
+## Retrieve a list of DMP Templates
 
 An authenticated request can be made to retrieve a list of templates. The templates it returns are either publicly visible funder templates or organizational templates that have been created for your organization. If your organization has customized a funder template, the customized version is returned.
 
@@ -145,7 +158,7 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
 }
 ```
 
-## Create a Plan:
+## Create a Plan
 If the User is an Admin they can retrieve any plan for their Organization. If an ApiClient, then the plan must have been created by that client (this may change as we define further use cases).
 
 When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
@@ -366,17 +379,12 @@ In situations where the plan does not exist or the caller does not have permissi
 }
 ```
 
-## Retrieve a list of plans - _forthcoming_
-Allows the caller to retrieve a list of their plans. The JSON output for this will contain only minimal metadata to ensure that the response time is efficient. The caller can then make subsequent calls to retrieve the full JSON for the plans they are interested in.
+## Forthcoming Endpoints
 
-## Update a plan - _forthcoming_
-Allows the caller to update a plan (assuming they have permission)
-
-## Retrieve the full text of a plan - _forthcoming_
-This endpoint css only available to OrgAdmins. It allows them to retrieve the full question + answer text for one of their Organization's plans. The ability to do this will be configurable by Organization to accommodate scenarios where doing so would violate privacy guidelines.
-
-## Delete/Archive a plan - _forthcoming_
-Allows the OrgAdmin or ApiClient to archive a plan. 
+- Retrieve a list of plans - Allows the caller to retrieve a list of their plans. The JSON output for this will contain only minimal metadata to ensure that the response time is efficient. The caller can then make subsequent calls to retrieve the full JSON for the plans they are interested in.
+- Update a plan - Allows the caller to update a plan (assuming they have permission)
+- Retrieve the full text of a plan - This endpoint css only available to OrgAdmins. It allows them to retrieve the full question + answer text for one of their Organization's plans. The ability to do this will be configurable by Organization to accommodate scenarios where doing so would violate privacy guidelines.
+- Archive a plan - Allows the OrgAdmin or ApiClient to archive a plan. 
 
 ## Internal DMPRoadmap errors
 In the event that a fatal error is thrown from any of the API endpoints an HTTP 500 Internal Server Error will be returned along with the following JSON body:
@@ -396,7 +404,7 @@ In the event that a fatal error is thrown from any of the API endpoints an HTTP 
 
 You will need to check your logs to determine the root cause of the fatal error.
 
-## Pagination:
+## Pagination
 
 By default all endpoints that return multiple items are paginated. You can specify the default and maximum allowable `per_page` in your `config/initializers/dmproadmap.rb` file. 
 
@@ -423,7 +431,7 @@ The JSON response will contain useful information for the caller who can then us
 }
 ```
 
-## Testing:
+## Testing
 The following Ruby code is provided as an example of how one can programmatically authenticate and then access the API. Feel free to use it as a reference. 
 ```ruby
     DMPROADMAP_URL = 'https://my.site.org/api/v1'.freeze
