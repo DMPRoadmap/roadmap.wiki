@@ -60,7 +60,7 @@ curl -v -X POST https://localhost:3000/api/v1/authenticate \
 ```
 
 ### Response
-The DMPTool will then either return a HTTP 401 Unauthorized if the authentication failed (see JSON Body below) or an HTTP 200 Ok if the request succeeds along with a JSON Web Token:
+DMPRoadmap will then either return a HTTP 401 Unauthorized if the authentication failed (see JSON Body below) or an HTTP 200 Ok if the request succeeds along with a JSON Web Token:
 ```JSON
 {
   "access_token": "eyJhbGciOiJIUzUxMiIsImtpZCI6IkM4MVV6dG9jaHFGOEhMTWxHbHZRUHZCWnJySmx3UTNfOW1PQkROWUMwUGMifQ.eyJpc3MiOiJEbXBodWI6OkFwcGxpY2F0aW9uIiwiaWF0IjoxNTY3NTM3MDg0LCJqdGkiOiI2YzEyNTVjMC1iOWU4LTRiODgtOGZjZC1kYjlhODJiOWFiMjYiLCJjbGllbnQiOnsiaWQiOiJDODFVenRvY2hxRjhITE1sR2x2UVB2Qlpyckpsd1EzXzltT0JETllDMFBjIiwidG9rZW5fc2VjcmV0IjoiNzZhNzVkMDMtMTVmYy00MDZjLWFhMjMtZmM0N2RkYmY3MDUxIn19.f7w_RV62VY4o058-vTK1mvkO-oVnzOnvydCgH9022U9KxspKmmXN2z-4wIauRKIc8nU74wpW3AccUYE0BqeNvQ",
@@ -338,7 +338,7 @@ If the request was successful an HTTP 200 is returned along with the following J
       ],
       "extension": [
         {
-          "dmptool": {
+          "dmproadmap": {
             "template": {
               "id": 437,
               "title": "EF - Biochemistry"
@@ -406,7 +406,7 @@ The JSON response will contain useful information for the caller who can then us
 ```JSON
 {
   "application": "DMPRoadmap",
-  "source": "GET https://dmptool.org/api/v1/templates",
+  "source": "GET https://locoalhost:3000/api/v1/templates",
   "time": "2020-02-07 14:04:01 UTC",
   "caller": "User/ApiClient name",
   "code": 200,
