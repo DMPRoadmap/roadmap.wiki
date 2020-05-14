@@ -1,3 +1,6 @@
+_**DRAFT**_
+---
+
 # DMPRoadmap API - Version 1
 
 This version of the DMPRoadmap API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This schema is a recommendation for the transfer of DMP metadata between systems. The specification was created by the [RDA Common Standard Working Group](https://rd-alliance.org/groups/dmp-common-standards-wg) 
@@ -8,10 +11,34 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 - DMPRoadmap does not currently support multiple datasets. This means that all exported DMPs will contain a 'Generic Dataset' until we support multiple datasets. We plan to implement these over the summer/fall.
 - DMPRoadmap does not yet support the `ethical_issues` entries. We plan to implement these over the summer.
 
-## Authentication:
-This version of the API uses JSON Web Token technology to manage an API client's session. It supports access by Users and ApiClients.
+## Heartbeat:
+The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
 
-Organizational Admins can access the API via their email address and the ApiToken found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin menu -> Api Clients.
+### GET /api/v1/heartbeat:
+Example using curl:
+```shell
+curl -v -X POST https://localhost:3000/api/v1/heartbeat 
+```
+
+### Response:
+The API will respond with an HTTP status of 200 and the following JSON output:
+```JSON
+{
+  "application": "DMPRoadmap",
+  "source": "GET /api/v1/heartbeat",
+  "time": "2020-02-13 19:47:04 UTC",
+  "caller": "::1",
+  "code": 200,
+  "message": "OK",
+  "total_items": 0,
+  "items": []
+}
+```
+
+## Authentication:
+This version of the API uses JSON Web Token technology to manage a session. It supports access by Users and ApiClients.
+
+Organizational Admins can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
 
 ### POST api/v1/authenticate
 This endpoint authenticates the User or ApiClient and returns a JSON Web Token that should be used for all further communication with the API. 
@@ -26,7 +53,7 @@ curl -v -X POST https://localhost:3000/api/v1/authenticate \
 
 Example User login:
 ```shell
-curl -v -X POST https://example.org/api/v1/authenticate \
+curl -v -X POST https://localhost:3000/api/v1/authenticate \
 -H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8" \
 -H "Accept: application/json" \
 -d "{\"grant_type\":\"authorization_code\",\"email\":\"[user email]\",\"code\":\"[user api_token]\"}"
@@ -53,30 +80,20 @@ The token should be sent in the HTTP Headers of each request:
 }
 ```
 
-## Heartbeat:
-The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated for this endpoint.
-
-### GET /api/v1/heartbeat:
-Example using curl:
-```shell
-curl -v -X POST https://localhost:3000/api/v1/heartbeat 
-```
-
-### Response:
-The API will respond with an HTTP status of 200 and the following JSON output:
+If any API request is missing the authorization token or the token has expired then an HTTP 401 Unauthorized will be returned along with the following JSON body:
 ```JSON
-{
+{ 
   "application": "DMPRoadmap",
-  "source": "GET /api/v1/heartbeat",
-  "time": "2020-02-13 19:47:04 UTC",
-  "caller": "::1",
-  "code": 200,
-  "message": "OK",
-  "total_items": 0,
-  "items": []
+  "source": "POST https://localhost:3000/api/v1/plans/",
+  "time": "2020-02-07 14:04:01 UTC",
+  "caller": "User/ApiClient name",
+  "code": 401, 
+  "message": "UNAUTHORIZED", 
+  "total_items": 0, 
+  "items": [],
+  "errors": ["Missing token || Invalid token"],
 }
 ```
-
 ## Retrieve a list of available DMP Templates:
 
 An authenticated request can be made to retrieve a list of templates. The templates it returns are either publicly visible funder templates or organizational templates that have been created for your organization. If your organization has customized a funder template, the customized version is returned.
@@ -129,15 +146,14 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
 ```
 
 ## Create a Plan:
+If the User is an Admin they can retrieve any plan for their Organization. If an ApiClient, then the plan must have been created by that client (this may change as we define further use cases).
 
-The API currently only support the creation of new plans and the retrieval of a plan. We will be building out the ability to update and delete (possibly) in the near future. 
-
-If the User is an Admin then can retrieve any plan for their Organization. If an ApiClient, then the plan must have been created by that client (this may change as we define further use cases).
+When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
 
 ### POST /api/v1/plans
 Example curl:
 ```shell
-curl -v -X POST https://dmptool.org/api/v1/plans
+curl -v -X POST https://localhost:3000/api/v1/plans
   -H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8"
   -H "Accept: application/json"
   -H "Server-Agent: RAMS"
@@ -184,12 +200,27 @@ This endpoint expects you to pass in a RDA Common Standard representation of a D
         }
       ]
     }
-  ]
+  }]
+}
+```
+
+The minimum amount of information required by DMPRoadmap is a DMP title and a contact email:
+```JSON
+{
+  "total_items": 1,
+  "items": [{
+    "dmp": {
+      "title": "Examination of some interesting topics in biochemistry",
+      "contact": {
+        "mbox": "jane.doe@example.edu"
+      }
+    }
+  }]
 }
 ```
 
 ### Response
-If a new DMP was successfully created an HTTP 201 Created:
+If a new DMP was successfully created an HTTP 201 Created is returned:
 ```JSON
 { 
   "application": "DMPRoadmap",
@@ -199,28 +230,12 @@ If a new DMP was successfully created an HTTP 201 Created:
   "code": 201, 
   "message": "CREATED", 
   "total_items": 0, 
-  "items": [
+  "items": [{
     "dmp": "<< See an example of the full DMP JSON below in the 'Retrieve a Plan' section >>"
-  ],
+  }],
   "errors": [],
 }
 ```
-
-If the request was missing the authorization token or the token has expired then an HTTP 401 Unauthorized will be returned along with the following JSON body:
-```JSON
-{ 
-  "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
-  "caller": "User/ApiClient name",
-  "code": 401, 
-  "message": "UNAUTHORIZED", 
-  "total_items": 0, 
-  "items": [],
-  "errors": ["Missing token || Invalid token"],
-}
-```
-
 If the request’s JSON was not properly formatted or does not contain the minimum amount of information to create a new DMP then an HTTP 400 Bad Request will be returned along with the following JSON body:
 ```JSON
 { 
@@ -232,28 +247,11 @@ If the request’s JSON was not properly formatted or does not contain the minim
   "message": "BAD REQUEST", 
   "total_items": 0, 
   "items": [],
-  "errors": ["dmp title cannot be blank", "invalid JSON format", etc.],
+  "errors": ["dmp title cannot be blank", "invalid JSON format", "contact email cannot be blank", "etc."],
 }
 ```
-
-If the DMPTool system is down for maintenance then an HTTP 503 System Unavailable will be returned with no body.
-
-If the DMPTool encountered an internal error an HTTP 500 Internal Server Error will be returned along with the following JSON body:
-```JSON
-{  
-  "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
-  "caller": "User/ApiClient name",
-  "code": 500,
-  "message": "INTERNAL SERVER ERROR", 
-  "total_items": 0, 
-  "items": [],
-  "errors": [], 
-}
-```
-
 ## Retrieve a Plan
+An OrgAdmin can retrieve any plan for their organization. An ApiClient can retrieve any plan created by that client. A User/ApiClient can also retrieve any plan whose visibility is set to 'publicly_visible'.
 
 ### GET /api/v1/plans/[:id] (Retrieve a DMP)
 Example curl:
@@ -262,10 +260,11 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/p
 ```
 
 ### Response:
+If the request was successful an HTTP 200 is returned along with the following JSON content:
 ```JSON
 {
   "application": "DMPRoadmap",
-  "source": "POST https://dmptool.org/api/v1/plans/123",
+  "source": "POST https://localhost:3000/api/v1/plans/123",
   "time": "2020-02-07 14:04:01 UTC",
   "caller": "User/ApiClient name",
   "code": 200,
@@ -348,9 +347,42 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/p
         }
       ]
     }
-  ]
+  }]
 }
 ```
+
+In situations where the plan does not exist or the caller does not have permission to access the plan, an HTTP 404 is returned:
+```JSON
+{ 
+  "application": "DMPRoadmap",
+  "source": "GET https://localhost:3000/api/v1/plans/123",
+  "time": "2020-02-07 14:04:01 UTC",
+  "caller": "User/ApiClient name",
+  "code": 404,
+  "message": "NOT FOUND", 
+  "total_items": 0, 
+  "items": [],
+  "errors": ["dmp could not be found"],
+}
+```
+
+## Internal DMPRoadmap errors
+In the event that a fatal error is thrown from any of the API endpoints an HTTP 500 Internal Server Error will be returned along with the following JSON body:
+```JSON
+{  
+  "application": "DMPRoadmap",
+  "source": "POST https://localhost:3000/api/v1/plans/",
+  "time": "2020-02-07 14:04:01 UTC",
+  "caller": "User/ApiClient name",
+  "code": 500,
+  "message": "INTERNAL SERVER ERROR", 
+  "total_items": 0, 
+  "items": [],
+  "errors": [], 
+}
+```
+
+You will need to check your logs to determine the root cause of the fatal error.
 
 ## Pagination:
 
@@ -358,19 +390,29 @@ By default all endpoints that return multiple items are paginated. You can speci
 
 The User/ApiClient can specify the `page=[n]` and `per_page=[n]` values in the query string when they call the endpoint.
 
-The JSON response will contain useful information for that the caller can then use to step through the pages to retrieve the full set of information:
+The JSON response will contain useful information for the caller who can then use them to step through the pages to retrieve the full set of information:
 ```JSON
 {
+  "application": "DMPRoadmap",
+  "source": "GET https://dmptool.org/api/v1/templates",
+  "time": "2020-02-07 14:04:01 UTC",
+  "caller": "User/ApiClient name",
+  "code": 200,
+  "message": "OK",
   "page": 2,
   "per_page": 20,
   "total_items": 58,
   "prev": "/api/v1/templates?page=1&per_page=20",
   "next": "/api/v1/templates?page=3&per_page=20",
+  "items": [{
+    { "dmp_template": "<< See above for an example of the templates output >>" },
+    { "dmp_template": "<< See above for an example of the templates output >>" }
+  }]
 }
 ```
 
 ## Testing:
-The following Ruby code is provided as an example of how one can programmatically authenticate and then access the API. Feel free to use it as a reference. It is simply an example though and you should follow accepted best practices within your own application code.
+The following Ruby code is provided as an example of how one can programmatically authenticate and then access the API. Feel free to use it as a reference. 
 ```ruby
     DMPROADMAP_URL = 'https://my.site.org/api/v1'.freeze
     CLIENT_ID = 12345.freeze
