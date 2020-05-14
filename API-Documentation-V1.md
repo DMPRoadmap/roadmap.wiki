@@ -366,16 +366,16 @@ In situations where the plan does not exist or the caller does not have permissi
 }
 ```
 
-## Retrieve a list of plans _forthcoming_
+## Retrieve a list of plans - _forthcoming_
 Allows the caller to retrieve a list of their plans. The JSON output for this will contain only minimal metadata to ensure that the response time is efficient. The caller can then make subsequent calls to retrieve the full JSON for the plans they are interested in.
 
-## Update a plan _forthcoming_
+## Update a plan - _forthcoming_
 Allows the caller to update a plan (assuming they have permission)
 
-## Retrieve the full text of a plan _forthcoming_
+## Retrieve the full text of a plan - _forthcoming_
 This endpoint css only available to OrgAdmins. It allows them to retrieve the full question + answer text for one of their Organization's plans. The ability to do this will be configurable by Organization to accommodate scenarios where doing so would violate privacy guidelines.
 
-## Delete/Archive a plan _forthcoming_
+## Delete/Archive a plan - _forthcoming_
 Allows the OrgAdmin or ApiClient to archive a plan. 
 
 ## Internal DMPRoadmap errors
@@ -416,10 +416,10 @@ The JSON response will contain useful information for the caller who can then us
   "total_items": 58,
   "prev": "/api/v1/templates?page=1&per_page=20",
   "next": "/api/v1/templates?page=3&per_page=20",
-  "items": [{
+  "items": [
     { "dmp_template": "<< See above for an example of the templates output >>" },
     { "dmp_template": "<< See above for an example of the templates output >>" }
-  }]
+  ]
 }
 ```
 
