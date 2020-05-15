@@ -30,7 +30,7 @@ The API provides a heartbeat endpoint that can be pinged to determine if it is o
 ### GET /api/v1/heartbeat:
 Example using curl:
 ```shell
-curl -v -X GET https://localhost:3000/api/v1/heartbeat 
+curl -v GET https://localhost:3000/api/v1/heartbeat 
 ```
 
 ### Response:
