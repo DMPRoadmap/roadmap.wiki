@@ -163,6 +163,8 @@ If the User is an Admin they can retrieve any plan for their Organization. If an
 
 When a plan is created via the API, the individual designated as the 'contact' becomes the owner of the plan. If the email address is already recognized by the system it will simply connect the plan to that user's account. If the email address is not recognized the system will send an invitation to the user and connect them to the new plan.
 
+The default DCC template will be used if you do not specify a template in the `extensions` block.
+
 ### POST /api/v1/plans
 Example curl:
 ```shell
@@ -209,6 +211,15 @@ This endpoint expects you to pass in a RDA Common Standard representation of a D
           "contributor_id": {
             "type": "orcid",
             "identifier": "https://orcid.org/0000-0000-0000-0000"
+          }
+        }
+      ],
+      "extension": [
+        {
+          "dmptool": {
+            "template": {
+              "id": 3
+            }
           }
         }
       ]
