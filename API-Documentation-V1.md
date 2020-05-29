@@ -169,7 +169,7 @@ The default DCC template will be used if you do not specify a template in the `e
 Example curl:
 ```shell
 curl -v -X POST https://localhost:3000/api/v1/plans
-  -H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8"
+  -H "Content-Type: application/json"
   -H "Accept: application/json"
   -H "Server-Agent: RAMS"
   -H "Authorization: Bearer [Your Authorization Token]"
