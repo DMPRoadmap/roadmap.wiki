@@ -12,11 +12,12 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 4. [Authorization](#authorization)
 5. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
 6. [Create a plan](#create-a-plan)
-7. [Retrieve a plan](#retrieve-a-plan)
-8. [Forthcoming endpoints](#forthcoming-endpoints)
-9. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
-10. [Pagination](#pagination)
-11. [Testing](#testing)
+7. [Retrieve a list of plans](#retrieve-a-list-of-plans)
+8. [Retrieve a plan](#retrieve-a-plan)
+9. [Forthcoming endpoints](#forthcoming-endpoints)
+10. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
+11. [Pagination](#pagination)
+12. [Testing](#testing)
 
 ## Notes
 - The `dmp_id` is currently returned as a URL. This will change to a DOI for installations that desire this functionality and have implemented a doi minting plugin (e.g. Datacite, Crossref, etc.). We plan to implement this over the summer.
@@ -39,7 +40,7 @@ The API will respond with an HTTP status of 200 and the following JSON output:
 {
   "application": "DMPRoadmap",
   "source": "GET /api/v1/heartbeat",
-  "time": "2020-02-13 19:47:04 UTC",
+  "time": "2020-02-13T19:47:04-07:00",
   "caller": "::1",
   "code": 200,
   "message": "OK",
@@ -97,8 +98,8 @@ If any API request is missing the authorization token or the token has expired t
 ```JSON
 { 
   "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "POST /api/v1/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 401, 
   "message": "UNAUTHORIZED", 
@@ -124,7 +125,7 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
 {
   "application": "DMPRoadmap",
   "source": "GET /api/v1/templates",
-  "time": "2020-05-13 22:23:29 UTC",
+  "time": "2020-05-13T22:23:29-07:00",
   "caller": "the User/ApiClient name",
   "code": 200,
   "message": "OK",
@@ -138,8 +139,8 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
         "title": "EF - Biochemistry",
         "description": "A biochemistry template for the Example Funder",
         "version": 3,
-        "created": "2018-02-13 07:18:08 UTC",
-        "modified": "2018-04-18 18:18:36 UTC",
+        "created": "2018-02-13T07:18:08Z",
+        "modified": "2018-04-18T18:18:36Z",
         "affiliation": {
           "name": "Example Funder",
           "abbreviation": "EF",
@@ -248,8 +249,8 @@ If a new DMP was successfully created an HTTP 201 Created is returned:
 ```JSON
 { 
   "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "POST /api/v1/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 201, 
   "message": "CREATED", 
@@ -264,8 +265,8 @@ If the request’s JSON was not properly formatted or does not contain the minim
 ```JSON
 { 
   "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "POST /api/v1/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 400,
   "message": "BAD REQUEST", 
@@ -274,13 +275,69 @@ If the request’s JSON was not properly formatted or does not contain the minim
   "errors": ["dmp title cannot be blank", "invalid JSON format", "contact email cannot be blank", "etc."],
 }
 ```
+## Retrieve a List of Plans
+An OrgAdmin can retrieve a list of plans for their organization and any plans that are publicly visible. An ApiClient can retrieve a list of plans created that they have created and any plans that are publicly visible.
+
+The list contains an abbreviated version of the RDA common standard schema. Subsequent requests for a specific plan can be made to retrieve the full metadata for the plan.
+
+### GET /api/v1/plans
+Example curl:
+```shell 
+curl -v -H "Authorization: Bearer [access token]" https://dmptool-stg.cdlib.org/api/v1/plans
+```
+
+### Response: 
+If the request was successful an HTTP 200 is returned along with the following JSON content (only displaying the 1st of 20 results):
+```JSON
+{
+  "application": "DMPRoadmap",
+  "source": "GET /api/v1/plans",
+  "time": "2020-06-11T15:32:04-07:00",
+  "caller": "User/ApiClient name",
+  "code": 200,
+  "message": "OK",
+  "page": 1,
+  "per_page": 20,
+  "total_items": 248,
+  "next": "/api/v1/plans?page=2&per_page=20",
+  "items": [
+    {
+      "dmp": {
+        "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSON-schema/1.0",
+        "title": "USGS CDR/ECV DMP",
+        "language": "eng",
+        "created": "2013-01-07T19:06:11Z",
+        "modified": "2020-04-27T22:38:23Z",
+        "ethical_issues_exist": "unknown",
+        "dmp_id": {
+          "type": "url",
+          "identifier": "http://localhost:3000/api/v1/plans/5119"
+        },
+        "contact": {
+          "name": "Jane Doe",
+          "mbox": "jane.doe@example.org",
+          "affiliation": {
+            "name": "Example University",
+            "abbreviation": "EU",
+            "affiliation_id": {
+              "type": "ror",
+              "identifier": "https://ror.org/124abc0000a"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
 ## Retrieve a Plan
 An OrgAdmin can retrieve any plan for their organization. An ApiClient can retrieve any plan created by that client. A User/ApiClient can also retrieve any plan whose visibility is set to 'publicly_visible'.
 
 ### GET /api/v1/plans/[:id] (Retrieve a DMP)
 Example curl:
 ```shell
-curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/plans/3572
+curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/plans/123
 ```
 
 ### Response:
@@ -288,7 +345,7 @@ If the request was successful an HTTP 200 is returned along with the following J
 ```JSON
 {
   "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/123",
+  "source": "GET /api/v1/plans/123",
   "time": "2020-02-07 14:04:01 UTC",
   "caller": "User/ApiClient name",
   "code": 200,
@@ -299,8 +356,8 @@ If the request was successful an HTTP 200 is returned along with the following J
       "schema": "https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/tree/master/examples/JSON/JSSON-schema/1.0",
       "title": "Examination of some interesting topics in biochemistry",
       "language": "eng",
-      "created": "2019-08-19 15:45:07 UTC",
-      "modified": "2020-04-24 22:28:22 UTC",
+      "created": "2019-08-19T15:45:07Z",
+      "modified": "2020-04-24T22:28:22Z",
       "ethical_issues_exist": "unknown",
       "dmp_id": {
         "type": "url",
@@ -357,7 +414,15 @@ If the request was successful an HTTP 200 is returned along with the following J
           "dataset_id": {
             "type": "url",
             "identifier": "http://localhost:3000/api/v1/plans/123"
-          }
+          },
+          "distribution": [
+            {
+              "title": "PDF - Testing our maDMP JSON export",
+              "data_access": "open",
+              "download_url": "http://localhost:3000/plans/123/export.pdf",
+              "format": ["application/pdf"]
+            }
+          ]
         }
       ],
       "extension": [
@@ -379,8 +444,8 @@ In situations where the plan does not exist or the caller does not have permissi
 ```JSON
 { 
   "application": "DMPRoadmap",
-  "source": "GET https://localhost:3000/api/v1/plans/123",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "GET /api/v1/plans/123",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 404,
   "message": "NOT FOUND", 
@@ -392,7 +457,6 @@ In situations where the plan does not exist or the caller does not have permissi
 
 ## Forthcoming Endpoints
 
-- Retrieve a list of plans - Allows the caller to retrieve a list of their plans. The JSON output for this will contain only minimal metadata to ensure that the response time is efficient. The caller can then make subsequent calls to retrieve the full JSON for the plans they are interested in.
 - Update a plan - Allows the caller to update a plan (assuming they have permission)
 - Retrieve the full text of a plan - This endpoint css only available to OrgAdmins. It allows them to retrieve the full question + answer text for one of their Organization's plans. The ability to do this will be configurable by Organization to accommodate scenarios where doing so would violate privacy guidelines.
 - Archive a plan - Allows the OrgAdmin or ApiClient to archive a plan. 
@@ -402,8 +466,8 @@ In the event that a fatal error is thrown from any of the API endpoints an HTTP 
 ```JSON
 {  
   "application": "DMPRoadmap",
-  "source": "POST https://localhost:3000/api/v1/plans/",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "POST /api/v1/plans/",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 500,
   "message": "INTERNAL SERVER ERROR", 
@@ -425,8 +489,8 @@ The JSON response will contain useful information for the caller who can then us
 ```JSON
 {
   "application": "DMPRoadmap",
-  "source": "GET https://locoalhost:3000/api/v1/templates",
-  "time": "2020-02-07 14:04:01 UTC",
+  "source": "GET /api/v1/templates",
+  "time": "2020-02-07T14:04:01-07:00",
   "caller": "User/ApiClient name",
   "code": 200,
   "message": "OK",
