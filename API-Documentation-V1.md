@@ -283,7 +283,7 @@ The list contains an abbreviated version of the RDA common standard schema. Subs
 ### GET /api/v1/plans
 Example curl:
 ```shell 
-curl -v -H "Authorization: Bearer [access token]" https://dmptool-stg.cdlib.org/api/v1/plans
+curl -v -H "Authorization: Bearer [access token]" https://localhost:3000/api/v1/plans
 ```
 
 ### Response: 
