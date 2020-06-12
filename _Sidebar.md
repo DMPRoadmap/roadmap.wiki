@@ -4,6 +4,7 @@
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
+* [Google Analytics](https://github.com/DMPRoadmap/roadmap/wiki/Setting-up-Google-Analytics)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
 * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)   
     * [Through Pootle](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
