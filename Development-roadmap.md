@@ -1,12 +1,12 @@
 ### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
-
-### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
+### [Current sprint board](https://github.com/DMPRoadmap/roadmap/projects/5)
+### [Backlog](https://github.com/DMPRoadmap/roadmap/projects/4)      
 
 ### Recent new features 
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
-- Usage dashboard improvements: additional stats, remove test plans from count, provide funder view
+- Usage dashboard improvements: additional stats, filter test plans, provide funder view
 - Google Analytics integration
 - RoR & FundRef integration 
 - Multiple contributors and project start/end date for conformance with maDMP standard
