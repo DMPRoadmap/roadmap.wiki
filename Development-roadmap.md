@@ -6,22 +6,22 @@
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
-- Usage dashboard improvements [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-3014138): additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
+- Usage dashboard improvements: additional stats, remove test plans from count, provide funder view
+- Google Analytics integration
+- RoR & FundRef integration 
+- Multiple contributors and project start/end date for conformance with maDMP standard
 
-### Development roadmap for Spring / Summer 2020
-- Updates to translations to allow templates & guidance content to also be translated 
-- Amend the default template into a machine-actionable DMP conforming to the RDA Common standard with integrations to metadata standards directory, re3data, licence picker etc
+### Development roadmap for Summer/Autumn 2020
+- Rails 5 migration
+- Usability improvements to plan creation and edit views 
+- API compliant with maDMP common standard 
+- Json DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
+- Integrations with FAIRsharing, re3data 
 - Assign DOIs to public DMPs 
-- Revise create plan wizard
-- Guidance selection optimization: workflow for selecting and saving guidance on project details page ideas for improvement include:
-    - autosaving info on this page   
-    - redesigning page layout so there is only one "Submit" button   
-    - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
-
+- Updates to translations to allow templates & guidance content to also be translated 
 - Regional filtering 
-- Export to Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 
-### Development roadmap for Autumn / Winter 2020
+### Development roadmap for Winter 2020
 - Allow admins to pre-define a subset of ‘good’ institutionally shared plans
 - Plan versioning / a lifecycle to indicate the status of plans
 - Enable Super Admins (or admins) to edit static pages 
@@ -29,7 +29,7 @@
 
 ### Ongoing system improvements
 - Infrastructure improvements [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-2848360) (migrate to Rails 5 and Ruby update)
-- Increasing test coverage 
+- Increasing automated test coverage 
 - Usability / workflow optimisation
 - Utilise maDMPs by integrating with other tools e.g. CRIS systems, repositories, ethics tools like Infonethica or Privacy Perfect
   
