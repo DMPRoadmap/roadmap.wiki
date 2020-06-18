@@ -14,6 +14,7 @@
 ### Development roadmap for Summer/Autumn 2020
 - Rails 5 migration
 - Usability improvements to plan creation and edit views 
+- Extending plan review assignment / tracking functionality
 - API compliant with maDMP common standard 
 - Json DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 - Integrations with FAIRsharing, re3data 
