@@ -7,12 +7,12 @@
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
 - Usage dashboard improvements: additional stats, filter test plans, provide funder view
-- Google Analytics integration
-- RoR & FundRef integration 
-- Multiple contributors and project start/end date for conformance with maDMP standard
+- Google Analytics integration [#2344](https://github.com/DMPRoadmap/roadmap/issues/2344)
+- RoR & FundRef integration [#2339](https://github.com/DMPRoadmap/roadmap/issues/2339)
+- Multiple contributors and project start/end date for conformance with maDMP standard [#2349](https://github.com/DMPRoadmap/roadmap/issues/2349) and [#2409](https://github.com/DMPRoadmap/roadmap/issues/2409)
 
 ### Development roadmap for Summer/Autumn 2020
-- Rails 5 migration
+- [Rails 5 migration](https://github.com/DMPRoadmap/roadmap/issues?q=is%3Aissue+is%3Aopen+label%3Arails5)
 - Usability improvements to plan creation and edit views [#2365](https://github.com/DMPRoadmap/roadmap/issues/2365)
 - Extending plan review assignment / tracking functionality
 - API compliant with maDMP common standard [#2567](https://github.com/DMPRoadmap/roadmap/issues/2567)
