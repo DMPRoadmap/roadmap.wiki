@@ -15,7 +15,7 @@
 - Rails 5 migration
 - Usability improvements to plan creation and edit views [#2365](https://github.com/DMPRoadmap/roadmap/issues/2365)
 - Extending plan review assignment / tracking functionality
-- API compliant with maDMP common standard 
+- API compliant with maDMP common standard [#2567]
 - Json DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 - Integrations with FAIRsharing, re3data 
 - Assign DOIs to public DMPs [#2351](https://github.com/DMPRoadmap/roadmap/issues/2351)
