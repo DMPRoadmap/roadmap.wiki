@@ -17,7 +17,7 @@
 - API compliant with maDMP common standard 
 - Json DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 - Integrations with FAIRsharing, re3data 
-- Assign DOIs to public DMPs 
+- Assign DOIs to public DMPs [#2351](https://github.com/DMPRoadmap/roadmap/issues/2351)
 - Updates to translations to allow templates & guidance content to also be translated 
 - Regional filtering 
 
