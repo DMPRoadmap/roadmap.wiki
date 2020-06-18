@@ -2,13 +2,11 @@
 
 ### [Backlog of post MVP work](https://github.com/DMPRoadmap/roadmap/projects/4)      
 
-### Current schedule (Nov 2019 - Feb 2020)
+### Recent new features 
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
-- Regional filtering 
-- Export to Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
-- Usage dashboard [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-3014138): additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
+- Usage dashboard improvements [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-3014138): additional stats, remove test plans from count, provide funder view based on plans created using their templates (by all users irrespective of org) rather than just those affiliated with them
 
 ### Development roadmap for Spring / Summer 2020
 - Updates to translations to allow templates & guidance content to also be translated 
@@ -19,6 +17,9 @@
     - autosaving info on this page   
     - redesigning page layout so there is only one "Submit" button   
     - moving Guidance selection to next tab for Plan Overview (user feedback suggests many don't notice the Guidance selection at all on this tab) - this would help create a smooth flow through plan creation tabs  
+
+- Regional filtering 
+- Export to Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132)
 
 ### Development roadmap for Autumn / Winter 2020
 - Allow admins to pre-define a subset of ‘good’ institutionally shared plans
