@@ -1,12 +1,13 @@
-# API Documentation
-The API currently has 4 endpoints: Plans, Guidance, Templates, and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
+# API v0 Documentation
+The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
 
 ## Table of Contents
 1. [Shared Headers](#shared-headers)
 2. [Templates](#templates)
 3. [Guidance](#guidance)
 4. [Plans](#plans)
-5. [Statistics](#statistics)
+5. [Departments](#departments)
+6. [Statistics](#statistics)
 
 ## Shared Headers
 For all api calls, the following headers are expected:
@@ -226,6 +227,18 @@ The response to this call will return some metadata about the newly created plan
     }
 }
 ```
+
+## Departments
+| Command           | Method | Route                                | Description                                |
+|-------------------|--------|--------------------------------------|--------------------------------------------|
+| departments       | GET    | /api/v0/departments                  | The list of your organization's departments|
+| departments_users | GET    | /api/v0/departments/users            | The list of users by department            |
+| assign_users      | PATCH  | /api/v0/departments/:id/assign_users | Attaches the specified users to the department |
+| unassign_users    | PATCH  | /api/v0/departments/:id/unassign_users | Detaches the specified users from the department |
+
+The departments endpoint allows you to perform batch updates that can assign or unassign users from your departments.
+
+
 
 ## Statistics
 | Command           | Method | Route                                | Description                                |
