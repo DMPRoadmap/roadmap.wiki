@@ -238,7 +238,68 @@ The response to this call will return some metadata about the newly created plan
 
 The departments endpoint allows you to perform batch updates that can assign or unassign users from your departments.
 
+### Departments
+This API endpoint returns the list of your organization's departments. You should use the 'id' when assigning/unassigning users in subsequent calls to the other methods.
+```JSON
+[
+  {
+    "code": <string>,
+    "name": <string>,
+    "id": <integer>
+  }
+]
+```
 
+### Departments Users
+This API will return a list of departments and the users (email address) currently associated with those departments. All users who are not assigned to a specific department appear in the section with a department id of 'null'
+```JSON
+[
+  {
+    "code": <string>,
+    "name": <string>,
+    "id": <integer>,
+    "users": [
+      {
+        "email": <string>
+      }
+    ]
+  },
+  {
+    "code": null,
+    "name": null,
+    "id": null,
+    "users": [
+      {
+        "email": <string>
+      }
+    ]
+  }
+]
+```
+
+### Assign Users
+This endpoint will assign all of the users you specify (by email address) to the department identified (by id) in the URL. It expects the following JSON body:
+```JSON
+{
+  "users" : [
+    <string>,
+    <string>
+  ]
+}
+```
+And returns the updated list of departments and users (see the 'Department Users' section above)
+
+### Unassign Users
+This endpoint will unassign all of the users you specify (by email address) from the department identified (by id) in the URL. It expects the following JSON body:
+```JSON
+{
+  "users" : [
+    <string>,
+    <string>
+  ]
+}
+```
+And returns the updated list of departments and users (see the 'Department Users' section above)
 
 ## Statistics
 | Command           | Method | Route                                | Description                                |
