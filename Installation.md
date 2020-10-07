@@ -45,7 +45,7 @@ You may also find the following resources useful:
     EDITOR=[my_fab_editor] rails credentials:edit
     ``` 
 This command will open an editor of your choice. You will need to copy the text bellow with your correct info and save. The new file will appear under `config/`:
-    ```bash
+```bash
     # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
     secret_key_base: "replace_with_your_secret_key" 
     # used in config/initializers/devise.rb
@@ -56,7 +56,7 @@ This command will open an editor of your choice. You will need to copy the text 
     recaptcha: 
      site_key: 'replace_this_with_your_public_key'
      secret_key: 'replace_this_with_your_private_key'
-     ```
+```
 
 * Run bundler and load the latest DB schema
     ```bash
