@@ -68,6 +68,6 @@ It would be better though to add them to a separate `lib/my_app/controllers/publ
 
 ```
 
-With this approach we only need to ensure that out include statement is in the controller during future merges of the latest DMPRoadmap codebase.
+With this approach we only need to ensure that our include statement is in the controller during future merges of the latest DMPRoadmap codebase.
 
 The mixin approach though doesn't always work. Sometimes you may need to update the existing files directly. If you do need to do this, we recommend commenting out the original line of code and adding your changed version below it. We also recommend placing comments around the change to help highlight it during future merges.
