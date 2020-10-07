@@ -1,12 +1,12 @@
 ## Requirements
 Roadmap is a **Ruby on Rails** application that requires the following: 
-* **Ruby** >= `2.4.4`
-* **Rails** >= `4.2.10` (`5.0.0+` to be tested soon)
+* **Ruby** >= `2.6.3`
+* **Rails** >= `5.2`
 * **PostgreSQL** `>= 9.2` or **MySQL** `>= 5.5`
 * **Node.js** `8.x` for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
 * **ImageMagick** used by the Dragonfly gem to manage logos
 
-Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: http://rubyonrails.org
+Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: 
 
 Further details on how to install the database server and create your first user and database. Be sure to follow the instructions for your particular environment.
 
@@ -40,10 +40,23 @@ You may also find the following resources useful:
     bin/setup
     ```
 
-* Create an environment variable for your instance's secret (as defined in `config/secrets.yml`). You should use the following command to generate secrets for each of your environments, storing the production one in the environment variable:
+* To create environment variables one would need to generate credentials and that will be added to `config/credentials.yml.enc`. To do so, you should use the following command to create and open `credentials.yml.enc`:
     ```bash
-    rake secret
+    EDITOR=[my_fab_editor] rails credentials:edit
     ``` 
+This command will open an editor of your choico. You will need to copy the text bellow with your correct info and save. The new file will appear under `config/`:
+    ```bash
+    # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
+    secret_key_base: "replace_with_your_secret_key" 
+    # used in config/initializers/devise.rb
+    devise_pepper: "replace_with_your_pepper"
+    #used in config/initializers/dragonfly.rb
+    dragonfly_secret: "replace_with_your_dregaonfly_secret"
+    # used in recaptcha.rb
+    recaptcha: 
+     site_key: 'replace_this_with_your_public_key'
+     secret_key: 'replace_this_with_your_private_key'
+    ```
 
 * Run bundler and load the latest DB schema
     ```bash
