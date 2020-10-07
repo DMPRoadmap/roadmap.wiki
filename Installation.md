@@ -90,6 +90,8 @@ You should perform the following tasks prior to deploying the system on a server
 
 * Delete the users included in the `seeds.rb` file (e.g. `super_admin@example.com`) or at least change their passwords.
 
+* Make sure you change `Rails.application.routes.default_url_options[:host] = "example.org"` line 100 `config/environments/production.rb
+
 * Make sure you have created credentials file for your `config/credentials.yml.enc` file (see instructions above).
 
 * Update the site's [Branding](https://github.com/DMPRoadmap/roadmap/wiki/branding).
