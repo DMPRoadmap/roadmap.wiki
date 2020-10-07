@@ -96,6 +96,4 @@ You should perform the following tasks prior to deploying the system on a server
 
 * Update the mailer url in `config/environments/production.rb` (line 68).
 
-* Designate/create an organization that will become the generic catch-all Org for the application. Users who do not specify and Org from the dropdown list when they create their account will become associated with this generic Org. To designate the Org as the 'other' organization you must set its `orgs.is_other` value to true
-
 * Designate/create a default template. If a user creates a plan and specifies no research organization and no funder (or a combination that results in no published templates) then their plan is created using a default template. You must define your default template in the DB by setting `templates.is_default` equal to true.
