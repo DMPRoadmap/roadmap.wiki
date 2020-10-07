@@ -11,6 +11,7 @@
 ## Developers
 
 - Fixed a bug that was preventing users from creating a plan by clicking the icon on the Public Plans page and from the organizational plans table on the My Dashaboard page - [Issue 2580](https://github.com/DMPRoadmap/roadmap/issues/2580)
+- Soft launch of the new APIClients section (introduced in v2.2 but worth re-mentioning) that allows you to define systems that will integrate with your installation (as opposed to organizational admins). These new API clients can only [API v1](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation-V1) and have very restricted access to DMPs. The functionality available for these clients will continue to grow over the coming years. Please refer to our [development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap) for details.
 
 ### Upgrade to Rails 5.2
 
