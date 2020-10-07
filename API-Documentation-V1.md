@@ -1,6 +1,3 @@
-_**DRAFT**_
----
-
 # DMPRoadmap API - Version 1
 
 This version of the DMPRoadmap API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This schema is a recommendation for the transfer of DMP metadata between systems. The specification was created by the [RDA Common Standard Working Group](https://rd-alliance.org/groups/dmp-common-standards-wg) 
@@ -14,16 +11,15 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 6. [Create a plan](#create-a-plan)
 7. [Retrieve a list of plans](#retrieve-a-list-of-plans)
 8. [Retrieve a plan](#retrieve-a-plan)
-9. [Forthcoming endpoints](#forthcoming-endpoints)
 10. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
 11. [Pagination](#pagination)
 12. [Testing](#testing)
 
 ## Notes
-- The `dmp_id` is currently returned as a URL. This will change to a DOI for installations that desire this functionality and have implemented a doi minting plugin (e.g. Datacite, Crossref, etc.). We plan to implement this over the summer.
 - DMPRoadmap does not currently support a separate and distinct Project. The Project title and DMP title are the same for now.
-- DMPRoadmap does not currently support multiple datasets. This means that all exported DMPs will contain a 'Generic Dataset' until we support multiple datasets. We plan to implement these over the summer/fall.
-- DMPRoadmap does not yet support the `ethical_issues` entries. We plan to implement these over the summer.
+- DMPRoadmap does not currently support multiple datasets. This means that all exported DMPs will contain a 'Generic Dataset' until we support multiple datasets.
+- DMPRoadmap does not yet support the `ethical_issues` entries.
+- DMPRoadmap will be moving towards full support of all elements of the RDA standard over the next several years.
 
 ## Heartbeat
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
@@ -60,12 +56,12 @@ This endpoint authenticates the User or ApiClient and returns a JSON Web Token t
 Example ApiClient login:
 ```shell
 curl -v -X POST https://localhost:3000/api/v1/authenticate \
--H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8" \
+-H "Content-Type: application/json" \
 -H "Accept: application/json" \
 -d "{\"grant_type\":\"client_credentials\",\"client_id\":\"[api_client client_id]\",\"client_secret\":\"[api_client client_secret]\"}"
 ```
 
-Example User login:
+Example Organizational Admin login:
 ```shell
 curl -v -X POST https://localhost:3000/api/v1/authenticate \
 -H "Content-Type: application/x-www-form-urlencoded;charset=UTF-8" \
@@ -117,7 +113,7 @@ This endpoint accepts a `page=[n]` and `per_page=[n]` query parameter. See more 
 
 Example curl:
 ```shell
-curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/templates
+curl -v -H "Accept: application/json" -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/templates
 ```
 
 ### Response:
@@ -126,7 +122,7 @@ curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/t
   "application": "DMPRoadmap",
   "source": "GET /api/v1/templates",
   "time": "2020-05-13T22:23:29-07:00",
-  "caller": "the User/ApiClient name",
+  "caller": "your User/ApiClient name",
   "code": 200,
   "message": "OK",
   "page": 1,
@@ -172,7 +168,7 @@ Example curl:
 curl -v -X POST https://localhost:3000/api/v1/plans
   -H "Content-Type: application/json"
   -H "Accept: application/json"
-  -H "Server-Agent: RAMS"
+  -H "Server-Agent: Your Application Name"
   -H "Authorization: Bearer [Your Authorization Token]"
 ```
 
@@ -283,7 +279,7 @@ The list contains an abbreviated version of the RDA common standard schema. Subs
 ### GET /api/v1/plans
 Example curl:
 ```shell 
-curl -v -H "Authorization: Bearer [access token]" https://localhost:3000/api/v1/plans
+curl -v -H "Accept: application/json" -H "Authorization: Bearer [access token]" https://localhost:3000/api/v1/plans
 ```
 
 ### Response: 
@@ -337,7 +333,7 @@ An OrgAdmin can retrieve any plan for their organization. An ApiClient can retri
 ### GET /api/v1/plans/[:id] (Retrieve a DMP)
 Example curl:
 ```shell
-curl -v -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/plans/123
+curl -v -H "Accept: application/json" -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/plans/123
 ```
 
 ### Response:
@@ -454,12 +450,6 @@ In situations where the plan does not exist or the caller does not have permissi
   "errors": ["dmp could not be found"],
 }
 ```
-
-## Forthcoming Endpoints
-
-- Update a plan - Allows the caller to update a plan (assuming they have permission)
-- Retrieve the full text of a plan - This endpoint css only available to OrgAdmins. It allows them to retrieve the full question + answer text for one of their Organization's plans. The ability to do this will be configurable by Organization to accommodate scenarios where doing so would violate privacy guidelines.
-- Archive a plan - Allows the OrgAdmin or ApiClient to archive a plan. 
 
 ## Internal DMPRoadmap errors
 In the event that a fatal error is thrown from any of the API endpoints an HTTP 500 Internal Server Error will be returned along with the following JSON body:
