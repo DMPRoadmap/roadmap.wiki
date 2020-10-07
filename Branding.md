@@ -1,7 +1,5 @@
 ## Overview
 
-**Always do your work in a separate branch from the standard master/development/contributions branches in the DMPRoadmap codebase**
-
 If you are installing your own instance of DMPRoadmap it is likely that you will want to add your own branding. Following these basic guidelines will help ensure that your codebase is able to be kept up to date with the latest DMPRoadmap codebase:
 
 - Create a new branch for your own branding/customizations `git checkout -b my-dmp-app` 
@@ -14,12 +12,11 @@ If you are installing your own instance of DMPRoadmap it is likely that you will
 Stylesheet customizations can be broken down into two areas:
 - Changing variables
   - Due to the nature of cascading stylesheets you must define variables before using them (e.g. `$color: red; p { background-color: $color; } $color: green;` would result in paragraphs with a red background in the browser). If you would like to override the standard DMPRoadmap colors we recommend:
-    - Replacing the values in the `app/assets/stylesheets/variables/*.scss` files directly.
-    - Creating your own variable overrides file `app/assets/stylesheets/variables/_my_app.scss` and importing it in `app/assets/stylesheets/application.scss` between the `@import "bootstrap/*";` and `@import "blocks/*";` lines.
+    - Creating your own variable overrides file `app/assets/stylesheets/variables/_my_app.scss` and importing it in `app/assets/stylesheets/application.scss` immediately after the `@import "variables/*";` line
 - Other style changes
   - Rather than modifying the core DMPRoadmap stylesheets we recommend that you create a subdirectory in 
 `app/assets/stylesheets/` and store your customizations there. For example if I wanted to change the color of a table row when the user hovers over it I would:
-    - Create a file called `app/assets/stylsheets/my_app/blocks/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
+    - Create a file called `app/assets/stylsheets/blocks/[my_app]/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
     - Add a line to the main `app/assets/stylsheets/application.scss` to make sure my customization gets loaded (e.g. `@import "my_app/blocks/*";`). Be sure to place this line at the end of `application.scss` so that it overrides the previous styling in the cascade.
 
 For more information on stylesheets and how they are structured within the DMPRoadmap codebase please see the README sections for [CSS Variables](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/variables), [CSS Utils](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/utils) and [CSS Blocks](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/blocks)
@@ -37,13 +34,12 @@ The codebase contains logic that will look for a particular view/partial in the 
 
 ## Controllers, models and other non-CSS or non-View files
 
-If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixing that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if you wanted to add a new public facing page for your users, you could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
+If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixins that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if you wanted to add a new public facing page for your users, you could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
 
-It would be better though to add them to a separate `lib/my_app/controllers/public_pages.rb` file that could then be used as a mixin:
+It would be better though to add them to a separate `app/controllers/[my_app]/public_pages.rb` file that could then be used as a mixin:
 ```ruby
-  # contents of lib/my_app/controllers/public_pages.rb
-  module Dmptool
-    module Controller
+  # contents of app/controllers/[my_app]/public_pages.rb
+  module MyApp
       module PublicPages
 
         # The sign in/account creation options page accessed via the 'Get Started' button
@@ -61,7 +57,7 @@ It would be better though to add them to a separate `lib/my_app/controllers/publ
   class PublicPagesController < ApplicationController
     after_action :verify_authorized, except: [:template_index, :plan_index]
 
-    include Dmptool::Controller::PublicPages
+    include MyApp::PublicPages
 
     ...
   end
