@@ -8,6 +8,11 @@ If you are installing your own instance of DMPRoadmap it is likely that you will
 - Keep your branch up to date as new releases of DMPRoadmap come out. `git checkout master` and `git pull origin master` followed by `git checkout my-dmp-app` and `git merge master`. 
 - Git will tell you if there are any conflicts. If so resolve them and do a `git add path/to/file.extension` and `git merge --continue` to finalize the merge.
 
+## Configuration
+- Update any sensitive credentials `EDITOR=vi rails credentials:edit`. 
+- Be sure to update the default URL defined in `config/environments/production.rb`. This is used by the ActionMailer system to construct URLLs embedded within emails sent out from the system
+- Update the values in `config/initializers/_dmproadmap.rb`. These values are referenced throughout the code.
+
 ## Stylesheets
 Stylesheet customizations can be broken down into two areas:
 - Changing variables
