@@ -3,7 +3,8 @@ Roadmap is a **Ruby on Rails** application that requires the following:
 * **Ruby** >= `2.6.3`
 * **Rails** >= `5.2`
 * **PostgreSQL** `>= 9.2` or **MySQL** `>= 5.5`
-* **Node.js** `8.x` for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
+* **Yarn** `1.22.4`
+* **Node.js** `10.x` for management of assets (DMPRoadmap is using the Rails asset pipeline with Webpacker) 
 * **ImageMagick** used by the Dragonfly gem to manage logos
 
 Further details on how to install Ruby on Rails applications are available from the Ruby on Rails site: 
@@ -72,7 +73,7 @@ This command will open an editor of your choice. You will need to copy the text 
 
 * Install npm (node package manager) and Webpack and then bundle the assets (requires the [installation of node.js](https://nodejs.org/en/download/)). To install node dependencies, run the Webpacker rake task:
     ``` bash
-    rake webpacker:yarn_install
+    rake yarn_install
     ```
 
 * Once webpack is running, open a second window/tab and start the application
