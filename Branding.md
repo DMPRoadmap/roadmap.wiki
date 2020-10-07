@@ -37,7 +37,7 @@ The codebase contains logic that will look for a particular view/partial in the 
 
 ## Controllers, models and other non-CSS or non-View files
 
-If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixing that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if I wanted to add a new public facing page for my users I could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
+If you need to add/remove functionality from any other files in the codebase we recommend that you try to place them into mixing that can be pulled into the core codebase. This gives you the benefit of only having to worry about a single `include` statement than having your changes overwritten when doing a git merge. For example if you wanted to add a new public facing page for your users, you could add the appropriate route to `config.routes.rb` and then add the new endpoint directly to the `app/controllers/public_pages_controller.rb`. 
 
 It would be better though to add them to a separate `lib/my_app/controllers/public_pages.rb` file that could then be used as a mixin:
 ```ruby
