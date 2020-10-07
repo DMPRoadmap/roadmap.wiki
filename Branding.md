@@ -29,7 +29,7 @@ For more information on stylesheets and how they are structured within the DMPRo
 
 ## Views
 
-The codebase contains logic that will look for a particular view/partial in the `app/views/branded` directory first before looking in the standard `app/views` directories. To customize a view simply create a copy of it and place it into the appropriate directory under `app/views/branded` (follow the same subdirectory patterns). For example: `app/views/branded/home/index.html.erb` or `app/views/branded/paginable/plans/_privately_visible.html.erb`
+The codebase contains logic that will look for a particular view/partial in the `app/views/branded` directory first before looking in the standard `app/views` directories. To customise a view simply create a `branded` directory under `app/views/`, then take a copy of the view you wish to customize and place it into the appropriate directory under `app/views/branded` (follow the same subdirectory patterns). For example: `app/views/branded/home/index.html.erb` or `app/views/branded/paginable/plans/_privately_visible.html.erb`
 
 **Pros:** The custom code is isolated and would not be accidentally broken by a change in the core codebase. It makes it a bit easier to share your customization with other members of the community since the code is isolated.
 
