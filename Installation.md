@@ -47,16 +47,16 @@ You may also find the following resources useful:
     ``` 
 This command will open an editor of your choice. You will need to copy the text bellow with your correct info and save. The new file will appear under `config/`:
 ```bash
-    # Used as the base secret for all MessageVerifiers in Rails, including the one protecting cookies.
-    secret_key_base: "replace_with_your_secret_key" 
-    # used in config/initializers/devise.rb
-    devise_pepper: "replace_with_your_pepper"
-    #used in config/initializers/dragonfly.rb
-    dragonfly_secret: "replace_with_your_dregaonfly_secret"
-    # used in recaptcha.rb
-    recaptcha: 
-     site_key: 'replace_this_with_your_public_key'
-     secret_key: 'replace_this_with_your_private_key'
+    # If you need to generate a new secret you can run the `rails secret` utility
+    database:
+      host: [my_host_name]
+      username: [my_db_user]
+      password: [my_db_password]
+ 
+    devise_pepper: [my_pepper]
+    dragonfly_secret: [my_secret]
+    site_key:[mykey]
+    secret_key: [my_secret]
 ```
 
 * Run bundler and load the latest DB schema
