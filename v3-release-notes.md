@@ -40,7 +40,9 @@ The upgrade guides can be found here:
 
 ### Introduction of Translation.io
 
-@xsrust to add info on the Translation changes.
+We're moving our translation backend to [Translation.io](https://translation.io).  Previously, we were using a combination of `FastGetText` and `I18n` for translation. The [translation gem](https://github.com/translation/rails) simplifies the management of these two transation systems, and provides a [web-based service](https://translation.io) to allow translators to collaborate. This approach allows us to retain the Gettext style translations (full strings in the code and the `_("")` markup for translation), and gives the flexibility to separately maintain translations for the open-source DMPRoadmap codebase, along with your customization to the codebase and to static-pages.  
+
+For more details on how the translations will be managed, along with instructions for translating your customization, see the [wiki page on translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)
 
 ### Upgrade guide
 
