@@ -1,10 +1,10 @@
 ## Overview
 
-DMPRoadmap uses the FastGettext gem for managing internationalization. The FastGettext files are located in `config/locale` and consist of a master `app.pot` file and separate `[language_code]/app.po` files for each translation. 
+DMPRoadmap uses the [translation](https://github.com/translation/rails) gem for managing internationalization. The translation gem manages both the Gettext and I18n translations.  The Gettext files are located in `config/locale` and consist of a master `app.pot` file and separate `[language_code]/app.po` files for each translation. If a `client` domain is specified, there will be additional `client.pot` and `client.po` files within those directories.
 
 Several of the gems we use however continue to use the standard Rails I18n system so their specific translations files continue to reside in the `config/locales/` directory.
 
-Every language must have corresponding files for FastGettext and I18n.
+Every language must have corresponding files for Gettext and I18n.
 
 For a list of currently supported languages, please refer to the [./config/locale](https://github.com/DMPRoadmap/roadmap/tree/master/config/locale) directory.
 
@@ -17,4 +17,4 @@ You should use the [ISO 639-1 language codes](https://en.wikipedia.org/wiki/List
 
 For example `en` is the ISO 639 code for English and `en-US` and `en-GB` are the ISO 3166 country code specific variations for the United States and Great Britain. If you are uncertain which code to use, please contact the DMPRoadmap project team. 
 
-Please note that FastGettext uses an underscore for its file names and not a dash (e.g. `en_GB` instead of `en-GB`)
+Please note that Gettext uses an underscore for its file names and not a dash (e.g. `en_GB` instead of `en-GB`).  The translation gem will convert between the Gettext and I18n styles of language-abbreviation.
