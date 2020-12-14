@@ -14,7 +14,7 @@
     * [Administration](Administration)   
     * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
     * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
-    * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/CONTRIBUTING.md)
+    * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/.github/CONTRIBUTING.md)
         * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
         * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
         * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
