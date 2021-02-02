@@ -1,4 +1,3 @@
-![roadmap logo](https://github.com/CDLUC3/roadmap/blob/master/public/files/roadmap_logo.png)
 
 Welcome to the DMPRoadmap wiki!
 
