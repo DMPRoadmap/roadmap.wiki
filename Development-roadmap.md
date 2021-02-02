@@ -14,7 +14,7 @@
 - API compliant with maDMP common standard [#2567](https://github.com/DMPRoadmap/roadmap/issues/2567)
 
 
-### Development roadmap for Winter 2021
+### Development roadmap for Winter 2020/1
 - JSON DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132) and [#2438](https://github.com/DMPRoadmap/roadmap/issues/2438)
 - Integrations with FAIRsharing, re3data 
 - Assign DOIs to public DMPs [#2351](https://github.com/DMPRoadmap/roadmap/issues/2351)
