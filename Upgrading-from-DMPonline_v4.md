@@ -33,6 +33,11 @@ Tasks: transformation from dmptemplate-phase-version-section-question to templat
 - `rake db:migrate` (can take over 10 minutes depending on size of your database)
 - `git stash`
 
+**Please note:** Some users have encountered issues with their template data after running through this step. There is a scenario where your migrated template customizations can end up in a situation where the new `customization_of` field references a template `family_id` that does not exist. Templates are versioned in the new codebase. The `family_id` is used to tie those versions together. The `customization_of` is used to indicate from which template 'family' the customization was based.
+
+Please run a `SELECT * FROM templates WHERE customization_of NOT IN (SELECT DISTINCT family_id FROM templates);` query to find any impacted records. Once you have identified the records you can manually update their `family_id` to point to the correct base template. You may need to refer to your old original dmponline4 database to determine which template to use.
+See issue [#2813](https://github.com/DMPRoadmap/roadmap/issues/2813) for more details.
+
 ### Upgrade Step 3: 
 Tasks: cleanup of temporary structures used in transformation process
 
