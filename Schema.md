@@ -1,6 +1,6 @@
 # DB Table and column descriptions
 
-As of v3.0.1 - 2021-02-24.
+**As of v3.0.1 - 2021-02-24.**
 
 Each table's corresponding model contains the full (and most current) details of the schema including default values, indexes and foreign key relationships.
 
