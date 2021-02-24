@@ -4,6 +4,26 @@
 
 ***
 
+Template and Plan table relationships:
+```shell
+ ---------------        --------------------
+|  annotations  |      |  question_options  |
+ ---------------        --------------------
+       |n                        |n
+       |                         |
+       |-------------------------
+       |
+       |1
+ -------------              ------------              -----------              -------------
+|  questions  |------------|  sections  |------------|   phases  |------------|  templates  |
+ ------------- n          1 ------------ n          1 ----------- n          1 -------------
+       |1
+       |
+       |n
+ -----------              ---------
+|  answers  |------------|  plans  |
+ ----------- n          1 ---------
+```
 
 Each table's corresponding model contains the full (and most current) details of the schema including default values, indexes and foreign key relationships.
 
@@ -11,7 +31,6 @@ We exclude the following generic Rails columns from the descriptions below since
 - id (integer) - Rails' unique identifier for the record
 - created_at (datetime) - the datetime the record was created
 - updated_at (datetime) - the datetime the record was last updated (via Rails!, some of the Rake tasks and manual DB updates are not reflected here)
-
 
 ## Annotations
 
@@ -160,3 +179,64 @@ Columns:
 - text (text) - The content of the comment/note
 - answer_id (integer) - The associated Answer
 
+## Notifications
+
+This table stores global notification messages you can display for your users (e.g. upcoming system maintenance). The entries are managed via the Admin menu.
+
+Columns:
+- body (text) - The message content
+- dismissable (boolean) - Whether or not the user can dismiss the message after viewing it
+- expires_at (date) - The date when the message should no longer appear to users
+- level (integer) - Dictates the color and favicon to use. The levels are info, warning, danger
+- notification_type (integer) - The audience type (currently only supporting global notifications)
+- starts_at (date) - The date when the message should start appearing to users
+- title (string) - A title for reference purposes in the Admin screen
+- enabled (boolean) - A flag to quickly disable a notification message
+
+## Orgs
+
+The primary table that stores information about an organization whether they are a university or a funder.
+
+Managed Orgs are ones that have Administrators. A managed org can have templates, guidance, a logo, contact info, etc. This field replaces the old `is_other` flag. When a user selects (or types) a new Org from the ROR API, the system will create a new Org record that is un-managed. A super admin can switch the Org to a managed org when necessary, and then promote the user(s) to be org admins. 
+
+The `org_type` bitflag can have any combination of several values. Two of those values though contain special significance with regard to some of the system functionality: 
+- Funder: Allows the org to create templates and guidance that appear on the public facing 'Funder Requirements' page. They also will appear in the list of 'Funders' the user can select from when creating or updating their Plan. A funder's templates are customizable by other Orgs.
+- Institution: This is the standard type used to define a Research Institution. This will ensure the Org appears in the list of 'Research Institutions' the user can select from when creating a Plan.
+
+Columns:
+- abbreviation (string) - An abbreviation for the Org. This is used when displaying guidance 
+- contact_email (string) - The Org's helpdesk email displayed at the top of the page in the Org branding section of the header
+- contact_name (string) - The Org's helpdesk name displayed at the top of the page in the Org branding section of the header
+- feedback_email_msg (text) - The message displayed to users after they request feedback. (Used to be an email but now just displayed - _TODO: consider renaming this to remove the 'email' part_)
+- feedback_email_subject (string) - The old email subject. _TODO: This is no longer in use_
+- feedback_enabled (boolean) - Whether or not the Org's users can request feedback for the Plan
+- is_other (boolean) - An old flag used to define whether an Org was managed (see above) _TODO: remove this old flag_
+- links (text) - Additional links to display for the user at the top of the page in the Org branding section of the header
+- logo_name (string) - The logo's original name from the upload process
+- logo_uid (string) - The logo's id provided by the Dragonfly gem
+- managed (boolean) - A flag that controls system functionality (see above)
+- name (string) - The Org's name
+- org_type (integer) - A bitflag containing the organization types which controls functionality (see above)
+- sort_name (string) - The name of the organization used for sorting. _TODO: This is no longer in use_
+- target_url (string) - The link to the organizations home page displayed at the top of the page in the Org branding section of the header
+- language_id (integer) - This is meant to dictate the default language for the Org's users (overriding the system default defined in the languages table)
+- region_id (integer) - The Org's region which has not been implemented yet.
+
+## Perms
+
+A table storing the various permissions the system uses to define user authorization
+
+Columns:
+- name (string) - a unique name for the permission
+
+## Phases
+
+A table storing information about a phase of a template. A phase is a logical division of a template (see diagram above)
+
+Columns:
+- description (text) - A description of the phase
+- modifiable (boolean) - A legacy flag from the old DMPonline_v4 code. _TODO: can we remove this?_
+- number (integer) - The cardinality of the phase used to determine it's display order
+- title (string) - A title for the phase used to name the tab on the Write Plan pages
+- template_id (integer) - The foreign key to the associated parent template
+- versionable_id (string) - A unique identifier used for template versioning
