@@ -89,7 +89,7 @@ Table that stores a DMP's answers
 Columns:
 - lock_version (integer) - Used to 'lock' an answer to prevent collisions when multiple users are updating the same plan
 - text (text) - The content of the answer
-- label_id (string) - _TODO: This appears to be unused and should be deleted_
+- label_id (string) - _Not currently used_
 - plan_id (integer) - Foreign key to the associated Plan
 - question_id (integer) - Foreign key to the associated Question
 - user_id (integer) - Foreign key to the user who last updated the content
@@ -152,7 +152,7 @@ Columns:
 
 ### ExportedPlans
 
-A table that logs an entry every time a user downloads their plan as a PDF. _TODO: This seems to only log an entry when its a PDF download and does not record the user_id. Since it doesn't log the user_id would it not be better to keep track of these as `plan_id, download_type, nbr_downloads` if we want to keep track of these metrics?_
+A table that logs an entry every time a user downloads their plan as a PDF. 
 
 Columns:
 - format (string) - The type of download, seems to only record 'pdf' at the moment, see note above
@@ -166,7 +166,7 @@ A way to group guidance into logical chunks. A common example would be to have a
 
 Columns:
 - name (string) - A name for the group. User's will see this when selecting which sets of guidance they want to see for their Plan
-- optional_subset (boolean) - Used to designate that the group is a subset of the primary group (see example above). _TODO: It would be nice to connect these groups to departments_
+- optional_subset (boolean) - Used to designate that the group is a subset of the primary group (see example above). 
 - published (boolean) - Determines whether or not the User is able to select this set of guidance
 - org_id (integer) - Foreign key to the associated Org
 
@@ -189,7 +189,7 @@ Columns:
 - active (boolean) - whether or not the scheme is active (for use with scenario B outlined above)
 - description (string) - a description of the scheme for reference
 - context (integer) - Bitflag to tell how the scheme's identifiers are used: authentication (e.g. shibboleth), org identification (e.g. shibboleth or ror), plan identification (forthcoming), user identification (e.g. shibboleth or orcid), contributor identification (e.g. orcid)
-- logo_url (text) - The location of the corresponding logo. _TODO: See if this is needed. Due to x-origin issues we need to store and supply logos from the same server_
+- logo_url (text) - The location of the corresponding logo.
 - name (string) - The unique name for the scheme
 - user_landing_url (string) - The landing page prefix for the identifier which will be prepended to identifiers when we do not have them. For example if the API receives an ORCID for '0000-0000-0000X' without the 'http://orcid.org/'
 
@@ -266,17 +266,17 @@ Columns:
 - abbreviation (string) - An abbreviation for the Org. This is used when displaying guidance 
 - contact_email (string) - The Org's helpdesk email displayed at the top of the page in the Org branding section of the header
 - contact_name (string) - The Org's helpdesk name displayed at the top of the page in the Org branding section of the header
-- feedback_email_msg (text) - The message displayed to users after they request feedback. (Used to be an email but now just displayed - _TODO: consider renaming this to remove the 'email' part_)
-- feedback_email_subject (string) - The old email subject. _TODO: This is no longer in use_
+- feedback_email_msg (text) - The message displayed to users after they request feedback. (Used to be an email but now just displayed
+- feedback_email_subject (string) - The old email subject. _no longer used_
 - feedback_enabled (boolean) - Whether or not the Org's users can request feedback for the Plan
-- is_other (boolean) - An old flag used to define whether an Org was managed (see above) _TODO: remove this old flag_
+- is_other (boolean) - An old flag used to define whether an Org was managed (see above) _no longer used_
 - links (text) - Additional links to display for the user at the top of the page in the Org branding section of the header
 - logo_name (string) - The logo's original name from the upload process
 - logo_uid (string) - The logo's id provided by the Dragonfly gem
 - managed (boolean) - A flag that controls system functionality (see above)
 - name (string) - The Org's name
 - org_type (integer) - A bitflag containing the organization types which controls functionality (see above)
-- sort_name (string) - The name of the organization used for sorting. _TODO: This is no longer in use_
+- sort_name (string) - The name of the organization used for sorting. _no longer in use_
 - target_url (string) - The link to the organizations home page displayed at the top of the page in the Org branding section of the header
 - language_id (integer) - This is meant to dictate the default language for the Org's users (overriding the system default defined in the languages table)
 - region_id (integer) - The Org's region which has not been implemented yet.
@@ -296,7 +296,7 @@ A table storing information about a phase of a template. A phase is a logical di
 
 Columns:
 - description (text) - A description of the phase
-- modifiable (boolean) - A legacy flag from the old DMPonline_v4 code. _TODO: can we remove this?_
+- modifiable (boolean) - Indicates whether or not the phase is part of the original funder template when customizing. 
 - number (integer) - The cardinality of the phase used to determine it's display order
 - title (string) - A title for the phase used to name the tab on the Write Plan pages
 - template_id (integer) - The foreign key to the associated parent template
@@ -315,18 +315,18 @@ When the feedback_enabled flag is set, Org Admins for the owner's Org will see a
 
 Columns:
 - complete (boolean) - A flag indicating whether or not the minimum percentage of questions has been answered (min % value is defined in config initializer)
-- data_contact (string) - No longer used info now in the contributors table _TODO: Remove this field_
-- data_contact_email (string) - No longer used info now in the contributors table _TODO: Remove this field_
-- data_contact_phone (string) - No longer used info now in the contributors table _TODO: Remove this field_
+- data_contact (string) - No longer used info now in the contributors table _no longer used_
+- data_contact_email (string) - No longer used info now in the contributors table _no longer used_
+- data_contact_phone (string) - No longer used info now in the contributors table _no longer used_
 - description (text) - The DMP abstract
 - feedback_requested (boolean) - A flag indicating whether the DMP is in the feedback request workflow. Set to true when user requests feedback and false once the Admin has completed the process
-- funder_name (string) - No longer used replaced by fkey to Orgs table via funder_id column _TODO: Remove this field_
-- grant_number (string) - No longer used replaced by fkey to Identifiers table via grant_id column _TODO: Remove this field_
+- funder_name (string) - No longer used replaced by fkey to Orgs table via funder_id column _no longer used_
+- grant_number (string) - No longer used replaced by fkey to Identifiers table via grant_id column _no longer used_
 - identifier (string) - Used to store an identifier that is useful to the user (e.g. an internal Univ. grant office id, etc.)
-- principal_investigator (string) - No longer used info now in the contributors table _TODO: Remove this field_
-- principal_investigator_email (string) - No longer used info now in the contributors table _TODO: Remove this field_
-- principal_investigator_identifier (string) - No longer used info now in the contributors table _TODO: Remove this field_
-- principal_investigator_phone (string) - No longer used info now in the contributors table _TODO: Remove this field_
+- principal_investigator (string) - No longer used info now in the contributors table _no longer used_
+- principal_investigator_email (string) - No longer used info now in the contributors table _no longer used_
+- principal_investigator_identifier (string) - No longer used info now in the contributors table _no longer used_
+- principal_investigator_phone (string) - No longer used info now in the contributors table _no longer used_
 - title (string) - The DMP title
 - visibility (integer) - The DMP's level of visibility, either private, organizational or public (see above)
 - template_id (integer) - Foreign key to the Template that the DMP's answers are mapped to
@@ -402,20 +402,20 @@ Columns:
 - abbreviation (string) - An abbreviation for the output for reference when answering questions
 - access (integer) - The initial access level (e.g. open, embargoed, restricted, etc.)
 - byte_size (bigint) - The anticipated size of the output in bytes
-- coverage_end (datetime) - _TODO: Not needed and should be deleted_
-- coverage_region (string) - _TODO: Not needed and should be deleted_
-- coverage_start (datetime) - _TODO: Not needed and should be deleted_
+- coverage_end (datetime) - _no longer used_
+- coverage_region (string) - _no longer used_
+- coverage_start (datetime) - _no longer used_
 - description (text) - A description of the output
 - display_order (integer) - The cardinality of the output when displaying in the UI or downloads
 - is_default (boolean) - Whether or not the output is the default selection if a question allows the user to specify specific outputs
-- mandatory_attribution (text) - _TODO: Not needed and should be deleted_
+- mandatory_attribution (text) - _no longer used_
 - output_type (integer) - The type of output (e.g. dataset, software, data paper, etc.)
 - output_type_description (string) - A field to allow the user to specify another type. Only applicable if they select 'other' for output_type
 - personal_data (boolean) - Flag indicating whether or not the output will contain personally identifiable information (PII)
 - release_date (datetime) - The anticipated release/publication date
 - sensitive_data (boolean) - A flag indicating whether or not the output will contain sensitive information
 - title (string) - The title for the output
-- mime_type_id (integer) - _TODO: Not needed and should be deleted_
+- mime_type_id (integer) - _no longer used_
 - plan_id (integer) - Foreign key to the associated Plan
 
 ### Roles
@@ -568,7 +568,7 @@ Columns:
 - invited_by_type (string) - The type of invitiation managed by the Devise gem
 - last_sign_in_at (datetime) - The user's last sign in timestamp managed by the Devise gem
 - last_sign_in_ip (string) - The user's last sign in IP address managed by the Devise gem
-- other_organisation (string) - Used to hold the user's unmanaged Org name _TODO: replace this now that we use the ROR API_
+- other_organisation (string) - Used to hold the user's unmanaged Org name _no longer used_
 - recovery_email (string) - The user's account recovery email address
 - remember_created_at (datetime) - The timestamp of when the user clicked 'remember me' managed by the Devise gem
 - reset_password_sent_at (datetime) - The timestamp of when the Devise gem sent out the password reset email
