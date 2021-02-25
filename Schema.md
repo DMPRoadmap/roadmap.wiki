@@ -36,22 +36,30 @@ Template and Plan table relationships:
                                   --------
                                  |  orgs  |
                                   --------
+
 ```
 
-Themed Guidance and Template/Plan relationships:
+Themed Guidance and Plan Guidance relationships:
 ```shell
- ---------------        --------------------
-|  annotations  |      |  question_options  |
- ---------------        --------------------
-       |n                        |n
-       |                         |
-       |-------------------------
+ --------------------              -------------
+|  questions_themes  |------------|  questions  |
+ -------------------- n          1 -------------
+       |n
+       | 
        |
        |1
- ----------              -------------              --------------------              --------
-|  themes  |------------|  guidances  |------------|   guidance_groups  |------------|  orgs  |
- ----------              -------------              --------------------              --------
-       |1
+   ----------                          ---------              ------------------------
+  |  themes  |                        |  plans  |------------| plans_guidance_groups  |
+   ----------                          --------- 1          n ------------------------
+       |1                                                                |n
+       |                                                                 |
+       |                                                                 |
+       |n                                                                |1
+ ----------------------              -------------              --------------------              --------
+|  themes_in_guidance  |------------|  guidances  |------------|   guidance_groups  |------------|  orgs  |
+ ---------------------- n          1 ------------- n          1 -------------------- n          1 --------
+
+
 ```
 
 Each table's corresponding model contains the full (and most current) details of the schema including default values, indexes and foreign key relationships.
