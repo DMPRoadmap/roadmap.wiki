@@ -14,27 +14,36 @@
 - API compliant with maDMP common standard [#2567](https://github.com/DMPRoadmap/roadmap/issues/2567)
 
 
-### Development roadmap for Winter 2020/1
-- JSON DMP export to other systems e.g. DMP tools, Zenodo & RIO Journal [#2132](https://github.com/DMPRoadmap/roadmap/pull/2132) and [#2438](https://github.com/DMPRoadmap/roadmap/issues/2438)
-- Integrations with FAIRsharing, re3data 
-- Assign DOIs to public DMPs [#2351](https://github.com/DMPRoadmap/roadmap/issues/2351)
-- Updates to translations to allow templates & guidance content to also be translated 
-- Regional filtering 
+### Development roadmap for 2021
 
-
-### Development roadmap for Spring 2021
-- Support for multiple datasets
-- Usability improvements to plan creation and edit views [#2365](https://github.com/DMPRoadmap/roadmap/issues/2365)
-- Extending plan review assignment / tracking functionality [#2365](https://github.com/DMPRoadmap/roadmap/issues/2365)
-- Allow admins to pre-define a subset of ‘good’ institutionally shared plans
-- Plan versioning / a lifecycle to indicate the status of plans
-- Enable Super Admins (or admins) to edit static pages 
-
-
-### Ongoing system improvements
-- Infrastructure improvements [See column](https://github.com/DMPRoadmap/roadmap/projects/4#column-2848360) (migrate to Rails 5 and Ruby update)
+#### Ongoing system improvements
 - Increasing automated test coverage 
-- Usability / workflow optimisation
-- Utilise maDMPs by integrating with other tools e.g. CRIS systems, repositories, ethics tools like Infonethica or Privacy Perfect
+
+#### 1st quarter: January - March 
+* DMPonline and DMPTool to ensure that we are both running the same version 
+* Allow DMPRoadmap to act as an [OAuth](https://github.com/CDLUC3/dmptool/issues/238) provider for integrations with API v1 clients
+* DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
+* Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
+
+#### 2nd quarter: April - June
+* Building machine actionable features and integrations (FAIRsharing integration, release of new maDMP features; IDs for DMPs, new research outputs tab…)
+  * Support for multiple research output definitions
+  * Support for minting DMP IDs via DataCite (extendable to other minting authorities)
+  * Support for selection of Repositories (from re3data API)
+  * Support for selection of Licenses (from SPDX API)
+  * Support for selection of Metadata Standards
+  * Support for selection of Field of Science classification
+  * Support for selection of Key Resources (from SciCrunch API)
+  * Extracting additional user information from institutional logins 
+
+#### 3rd quarter July - September
+Versioning for DMPs
+Adapting statistics and admin functionality to make use of additional user data
+Option for funder admins to upload their grant numbers
+
+#### 4th quarter October - December 
+Formal plan review process 
+Different dashboard view for funders
+
   
 
