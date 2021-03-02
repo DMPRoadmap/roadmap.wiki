@@ -26,24 +26,24 @@
 * Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
 
 #### 2nd quarter: April - June
-* Building machine actionable features and integrations (FAIRsharing integration, release of new maDMP features; IDs for DMPs, new research outputs tab…)
-  * Support for multiple research output definitions
-  * Support for minting DMP IDs via DataCite (extendable to other minting authorities)
-  * Support for selection of Repositories (from re3data API)
-  * Support for selection of Licenses (from SPDX API)
-  * Support for selection of Metadata Standards
-  * Support for selection of Field of Science classification
-  * Support for selection of Key Resources (from SciCrunch API)
-  * Extracting additional user information from institutional logins 
+* Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), release of new maDMP features; IDs for DMPs, new research outputs tab…)
+  * [Support for multiple research output definitions](https://github.com/CDLUC3/dmptool/issues/216)
+  * [Support for minting DMP IDs via DataCite](https://github.com/DMPRoadmap/roadmap/issues/2351) (extendable to other minting authorities)
+  * [Support for selection of Repositories (from re3data API)](https://github.com/dmproadmap/roadmap/issues/2605)
+  * [Support for selection of Licenses (from SPDX API)](https://github.com/dmproadmap/roadmap/issues/2607)
+  * [Support for selection of Metadata Standards](https://github.com/dmproadmap/roadmap/issues/2798)
+  * [Support for selection of Field of Science classification](https://github.com/DMPRoadmap/roadmap/issues/2673)
+  * [Support for selection of Key Resources (from SciCrunch API)](https://github.com/DMPRoadmap/roadmap/issues/2672)
+* [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
 
-#### 3rd quarter July - September
-Versioning for DMPs
-Adapting statistics and admin functionality to make use of additional user data
-Option for funder admins to upload their grant numbers
+#### 3rd quarter: July - September
+* Versioning for DMPs
+* Adapting statistics and admin functionality to make use of additional user data
+* Option for funder admins to upload their grant numbers
 
 #### 4th quarter October - December 
-Formal plan review process 
-Different dashboard view for funders
+* Formal [plan review](https://github.com/DMPRoadmap/roadmap/issues/2677) [process](https://github.com/DMPRoadmap/roadmap/issues/2365) 
+* Different dashboard view for funders
 
   
 
