@@ -83,4 +83,8 @@ In most situations you will need to add the integration to the UI.
 - For allowing a user to link their account from the profile page: `app/views/devise/registrations/_external_identifiers.html.erb`
 - For other contexts modify the erb files as needed.
 
-#### 7) Restart the rails server
+#### 7) Adjust the Callbacks controller as needed
+
+The `app/controllers/users/omniauth_callbacks_controller.rb` dynamically adds a callback handler for any identifier_scheme with the 'for_authentication' context. The generic code here should properly handle most scenarios. It may be necessary to add or adjust the logic to fit your needs.   
+
+#### 8) Restart the rails server
