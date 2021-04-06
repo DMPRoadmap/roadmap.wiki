@@ -126,9 +126,11 @@ ___
 This sometimes happens when Webpacker gets out of sync. Try running the following command and then restart the rails server:
 >      > rake assets:precompile
 
-If your assets are still missing try clearing out the public folder, precompiling the assets and restarting the rails server again:
+If your assets are still missing try clearing out the public folder and JS dependencies, re-install the JS dependencies via Yarn, precompiling the assets and restarting the rails server again:
 >      > rm -rf public/assets
 >      > rm -rf public/packs
+>      > rm -rf node_modules
+>      > yarn install
 >      > rake assets:precompile
 
 ### 9) The Tinymce editors are not visible in the UI
