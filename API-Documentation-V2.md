@@ -1,8 +1,23 @@
-# OAuth2
-
-# OAuth2
+# API V2 Documentation
 
 ## Overview
+
+The V2 API has been upgraded to use the [Doorkeeper gem](https://github.com/doorkeeper-gem/doorkeeper). Doorkeeper works with the existing Devise gem and provides us with a community managed solution for managing our API authentication and authorization. It follows conventional OAuth2 standards which means that it will be easier for external applications to integrate with a DMPRoadmap system because they can standard Oauth packages that are relevant to their own codebases. For example: the [Oauth2 gem for ruby](https://github.com/oauth-xx/oauth2) and [python-oauth2](https://pypi.org/project/python-oauth2/).
+ 
+Note that while much of the functionality to fetch Templates and Plans is the same between V1 and V2, the methods in which an API Client authenticate and retrieve an access token have changed.
+
+## Authentication
+
+**Users:** 
+Researchers and Organizational Administrators can access the API using their email address and API token. API tokens can be found on the User's profile page on the 'API' tab. Once you have acquired your 
+
+
+An API Client can also request access to a User's data via OAuth. See the OAuth2 section below for further details on this interaction
+
+## OAuth2
+
+A detailed discussion of OAuth2 is beyond the scope of this wiki article. Instead we will only focus on DMPRoadmap's specific implementation.
+
 
 ## Scopes
 
