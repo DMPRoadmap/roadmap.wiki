@@ -138,6 +138,7 @@ Example response (truncated to display one record):
          "affiliation_id": { "type": "ror", "identifier": "https://ror.org/052csg198" }
        },
        "template_id": { "type": "other", "identifier": "437" }
+      }
     }
   ]
 }
