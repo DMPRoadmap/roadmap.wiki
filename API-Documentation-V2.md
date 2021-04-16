@@ -2,7 +2,7 @@
 
 ## Overview
 
-The V2 API uses the [Doorkeeper gem](https://github.com/doorkeeper-gem/doorkeeper). Doorkeeper works with the existing Devise gem and provides us with a community managed solution for managing our API authentication and authorization. It follows conventional OAuth2 standards which means that it will be easier for external applications to integrate with a DMPRoadmap system because we are now using standard Oauth practices and external systems can use the standard OAuth2 libraries and packages for their respective systems. For example: the [Oauth2 gem for ruby](https://github.com/oauth-xx/oauth2) and [python-oauth2](https://pypi.org/project/python-oauth2/), etc.
+The V2 API uses the [Doorkeeper gem](https://github.com/doorkeeper-gem/doorkeeper). Doorkeeper works with the existing Devise gem and provides us with a community managed solution for managing our API authentication and authorization. It follows conventional OAuth2 standards which means that it will be easier for external applications to integrate with the DMPTool because we are now using standard Oauth practices and external systems can use the standard OAuth2 libraries and packages for their respective systems. For example: the [Oauth2 gem for ruby](https://github.com/oauth-xx/oauth2) and [python-oauth2](https://pypi.org/project/python-oauth2/), etc.
 
 Note that while much of the functionality to fetch Templates and Plans is the same between V1 and V2, the methods in which an API Client authenticates and retrieves an access token has changed.
 
@@ -27,7 +27,7 @@ Note that while much of the functionality to fetch Templates and Plans is the sa
 
 V2 uses Oauth2 for authentication and supports the `client_credentials` and `authorization_code` OAuth grant types. A client must authenticate and retrieve an access token to use when calling the other endpoints of the API.
 
-A detailed discussion of OAuth2 is beyond the scope of this wiki article. Instead we will only focus on DMPRoadmap's specific implementation. If you are new to OAuth please see the Further Reading list below for some articles that provide an overview.
+A detailed discussion of OAuth2 is beyond the scope of this wiki article. Instead we will only focus on DMPTool's specific implementation. If you are new to OAuth please see the Further Reading list below for some articles that provide an overview.
 
 An client can access data via three methods:
 1. Clients can access 'public' data by default (and any DMPs they have created via the API) with the `client_credentials`. 
@@ -75,11 +75,11 @@ curl -v http://localhost:3000/oauth/token \
   -d "grant_type=authorization_code&client_id=12345&client_secret=ABCDEFG&code=MY_AUTHORIZATION_CODE&redirect_uri=http%3A%2F%2Flocalhost%3A3001%2Foauth2%2Fcallback"
 ```
 
-If the user is not logged into your DMPRoadmap system then they are presented with a simplified version of the sign in screen and asked to login.
+If the user is not logged into the DMPTool system then they are presented with a simplified version of the sign in screen and asked to login.
 
-Once the user has been authenticated within the DMPRoadmap system they are presented with a screen asking them to authorize the client to access their data.
+Once the user has been authenticated within the DMPTool system they are presented with a screen asking them to authorize the client to access their data.
 
-The user's authorization generates a unique authorization code that the ApiClient can then use in subsequent requests for an access token. The access token that is created does not expire. The ApiClient can store this token for future requests which will negate the need for the User to sign in to your DMPRoadmap system every time their interactions within the ApiClient's system would trigger a request to this API.
+The user's authorization generates a unique authorization code that the ApiClient can then use in subsequent requests for an access token. The access token that is created does not expire. The ApiClient can store this token for future requests which will negate the need for the User to sign in to the DMPTool every time their interactions within the ApiClient's system would trigger a request to this API.
 
 Note access tokens for Users are long-lived (1 month by default) this prevents the need for the User to re-authorize the interaction every few minutes/hours. A User can revoke these access tokens from the API Token tab on their profile page at any time! 
 
@@ -128,7 +128,7 @@ curl -v http://localhost:3000/api/v2/templates \
 Example successful responses return an `HTTP 200 OK` (truncated to display one record):
 ```json
 {
- "application": "dmproadmap-dev",
+ "application": "dmptool-dev",
  "api_version": 2,
  "source": "GET /api/v2/templates",
  "time": "2021-04-16T11:44:09-07:00",
@@ -180,7 +180,7 @@ curl -v http://localhost:3000/api/v2/plans \
 Example successful responses return an `HTTP 200 OK` (truncated to display one record):
 ```json
 {
-  "application": "dmproadmap-dev",
+  "application": "dmptool-dev",
   "api_version": 2,
   "source": "GET /api/v2/plans",
   "time": "2021-04-16T09:43:16-07:00",
@@ -237,7 +237,7 @@ curl -v http://localhost:3000/api/v2/plans/123 \
 Example successful responses return an `HTTP 200 OK` (truncated to display one record):
 ```json
 {
-  "application": "dmproadmap-dev",
+  "application": "dmptool-dev",
   "api_version": 2,
   "source": "GET /api/v2/plans/123",
   "time": "2021-04-16T09:43:16-07:00",
@@ -387,7 +387,7 @@ If the access token used to make the request is no longer valid an `HTTP 401 UNA
 In situations where the requested item does not exist or the access token does not have permission to access the item, an `HTTP 404 NOT FOUND` is returned along with the following JSON:
 ```json
 { 
-  "application": "DMPRoadmap",
+  "application": "dmptool-dev",
   "source": "GET /api/v2/plans/123",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "my_api_client",
@@ -402,8 +402,8 @@ In situations where the requested item does not exist or the access token does n
 In the event that a fatal error is thrown from any of the API endpoints an `HTTP 500 INTERNAL SERVER ERROR` will be returned along with the following JSON body:
 ```json
 {  
-  "application": "DMPRoadmap",
-  "source": "POST /api/v2/plans/",
+  "application": "dmptool-dev",
+  "source": "GET /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "my_api_client",
   "code": 500,
@@ -414,7 +414,7 @@ In the event that a fatal error is thrown from any of the API endpoints an `HTTP
 }
 ```
 
-The DMPRoadmap system's administrator will need to check your logs to determine the root cause of these fatal errors.
+The DMPPTool administrator will need to check your logs to determine the root cause of these fatal errors.
 
 ## Authorization Code Scoping
 
@@ -436,7 +436,7 @@ The API Client can specify the `page=[n]` and `per_page=[n]` values in the query
 The JSON response will contain useful links that the caller can use to step through the pages and retrieve the full set of information:
 ```JSON
 {
-  "application": "dmproadmap-dev",
+  "application": "dmptool-dev",
   "source": "GET /api/v2/templates",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "my_api_client",
