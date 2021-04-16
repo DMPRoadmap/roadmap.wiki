@@ -21,7 +21,8 @@ Note that while much of the functionality to fetch Templates and Plans is the sa
 3. [API Responses Errors](#api-response-errors)
 4. [Authorization Code Scoping](#authorization-code-scoping)
 5. [Pagination](#pagination)
-6. [Further Reading](#further-reading)
+6. [Doorkeeper Configuration](#doorkeeper-configuration)
+7. [Further Reading](#further-reading)
 
 ## Authentication
 
@@ -212,7 +213,7 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
         },
         "dmproadmap_links": { 
           "get": "http://localhost:3000/api/v2/plans/123",
-          "download": "http://localhost:3000/plans/123/export.pdf?export%5Bform%5D=true" 
+          "download": "http://localhost:3000/api/v2/plans/123.pdf" 
         }
       }
     }
@@ -353,7 +354,7 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
         "dmphub_subscribers": [],
         "dmproadmap_links": { 
           "get": "http://localhost:3000/api/v2/plans/123",
-          "download": "http://localhost:3000/plans/123/export.pdf?export%5Bform%5D=true" 
+          "download": "http://localhost:3000/api/v2/plans/123.pdf" 
         }
       }
     }
@@ -363,6 +364,12 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
 
 ### Downloading the plan PDF 
 
+A PDF of the plan can be downloaded by using content negotiation. For example:
+```shell
+curl -v http://localhost:3000/api/v2/plans/123.pdf \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
+```
 
 ## API Responses Errors
 
@@ -453,6 +460,22 @@ The JSON response will contain useful links that the caller can use to step thro
   ]
 }
 ```
+
+## Doorkeeper Configuration
+
+The bulk of the OAuth/Doorkeeper configuration is contained within the `config/initializers/doorkeeper.rb` file. This file retains all of the default Doorkeeper entries (commented out) to make it easier in the future to review and customize. This file defines all of the rules that Doorkeeper will use when handling calls to the `http://localhost:3000/oauth/` endpoints.
+
+Some terminology:
+- Application - Synonymous with API client, an external system that has been provided access to the API.
+- Resource Owner - Synonymous with user, the individual user who has given authorization for the API client to access their data
+- Scope - A tag that helps us define groups or levels of access. For example 'read_dmps' allows the caller to fetch the list of plans, single plans and download a plan PDF
+- Grant Type - The type of access token being requested `client_credentials` or `authorization_code` in our situation.
+
+The `apps/controllers/api/v2/base_api_controller.rb` has an initial `authenticate_request` callback that ensures that the Doorkeeper token was provided and is valid. 
+
+The individual controllers have callbacks that define which Scopes are required for `authorization_code` access tokens (aka on a user's behalf).
+
+Each controller has a corresponding policy that is used to determine what results are returned based on the API client and the user (aka Resource Owner).
 
 ## Further Reading
 
