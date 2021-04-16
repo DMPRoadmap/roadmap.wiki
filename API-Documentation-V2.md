@@ -8,6 +8,21 @@ Note that while much of the functionality to fetch Templates and Plans is the sa
 
 **The V2 API does not support individual User authentication.** It is meant explicitly for interactions with other systems. A regular user or Org Admin can still use V0 and V1 of the API. If an individual user truly needs access to V2 then a Super Admin can create an ApiClient entry for them through the UI. If a user does need access it may be a good idea to understand why and determine if it would be more appropriate to solve their need via an added feature or functionality to the UI.
 
+# Table of Contents
+1. [Authentication](#authentication)
+  a. [Client Credentials](#client-credentials)
+  b. [Authorization Codes](#authorization-code)
+  c. [Responses](#responses)
+2. [Accessing the API](#accessing-the-api)
+  a. [Fetching a list of available templates](#fetching-a-list-of-available-templates)
+  b. [Fetching a list of available plans](#fetching-a-list-of-available-plans)
+  c. [Fetching a single plan](#fetching-a-single-plan)
+  d. [Downloading the plan PDF](#downloading-the-plan-pdf)
+3. [API Responses Errors](#api-response-errors)
+4. [Authorization Code Scoping](#authorization-code-scoping)
+5. [Pagination](#pagination)
+6. [Further Reading](#further-reading)
+
 ## Authentication
 
 V2 uses Oauth2 for authentication and supports the `client_credentials` and `authorization_code` OAuth grant types. A client must authenticate and retrieve an access token to use when calling the other endpoints of the API.
@@ -105,7 +120,7 @@ The `template_id` can be used on subsequent requests to create a Plan or to prov
 This endpoint should be used via a `client_credentials` access token.
 
 ```shell
-curl -v http://localhost:3000/api/v1/templates \
+curl -v http://localhost:3000/api/v2/templates \
   -H "Accept: application/json" \
   -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
 ```
@@ -138,9 +153,9 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
          "affiliation_id": { "type": "ror", "identifier": "https://ror.org/abcd123xyz" }
        },
        "template_id": { "type": "other", "identifier": "123" }
-      }
-    }
-  ]
+     }
+   }
+ ]
 }
 ```
 
@@ -157,7 +172,7 @@ Note that in most situations the `dmp_id` in the response will be the URL of the
 The API client should instead use the `dmproadmap_links` entries to determine how to access the plan via the API.
 
 ```shell
-curl -v http://localhost:3000/api/v1/plans \
+curl -v http://localhost:3000/api/v2/plans \
   -H "Accept: application/json" \
   -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
 ```
@@ -193,7 +208,7 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
             "abbreviation": "EUniv.",
             "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
           },
-          "contact_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+          "contact_id": { "type": "orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
         },
         "dmproadmap_links": { 
           "get": "http://localhost:3000/api/v2/plans/123",
@@ -214,7 +229,7 @@ The Access rules are the same as those described above for fetching the list of 
 Note that the `dmproadmap_privacy` flag is included to inform the API client of whether or not an authorized request must be made to the associated `dmproadmap_links` -> `download` link. 
 
 ```shell
-curl -v http://localhost:3000/api/v1/plans/123 \
+curl -v http://localhost:3000/api/v2/plans/123 \
   -H "Accept: application/json" \
   -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
 ```
@@ -250,7 +265,7 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
             "abbreviation": "EUniv.",
             "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
           },
-          "contact_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+          "contact_id": { "type": "orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
         },
         "contributor": [
           {
@@ -260,9 +275,10 @@ Example successful responses return an `HTTP 200 OK` (truncated to display one r
             "affiliation": {
               "name": "Example University",
              "abbreviation": "EUniv.",
-             "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
-             "contributor_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
-           }, {
+             "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" },
+             "contributor_id": { "type": "orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+           }, 
+           {
              "name": "John Doe",
              "mbox": "john@another.org",
              "role": ["http://credit.niso.org/contributor-roles/data-curation"],
@@ -372,7 +388,7 @@ In situations where the requested item does not exist or the access token does n
 ```json
 { 
   "application": "DMPRoadmap",
-  "source": "GET /api/v1/plans/123",
+  "source": "GET /api/v2/plans/123",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "my_api_client",
   "code": 404,
@@ -387,7 +403,7 @@ In the event that a fatal error is thrown from any of the API endpoints an `HTTP
 ```json
 {  
   "application": "DMPRoadmap",
-  "source": "POST /api/v1/plans/",
+  "source": "POST /api/v2/plans/",
   "time": "2020-02-07T14:04:01-07:00",
   "caller": "my_api_client",
   "code": 500,
@@ -400,7 +416,7 @@ In the event that a fatal error is thrown from any of the API endpoints an `HTTP
 
 The DMPRoadmap system's administrator will need to check your logs to determine the root cause of these fatal errors.
 
-## Scopes
+## Authorization Code Scoping
 
 Scopes provide us with a way to restrict what information an ApiClient is able to access on behalf of a User. An ApiClient must first be given permission to access specific scopes on the 'Api Clients' section of the UI. The API client must then specify the scopes they wish to access on behalf of the user when they request authorization. The user is presented with that list when they authorize the interaction.
 
@@ -410,6 +426,33 @@ The available scopes are:
 - create_dmps - Allows the API client to create a plan on the user's behalf. (not yet fully implemented - contributors and other data points are not added to the new plan)
 
 Note that a user can revoke the authorization for an API client in its entirety. They cannot revoke individual scopes at this time. 
+
+## Pagination
+
+By default all endpoints return allow for pagination. You can specify the default and maximum allowable `per_page` in your `config/initializers/dmproadmap.rb` file. 
+
+The API Client can specify the `page=[n]` and `per_page=[n]` values in the query string when they call the endpoint.
+
+The JSON response will contain useful links that the caller can use to step through the pages and retrieve the full set of information:
+```JSON
+{
+  "application": "dmproadmap-dev",
+  "source": "GET /api/v2/templates",
+  "time": "2020-02-07T14:04:01-07:00",
+  "caller": "my_api_client",
+  "code": 200,
+  "message": "OK",
+  "page": 2,
+  "per_page": 20,
+  "total_items": 58,
+  "prev": "/api/v2/templates?page=1&per_page=20",
+  "next": "/api/v2/templates?page=3&per_page=20",
+  "items": [
+    { "dmp_template": "<< See above for an example of the templates output >>" },
+    { "dmp_template": "<< See above for an example of the templates output >>" }
+  ]
+}
+```
 
 ## Further Reading
 
