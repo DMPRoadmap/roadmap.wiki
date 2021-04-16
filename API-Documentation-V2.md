@@ -12,7 +12,7 @@ Note that while much of the functionality to fetch Templates and Plans is the sa
 
 V2 uses Oauth2 for authentication and supports the `client_credentials` and `authorization_code` OAuth grant types. A client must authenticate and retrieve an access token to use when calling the other endpoints of the API.
 
-A detailed discussion of OAuth2 is beyond the scope of this wiki article. Instead we will only focus on DMPRoadmap's specific implementation.
+A detailed discussion of OAuth2 is beyond the scope of this wiki article. Instead we will only focus on DMPRoadmap's specific implementation. If you are new to OAuth please see the Further Reading list below for some articles that provide an overview.
 
 An client can access data via three methods:
 1. Clients can access 'public' data by default (and any DMPs they have created via the API) with the `client_credentials`. 
@@ -110,10 +110,10 @@ curl -v http://localhost:3000/api/v1/templates \
   -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
 ```
 
-Example response (truncated to display one record):
+Example successful responses return an `HTTP 200 OK` (truncated to display one record):
 ```json
 {
- "application": "dmptool-dev",
+ "application": "dmproadmap-dev",
  "api_version": 2,
  "source": "GET /api/v2/templates",
  "time": "2021-04-16T11:44:09-07:00",
@@ -127,17 +127,17 @@ Example response (truncated to display one record):
  "items": [
    {  
      "dmp_template" {
-       "title": "Alfred P. Sloan Foundation",
-       "description": "",
+       "title": "Example Template",
+       "description": "A brief description of what this template should be used for",
        "version": 3,
        "created": "2018-02-13T07:18:08Z",
        "modified": "2020-07-07T20:22:21Z",
        "affiliation": {
-         "name": "Alfred P. Sloan Foundation",
-         "abbreviation": "Sloan",
-         "affiliation_id": { "type": "ror", "identifier": "https://ror.org/052csg198" }
+         "name": "Example Funding Organization",
+         "abbreviation": "EFO",
+         "affiliation_id": { "type": "ror", "identifier": "https://ror.org/abcd123xyz" }
        },
-       "template_id": { "type": "other", "identifier": "437" }
+       "template_id": { "type": "other", "identifier": "123" }
       }
     }
   ]
@@ -146,8 +146,204 @@ Example response (truncated to display one record):
 
 ### Fetching a list of available plans
 
+The API client can use this endpoint to fetch high level information about plans. Each entry contains the plan's title, description, timestamps, identifiers, information about the primary contact (owner) and a link to access the plan directly. The information provided should be enough to allow a User or the system to make an informed decision about what specific plans to fetch in subsequent calls.
+
+Access rules:
+- When using a `client_credentials` access token, the API client can retrieve all of the publicly visible plans. If the API client is 'trusted' then they will be able to retrieve all plans.
+- When using an `authorization_code` access token, the API client can retrieve the plans owned/co-owned by that user regardless of their visibility setting.
+
+Note that in most situations the `dmp_id` in the response will be the URL of the plan within the API. If the plan happens to have a DMP ID, the URL will be that DMP ID (e.g. `{ "type": "doi", "identifier": "https://doi.org/10.1234/12345.abc" }`). 
+
+The API client should instead use the `dmproadmap_links` entries to determine how to access the plan via the API.
+
+```shell
+curl -v http://localhost:3000/api/v1/plans \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
+```
+
+Example successful responses return an `HTTP 200 OK` (truncated to display one record):
+```json
+{
+  "application": "dmproadmap-dev",
+  "api_version": 2,
+  "source": "GET /api/v2/plans",
+  "time": "2021-04-16T09:43:16-07:00",
+  "caller": "my_api_client",
+  "code": 200,
+  "message": "OK",
+  "page": 1,
+  "per_page": 20,
+  "total_items": 1,
+  "items": [
+    { 
+      "dmp": {
+        "title": "Example DMP",
+        "description": "This is the example DMP's abstract.",
+        "language": "eng",
+        "created": "2018-04-09T23:10:14Z",
+        "modified": "2020-11-24T19:13:24Z",
+        "ethical_issues_exist": "unknown",
+        "dmp_id": { "type": "url", "identifier": "http://localhost:3000/api/v2/plans/123" },
+        "contact": {
+          "name": "Jane Doe",
+          "mbox": "jane.doe@example.org",
+          "affiliation": {
+            "name": "Example University",
+            "abbreviation": "EUniv.",
+            "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
+          },
+          "contact_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+        },
+        "dmproadmap_links": { 
+          "get": "http://localhost:3000/api/v2/plans/123",
+          "download": "http://localhost:3000/plans/123/export.pdf?export%5Bform%5D=true" 
+        }
+      }
+    }
+  ]
+}
+```
 
 ### Fetching a single plan
+
+The API Client can download the complete [RDA common metadata standard](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard) JSON record for a plan. 
+
+The Access rules are the same as those described above for fetching the list of plans.
+
+Note that the `dmproadmap_privacy` flag is included to inform the API client of whether or not an authorized request must be made to the associated `dmproadmap_links` -> `download` link. 
+
+```shell
+curl -v http://localhost:3000/api/v1/plans/123 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer cdmn2PW9W8w_yiaIprohLN7iDTTfVPNKNnLK1LT4how"
+```
+
+Example successful responses return an `HTTP 200 OK` (truncated to display one record):
+```json
+{
+  "application": "dmproadmap-dev",
+  "api_version": 2,
+  "source": "GET /api/v2/plans/123",
+  "time": "2021-04-16T09:43:16-07:00",
+  "caller": "my_api_client",
+  "code": 200,
+  "message": "OK",
+  "page": 1,
+  "per_page": 20,
+  "total_items": 1,
+  "items": [
+    { 
+      "dmp": {
+        "title": "Example DMP",
+        "description": "This is the example DMP's abstract.",
+        "language": "eng",
+        "created": "2018-04-09T23:10:14Z",
+        "modified": "2020-11-24T19:13:24Z",
+        "ethical_issues_exist": "unknown",
+        "dmp_id": { "type": "url", "identifier": "http://localhost:3000/api/v2/plans/123" },
+        "contact": {
+          "name": "Jane Doe",
+          "mbox": "jane.doe@example.org",
+          "affiliation": {
+            "name": "Example University",
+            "abbreviation": "EUniv.",
+            "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
+          },
+          "contact_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+        },
+        "contributor": [
+          {
+            "name": "Jane Doe",
+            "mbox": "jane.doe@example.org",
+            "role": ["http://credit.niso.org/contributor-roles/investigation"],
+            "affiliation": {
+              "name": "Example University",
+             "abbreviation": "EUniv.",
+             "affiliation_id": { "type": "ror", "identifier": "https://ror.org/00000XX" }
+             "contributor_id": { "type"=>"orcid", "identifier": "https://orcid.org/0000-0000-0000-0000" }
+           }, {
+             "name": "John Doe",
+             "mbox": "john@another.org",
+             "role": ["http://credit.niso.org/contributor-roles/data-curation"],
+             "affiliation": {
+               "name": "National University",
+               "abbreviation": "MY-NU",
+               "affiliation_id": { "type": "ror", "identifier": "https://ror.org/05hr6q169" }
+             }
+           }
+         ],
+         "project": [
+           {
+             "title": "Example DMP",
+             "description": "This is the example DMP's abstract.",
+             "start": "2021-04-16T12:57:52-07:00",
+             "end": "2023-04-16T12:57:52-07:00",
+             "funding": [
+               {
+                 "name": "National Funding Organization",
+                 "funder_id": { "type": "fundref", "identifier": "https://doi.org/10.13039/000000000" },
+                 "grant_id": { "type": "url", "identifier": "https://awards.example.org/123" },
+                 "funding_status": "granted",
+                 "dmproadmap_funding_opportunity_id": { "type": "other", "identifier": "32698" },
+                 "dmproadmap_funded_affiliations": [
+                   { 
+                     "name": "National University",
+                     "abbreviation": "MY-NU",
+                     "affiliation_id": { "type": "ror", "identifier": "https://ror.org/05hr6q169" }
+                   }
+                 ]
+               }
+             ]
+           }
+         ],
+        "dataset": [
+          {
+            "type": "dataset",
+            "title": "Current measurements",
+            "description": "<p>Tidal current data from the Straits of Gibralter</p>",
+            "personal_data": "no",
+            "sensitive_data": "no",
+            "issued": "2021-06-17T00:00:00Z",
+            "preservation_statement": "Q&A from the plan for questions with the 'Preservation' theme",
+            "security_and_privacy": [
+              { "title": "Ethics & privacy", "description": "Q&A from the plan for a question with the 'Ethics & Privacy' or 'Storage & Security' themes" }
+            ],
+            "data_quality_assurance": "Q&A from the plan for questions with the 'Data Collection' theme",
+            "dataset_id": { "type": "other", "identifier": "22" },
+            "distribution": [
+              {
+                "title": "Anticipated distribution for Current measurements",
+                "byte_size": 1429365116108,
+                "data_access": "embargoed",
+                "host": {
+                  "title": "Example Repository",
+                  "description": "An example repository database for oceanographic data",
+                  "url": "http://repo.example.org",
+                  "dmproadmap_host_id": { "type": "url", "identifier": "https://www.re3data.org/api/v1/repository/r3d100011533" }
+                },
+                "license": [
+                  { "license_ref": "http://spdx.org/licenses/EUPL-1.0.json", "start_date": "2021-06-17T00:00:00Z" }
+                ]
+              }
+            ],
+            "metadata": [],
+            "technical_resource": []
+          }
+        ],
+        "dmproadmap_template": { "id": 12, "title": "Example template" },
+        "dmproadmap_related_identifiers": [],
+        "dmproadmap_privacy": "private",
+        "dmphub_subscribers": [],
+        "dmproadmap_links": { 
+          "get": "http://localhost:3000/api/v2/plans/123",
+          "download": "http://localhost:3000/plans/123/export.pdf?export%5Bform%5D=true" 
+        }
+      }
+    }
+  ]
+}
+```
 
 ### Downloading the plan PDF 
 
@@ -206,10 +402,17 @@ The DMPRoadmap system's administrator will need to check your logs to determine 
 
 ## Scopes
 
-Scopes are not applicable to API v0 or v1. By default all API Clients have access to the 'Public' scope. The public scope allows the client to access the template list and any publicly visible plans (and organisationally visible plans if they are associated with an organisation). The scopes listed above will allow the client to authorize individual users and perform the specified action on their behalf. For example if the external system wants to attach dataset DOIs to a user's plan then you would need to enable the 'Read DMPs' and 'Edit DMPs' scopes.
+Scopes provide us with a way to restrict what information an ApiClient is able to access on behalf of a User. An ApiClient must first be given permission to access specific scopes on the 'Api Clients' section of the UI. The API client must then specify the scopes they wish to access on behalf of the user when they request authorization. The user is presented with that list when they authorize the interaction.
+
+The available scopes are:
+- read_dmps - Allows the ApiClient to fetch the list of the user's plans, fetch a single plan, or download the PDF copy of a plan
+- edit_dmps - Allows the API client to edit a user's plan (not yet implemented)
+- create_dmps - Allows the API client to create a plan on the user's behalf. (not yet fully implemented - contributors and other data points are not added to the new plan)
+
+Note that a user can revoke the authorization for an API client in its entirety. They cannot revoke individual scopes at this time. 
 
 ## Further Reading
 
-- [Doorkeeper gem documentation](https://github.com/doorkeeper-gem/doorkeeper)
-- [Excellent overview of the different OAuth grant types](https://alexbilbie.com/guide-to-oauth-2-grants/)
 - [Nice overview of how OAuth works](https://developer.okta.com/blog/2019/10/21/illustrated-guide-to-oauth-and-oidc)
+- [Excellent overview of the different OAuth grant types](https://alexbilbie.com/guide-to-oauth-2-grants/)
+- [Doorkeeper gem documentation](https://github.com/doorkeeper-gem/doorkeeper)
