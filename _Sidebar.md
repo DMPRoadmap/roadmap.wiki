@@ -12,7 +12,7 @@
 * [Developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
     * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
     * [Administration](Administration)   
-    * [Templates and Customizations](https://github.com/DMPRoadmap/roadmap/wiki/template-customisation)
+    * [Templates and Customizations](Template-Versioning-and-Customisation)
     * [DB Schema](DB-Schema)
     * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
     * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
