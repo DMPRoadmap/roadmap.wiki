@@ -2,6 +2,7 @@
 * [Home](https://github.com/DMPRoadmap/roadmap/wiki)
 * [About](https://github.com/DMPRoadmap/roadmap/wiki/About)
 * [Development roadmap](https://github.com/DMPRoadmap/roadmap/wiki/Development-roadmap)
+* [How Templates and Customization works](https://github.com/DMPRoadmap/roadmap/wiki/template-customization)
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 * [Themes](https://github.com/DMPRoadmap/roadmap/wiki/Themes)
 * [Google Analytics](https://github.com/DMPRoadmap/roadmap/wiki/Setting-up-Google-Analytics)
