@@ -28,7 +28,10 @@ The team reserves the right to publish releases outside of the standard quarterl
 * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
 * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
 * [Administration](Administration)
-* [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
 * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
+* Concepts
+  * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
+  * [Templates and Customizations](Template-Versioning-and-Customisation)
+  * [Polymorphic Associations](Polymorphic-Associations)
 * [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
 * [Migrating from DMPTool](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPTool)
