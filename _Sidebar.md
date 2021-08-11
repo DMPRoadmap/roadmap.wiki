@@ -16,7 +16,7 @@
     * [Administration](Administration)   
     * [DB Schema](DB-Schema)
     * [Templates and Customizations](Template-Versioning-and-Customisation)
-    * [Polymorphic Identifiers](Polymorphic-Identifiers)
+    * [Polymorphic Associations](Polymorphic-Associations)
     * [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/.github/CONTRIBUTING.md)
         * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
         * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
