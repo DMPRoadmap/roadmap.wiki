@@ -31,7 +31,11 @@ The team reserves the right to publish releases outside of the standard quarterl
 * [Troubleshooting](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting)
 * Concepts
   * [Data Model](https://github.com/DMPRoadmap/roadmap/wiki/Data-model)
+  * [DB Schema](DB-Schema)
   * [Templates and Customizations](Template-Versioning-and-Customisation)
   * [Polymorphic Associations](Polymorphic-Associations)
+* [Contributing code](https://github.com/DMPRoadmap/roadmap/blob/development/.github/CONTRIBUTING.md)
+  * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
+  * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
 * [Upgrading from DMPOnline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
 * [Migrating from DMPTool](https://github.com/DMPRoadmap/roadmap/wiki/Migrating-From-DMPTool)
