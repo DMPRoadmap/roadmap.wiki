@@ -11,6 +11,7 @@
   * [Support for selection of Licenses (from SPDX API)](https://github.com/dmproadmap/roadmap/issues/2607)
   * [Support for selection of Metadata Standards](https://github.com/dmproadmap/roadmap/issues/2798)
   * [Support for selection of Field of Science classification](https://github.com/DMPRoadmap/roadmap/issues/2673)
+- DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
@@ -26,9 +27,6 @@
 
 #### Ongoing system improvements
 - Increasing automated test coverage 
-
-#### 1st quarter: January - March 
-* DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
 
 #### 4th quarter October - December 
 * [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
