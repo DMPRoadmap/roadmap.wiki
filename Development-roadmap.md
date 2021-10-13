@@ -3,6 +3,14 @@
 ### [Backlog](https://github.com/DMPRoadmap/roadmap/projects/4)      
 
 ### Recent new features 
+- Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
+- Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), release of new maDMP features; IDs for DMPs, new research outputs tab…)
+  * [Support for multiple research output definitions](https://github.com/CDLUC3/dmptool/issues/216)
+  * [Support for minting DMP IDs via DataCite](https://github.com/DMPRoadmap/roadmap/issues/2351) (extendable to other minting authorities)
+  * [Support for selection of Repositories (from re3data API)](https://github.com/dmproadmap/roadmap/issues/2605)
+  * [Support for selection of Licenses (from SPDX API)](https://github.com/dmproadmap/roadmap/issues/2607)
+  * [Support for selection of Metadata Standards](https://github.com/dmproadmap/roadmap/issues/2798)
+  * [Support for selection of Field of Science classification](https://github.com/DMPRoadmap/roadmap/issues/2673)
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
@@ -23,25 +31,15 @@
 * DMPonline and DMPTool to ensure that we are both running the same version 
 * Allow DMPRoadmap to act as an [OAuth](https://github.com/CDLUC3/dmptool/issues/238) provider for integrations with API v1 clients
 * DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
-* Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
 
-#### 2nd quarter: April - June
-* Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), release of new maDMP features; IDs for DMPs, new research outputs tab…)
-  * [Support for multiple research output definitions](https://github.com/CDLUC3/dmptool/issues/216)
-  * [Support for minting DMP IDs via DataCite](https://github.com/DMPRoadmap/roadmap/issues/2351) (extendable to other minting authorities)
-  * [Support for selection of Repositories (from re3data API)](https://github.com/dmproadmap/roadmap/issues/2605)
-  * [Support for selection of Licenses (from SPDX API)](https://github.com/dmproadmap/roadmap/issues/2607)
-  * [Support for selection of Metadata Standards](https://github.com/dmproadmap/roadmap/issues/2798)
-  * [Support for selection of Field of Science classification](https://github.com/DMPRoadmap/roadmap/issues/2673)
-  * [Support for selection of Key Resources (from SciCrunch API)](https://github.com/DMPRoadmap/roadmap/issues/2672)
+#### 2nd quarter: April - June 
 * [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
 
-#### 3rd quarter: July - September
+
+#### 4th quarter October - December 
 * Versioning for DMPs
 * Adapting statistics and admin functionality to make use of additional user data
 * Option for funder admins to upload their grant numbers
-
-#### 4th quarter October - December 
 * Formal [plan review](https://github.com/DMPRoadmap/roadmap/issues/2677) [process](https://github.com/DMPRoadmap/roadmap/issues/2365) 
 * Different dashboard view for funders
 
