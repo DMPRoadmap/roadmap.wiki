@@ -28,9 +28,7 @@
 - Increasing automated test coverage 
 
 #### 1st quarter: January - March 
-* Allow DMPRoadmap to act as an [OAuth](https://github.com/CDLUC3/dmptool/issues/238) provider for integrations with API v1 clients
 * DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
-
 
 #### 4th quarter October - December 
 * [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
