@@ -28,15 +28,12 @@
 - Increasing automated test coverage 
 
 #### 1st quarter: January - March 
-* DMPonline and DMPTool to ensure that we are both running the same version 
 * Allow DMPRoadmap to act as an [OAuth](https://github.com/CDLUC3/dmptool/issues/238) provider for integrations with API v1 clients
 * DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
 
-#### 2nd quarter: April - June 
-* [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
-
 
 #### 4th quarter October - December 
+* [Extracting additional user information](https://github.com/DMPRoadmap/roadmap/issues/2822) from institutional logins 
 * Versioning for DMPs
 * Adapting statistics and admin functionality to make use of additional user data
 * Option for funder admins to upload their grant numbers
