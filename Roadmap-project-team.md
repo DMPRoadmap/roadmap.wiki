@@ -5,7 +5,7 @@ Magdalena Drafiova / DMPonline Customer Development Manager
 Patricia Herterich/ DMPonline Product Manager  
 John Pinto/ DMPonline Developer  
 Ray Carrick/ Lead Software Developer DMPonline  
-Marta Nicholson/ Software Developer 
+Marta Nicholson/ Software Developer  
 Diana Sisu/ Assistance with DMPonline queries and testing  
 
 ## UC3 team members ##
