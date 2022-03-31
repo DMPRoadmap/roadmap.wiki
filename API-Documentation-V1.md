@@ -213,7 +213,7 @@ This endpoint expects you to pass in a RDA Common Standard representation of a D
       ],
       "extension": [
         {
-          "dmptool": {
+          "dmproadmap": {
             "template": {
               "id": 3
             }
