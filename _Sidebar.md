@@ -7,8 +7,6 @@
 * [Google Analytics](https://github.com/DMPRoadmap/roadmap/wiki/Setting-up-Google-Analytics)
 * [Get involved](https://github.com/DMPRoadmap/roadmap/wiki/Get-involved)
 * [Translations](https://github.com/DMPRoadmap/roadmap/wiki/Translations)   
-    * [Through Pootle](https://github.com/DMPRoadmap/roadmap/wiki/Translating-through-the-Pootle-web-interface)
-    * [Through app.po files](https://github.com/DMPRoadmap/roadmap/wiki/Translations-directly-through-the-app.po-files)
 * [Developer guide](https://github.com/DMPRoadmap/roadmap/wiki/Developer-guide)
     * [Installation](https://github.com/DMPRoadmap/roadmap/wiki/Installation)
     * [Branding](https://github.com/DMPRoadmap/roadmap/wiki/Branding)
