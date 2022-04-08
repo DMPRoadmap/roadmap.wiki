@@ -12,10 +12,11 @@ The following are a series of common issues people have encountered. Please let 
 * [Rake and or Rails command tells me that I have a version conflict](#7-when-i-run-a-rake-or-rails-task-it-tells-me-i-have-a-version-conflict)
 * [Some or all of my assets (stylesheets, images, javascript) are missing](#8-some-or-all-of-my-assets-are-missing)
 * [The Tinymce editors are not appearing on my pages](#9-the-tinymce-editors-are-not-visible-in-the-ui)
+* [The dropdown on page X (or the modal search for Y) are empty or return no results](#10-contents-of-dropdown-or-modal-are-empty)
 
 *Shibboleth - Institutional Sign In*
-* [I do not see an institutional login option on the home page](#10-i-do-not-see-an-institutional-login-option-on-the-home-page)
-* [After I login via Shibboleth I am told that my credentials were successfully linked but I am not able to re-login via Shibboleth afterward](#11-shibboleth-not-correctly-linking-to-user-accounts)
+* [I do not see an institutional login option on the home page](#11-i-do-not-see-an-institutional-login-option-on-the-home-page)
+* [After I login via Shibboleth I am told that my credentials were successfully linked but I am not able to re-login via Shibboleth afterward](#12-shibboleth-not-correctly-linking-to-user-accounts)
 
 ## Installation Issues:
 
@@ -139,14 +140,18 @@ This can be caused by several issues.
 - JS Issue: If you inspect the web page and see JS errors in the console then the error is preventing the Tinymce editors from loading properly. See the issue above about recompiling your assets. If that does not help you will need to investigate the JS issue and resolve.
 - CSS Issue: If you inspect the web page and see that the `content` and or `skins` css files are returning a 404 error then you need to copy the fiiles into your public directory `cp -r [project root]/node_modules/tinymce/skins [project root]/public`
 
+### 10) Contents of dropdown or modal are empty
+
+If a dropdown like the 'Research Domain' field on the Project Details page or the search results from a modal window like the Metadata Standard search/selection window are empty, then you likely have an empty table. To populate the contents of the table you should run the appropriate job in the `lib/tasks/utils/external_api.rake` file. For example to populate the research_domains table you should run: `bin/rails external_api:add_field_of_science_to_research_domains RAILS_ENV=[your env]`
+
 ## Shibboleth - Institutional Login
 
-### 10) I do not see an institutional login option on the home page
+### 11) I do not see an institutional login option on the home page
 
 The institutional login option will only appear if you have an entry for it in the `identifier_schemes` table. If you do not have an entry for `shibboleth` in this table you need to add one. `INSERT INTO identifier_schemes (name, description, active) VALUES ('shibboleth', 'Shibboleth', 1);`
 
 
-### 11) Shibboleth not correctly linking to user accounts
+### 12) Shibboleth not correctly linking to user accounts
 
 Providing instruction on Shibboleth SP installation and management is beyond the scope of the DMPRoadmap project but we have found the following troubleshooting information to be useful for those familiar with management of Shibboleth and the OAuth workflow.
 
