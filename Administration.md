@@ -6,7 +6,7 @@ As the DMPRoadmap codebase continues to grow, the team will often make a new fea
 Note that new features will be disabled by default when new releases of this codebase are created.
 
 To enable or disable a feature you must:
-- Locate the configuration setting in the [config/initializers/_dmproadmap.rb](https://github.com/DMPRoadmap/roadmap/config/initializers/_dmproadmap.rb) file and then change its value to `true` or `false`
+- Locate the configuration setting in the [config/initializers/_dmproadmap.rb](https://github.com/DMPRoadmap/roadmap/blob/master/config/initializers/_dmproadmap.rb) file and then change its value to `true` or `false`
 - Restart the Rails/Puma server
 
 ## Maintenance tasks
