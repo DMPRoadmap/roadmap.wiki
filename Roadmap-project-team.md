@@ -1,7 +1,7 @@
 Our Roadmap project team is divided into DCC team members and UC3 team members. 
 
 ## DCC team members ##
-Magdalena Drafiova / DMPonline Customer Development Manager - on parental leave 
+Magdalena Drafiova / DMPonline Customer Development Manager - on parental leave  
 Patricia Herterich/ DMPonline Product Manager  
 John Pinto/ DMPonline Developer  
 Ray Carrick/ Lead Software Developer DMPonline  
