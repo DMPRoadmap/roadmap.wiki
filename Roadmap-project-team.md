@@ -6,7 +6,7 @@ Patricia Herterich/ DMPonline Product Manager
 John Pinto/ DMPonline Developer  
 Ray Carrick/ Lead Software Developer DMPonline  
 Marta Nicholson/ Software Developer  
-Glenys Jacobs/ Software Developer
+Glenys Jacobs/ Software Developer  
 Diana Sisu/ DMPonline Customer Development Manager
 
 ## UC3 team members ##
@@ -15,5 +15,5 @@ Brian Riley/ DMPTool Technical Lead
 Marisa Strong/ UC3 Technical Manager   
 
 ## DMP Assistant team members ##
-Wendy Shan/ Programmer Analyst
+Wendy Shan/ Programmer Analyst  
 Omar Rodriguez Arenas/ Programmer Analyst
