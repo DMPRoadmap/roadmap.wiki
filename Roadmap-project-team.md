@@ -1,4 +1,4 @@
-Our Roadmap project team is divided into DCC team members and UC3 team members. 
+Our Roadmap project team is divided into DCC team members, DMP Assistant, and California Digital Library (DMPTool) team members. 
 
 ## DCC team members ##
 Magdalena Drafiova / DMPonline Customer Development Manager - on parental leave  
@@ -9,7 +9,7 @@ Marta Nicholson/ Software Developer
 Glenys Jacobs/ Software Developer  
 Diana Sisu/ DMPonline Customer Development Manager
 
-## UC3 team members ##
+## California Digital Library/DMPTool team members ##
 Maria Praetzellis/ DMPTool Product Manager  
 Brian Riley/ DMPTool Technical Lead   
 Marisa Strong/ UC3 Technical Manager   
