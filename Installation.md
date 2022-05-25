@@ -30,6 +30,12 @@ You may also find the following resources useful:
 
 ### Install Dependencies (see above for supported versions). 
 
+**Core system libraries**
+The following libraries are typically already installed for most linux and OSX users. It is worth verifying though that you have the following installed:
+```
+gawk, g++, libreadline6-dev, zlib1g-dev, libssl-dev, libyaml-dev, autoconf, libgdbm-dev, libncurses5-dev, automake, libtool, bison, libffi-dev
+```
+
 **Ruby** We recommend using [rbenv](https://github.com/rbenv/rbenv) or [rvm](https://rvm.io) (at least in development) to help you manage and install Ruby versions.
 
 **Bundler**
