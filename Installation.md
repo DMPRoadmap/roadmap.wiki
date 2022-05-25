@@ -150,6 +150,9 @@ Go to `http://localhost:3000` in your browser. This should display the homepage.
 
 At this point you should click on the user name in the upper right of the page and change the password and email to something more appropriate. Once you've done this, you can navigate to the 'Admin -> Users' page to see the various default accounts that were created. It is worthwhile for you to login as an 'Organizational Administrator' and a regular 'User' role to see what the system looks like for each of these users (the default passwords are all 'password123'). You should then either delete these accounts or change the passwords.  
 
+## Issues
+If you have trouble installing the system, please check our [Troubleshooting guide](https://github.com/DMPRoadmap/roadmap/wiki/Troubleshooting) for a list of common issues. If you don't see your issue there, please [create an issue](https://github.com/DMPRoadmap/roadmap/issues) in this repository to let us know
+
 ## Post Installation
 You should perform the following tasks prior to deploying the system on a server that is accessible to the web:
 
