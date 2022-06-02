@@ -83,6 +83,12 @@ The following environment variable must be defined:
   - DB_PASSWORD (only if you have updated the config/database.yaml to use this)  
   - Any other environment variables you may have added to the config files above
 
+### Install Gem dependencies
+
+Run `bundle install` from the project root directory to install all of the application's Gem dependencies.
+
+Once complete, you should add the location of the WKHTMLtoPDF executable to your environment variables. Run `which wkhtmltopdf` and then set your `WICKED_PDF_PATH` variable to this location (e.g. on OSX using rbenv to manage Ruby `/Users/me/.rbenv/shims/wkhtmltopdf`).
+
 ### Create the Rails credentials file and master key
 
 Rails 5.x requires an encrypted credentials file that you can use to store sensitive information. To generate both of these files you should run `EDITOR=[my_fab_editor] rails credentials:edit` where `[my_fab_editor]` is your preferred text editor like 'vim'.
@@ -131,16 +137,9 @@ To create your databases run the following commands from the project directory:
 
 NOTE: If you receive a "I18n::InvalidLocale: "en-GB" is not a valid locale" error message when running `db:seed`, you will need to manually add this entry to the database by running `INSERT INTO languages (abbreviation, name, default_language) VALUES ('en-GB', 'English (GB)', true);` and comment out [lines 91-94](https://github.com/DMPRoadmap/roadmap/blob/47be9ba2102bd834bb55b0a95c2cec38a9cc0e35/db/seeds.rb#L91) in the `db/seeds.rb` file.
 
-### Install the application's gem and JS dependencies
+### Install the application's JavaScript dependencies
 
-You can now install all of the application's dependencies.
-```
-bundle install
-
-yarn install
-```
-
-Once complete, you should add the location of the WKHTMLtoPDF executable to your environment variables. Run `which wkhtmltopdf` and then set your `WICKED_PDF_PATH` variable to this location (e.g. on OSX using rbenv to manage Ruby `/Users/me/.rbenv/shims/wkhtmltopdf`).
+You can now install all of the application's JS dependencies by running `yarn install`.
 
 ### Start the application and verify that the site is running properly
 
