@@ -1,9 +1,15 @@
 # Rails upgrade guide
 
+These instructions will be added to the release notes for the Rails upgrade. 
+
+## New configuration:
+
 The following is a list of configuration changes you will need to make to your local installations to support Rails 6+:
 
 - New environment variable called `DMPROADMAP_HOST`. Rails 6+ introduces new middleware that helps mitigate DNS rebinding attacks. This includes a hostname whitelist. The whitelist includes localhost for the development environment, but does not include anything in other environments. Set `export DMPROADMAP_HOST=my.example.org` appropriately for each environment. If you have other hostnames you need to support, you can adjust the `config/application.rb` file to include them.
 - We needed to reconfigure the `config/translation.rb` so that it does not reference Rails framework elements that have not yet been defined. Please review this file and adjust the `SUPPORTED_LOCALES, CLIENT_LOCALES and DEFAULT_LOCALE` constants at the top as needed.
+
+## Potential issues for your customizations:
 
 The following issues have been addressed as part of the Ruby and Rails upgrades. You should inspect your instances customizations to determine if you will need to make similar adjustments.
 
