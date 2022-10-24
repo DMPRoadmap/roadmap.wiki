@@ -11,6 +11,7 @@ To enable or disable a feature you must:
 
 ## Maintenance tasks
 The following are list of common maintenance tasks that you should run on a frequent basis:
+- Clear stale cache items `bin/rails tmp:clear`
 - 1st of the Month
   - Generate the usage statistics for the prior month: `bin/rails stat:build_last_month_parallel RAILS_ENV=[env]`
 - Monthy
