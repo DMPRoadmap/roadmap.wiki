@@ -26,3 +26,4 @@
         * [For APIv1](https://github.com/DMPRoadmap/roadmap/wiki/API-Documentation-V1)
     * [Upgrading from DMPonline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
     * [Upgrading from DMPRoadmap v1.X to v2.0.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v1.x-to-2.0.0)
+    * [Upgrading from DMPRoadmap v3.X to v4.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v3.x-to-v4.x)
