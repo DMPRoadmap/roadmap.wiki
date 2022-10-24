@@ -1,6 +1,6 @@
-# Rails upgrade guide
+# Upgrading from v3.x (Rails 5 and Ruby 2.6) to v4.x (Rails 6 and Ruby 2.7)
 
-These instructions will be added to the release notes for the Rails upgrade. 
+DMPRoadmap v4.x is a major upgrade that brings the system up to Rails 6.1 and Ruby 2.7. Please review the following information as it may impact your local customizations.
 
 ## New configuration:
 
