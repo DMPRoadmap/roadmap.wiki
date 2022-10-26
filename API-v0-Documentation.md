@@ -2,12 +2,17 @@
 The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
 
 ## Table of Contents
-1. [Shared Headers](#shared-headers)
-2. [Templates](#templates)
-3. [Guidance](#guidance)
-4. [Plans](#plans)
-5. [Departments](#departments)
-6. [Statistics](#statistics)
+1. [Quick Guide on How to Use the APIs](#quick-guide-on-how-to-use-the-apis)
+2. [Shared Headers](#shared-headers)
+3. [Templates](#templates)
+4. [Guidance](#guidance)
+5. [Plans](#plans)
+6. [Departments](#departments)
+7. [Statistics](#statistics)
+
+## Quick Guide on How to Use the APIs
+[API V0 documentation.pdf](https://github.com/DMPRoadmap/roadmap/files/9868804/API.V0.documentation.pdf)
+
 
 ## Shared Headers
 For all api calls, the following headers are expected:
