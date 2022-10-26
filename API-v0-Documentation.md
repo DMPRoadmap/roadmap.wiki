@@ -11,7 +11,7 @@ The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and S
 7. [Statistics](#statistics)
 
 ## Quick Guide on How to Use API V0
-[API V0 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9868957/API.V0.Quick.Guide.pdf)
+[API V0 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870706/API.V0.Quick.Guide.pdf)
 
 
 
