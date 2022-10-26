@@ -23,7 +23,8 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 - DMPRoadmap will be moving towards full support of all elements of the RDA standard over the next several years.
 
 ## Quick Guide on How to Use API V1
-[API V1 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870745/API.V1.Quick.Guide.pdf)
+[API V1 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870965/API.V1.Quick.Guide.pdf)
+
 
 ## Heartbeat
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
