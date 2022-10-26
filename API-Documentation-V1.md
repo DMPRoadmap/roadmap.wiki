@@ -4,13 +4,14 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 
 # Table of Contents
 1. [Notes](#notes)
-2. [Heartbeat](#heartbeat)
-3. [Authentication](#authentication)
-4. [Authorization](#authorization)
-5. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
-6. [Create a plan](#create-a-plan)
-7. [Retrieve a list of plans](#retrieve-a-list-of-plans)
-8. [Retrieve a plan](#retrieve-a-plan)
+2. [Quick Guide on How to Use API V1](#quick-guide-on-how-to-use-api-v1)
+3. [Heartbeat](#heartbeat)
+4. [Authentication](#authentication)
+5. [Authorization](#authorization)
+6. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
+7. [Create a plan](#create-a-plan)
+8. [Retrieve a list of plans](#retrieve-a-list-of-plans)
+9. [Retrieve a plan](#retrieve-a-plan)
 10. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
 11. [Pagination](#pagination)
 12. [Testing](#testing)
@@ -20,6 +21,9 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 - DMPRoadmap does not currently support multiple datasets. This means that all exported DMPs will contain a 'Generic Dataset' until we support multiple datasets.
 - DMPRoadmap does not yet support the `ethical_issues` entries.
 - DMPRoadmap will be moving towards full support of all elements of the RDA standard over the next several years.
+
+## Quick Guide on How to Use API V1
+[API V1 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870745/API.V1.Quick.Guide.pdf)
 
 ## Heartbeat
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
