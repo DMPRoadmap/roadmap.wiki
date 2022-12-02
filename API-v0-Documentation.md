@@ -1,18 +1,38 @@
 # API v0 Documentation
-The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'edit profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
+The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and Statistics.  In order to use the API, permissions for each endpoint must be given to your organization, and an API token must display on your 'Edit Profile' page.  This token is used to authenticate, and is passed through as an Authorization Token header in calls made to the API.  The API will always respond in JSON, and arguments to the Plans endpoint will also be in JSON.  
 
 ## Table of Contents
 1. [Quick Guide on How to Use API V0](#quick-guide-on-how-to-use-api-v0)
-2. [Shared Headers](#shared-headers)
-3. [Templates](#templates)
-4. [Guidance](#guidance)
-5. [Plans](#plans)
-6. [Departments](#departments)
-7. [Statistics](#statistics)
+2. [Base Url](#base-url)
+3. [Shared Headers](#shared-headers)
+4. [Pagination](#pagination)
+5. [Templates](#templates)
+6. [Guidance](#guidance)
+7. [Plans](#plans)
+8. [Departments](#departments)
+9. [Statistics](#statistics)
 
 ## Quick Guide on How to Use API V0
 [API V0 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870962/API.V0.Quick.Guide.pdf)
 
+## Base Url & Request Urls
+The base url <BASE_URL> is the url of the Roadmap tool login page, e.g.,
+
+<BASE_URL> = http://localhost:3000/
+
+<BASE_URL> = https://dmponline.dcc.ac.uk/ 
+
+<BASE_URL> = https://dmptool.org/
+
+The request url for all api calls  <REQUEST_URL> will be a combination of the <BASE_URL> and the api route with optional parameters, 
+
+<REQUEST_URL> = <BASE_URL>/<API_ROUTE>?<OPTIONS>
+
+e.g.,
+
+http://localhost:3000/api/v0/templates
+
+https://dmponline.dcc.ac.uk/api/v0/plans?page=1
 
 
 ## Shared Headers
@@ -20,12 +40,26 @@ For all api calls, the following headers are expected:
  - “Authorization:Token token=<API_TOKEN>”
  - "Content-Type: application/json"
 
-In the first, the <API_TOKEN> is found on the 'edit profile' page, as mentioned above.  This is used to authenticate the user, and determine which API endpoints they have the ability to use.
+The <API_TOKEN> is found on the 'Edit Profile' page.  This is used to authenticate the user, and determine which API endpoints they have access to.
+
+## Pagination
+API calls that return lists are paginated. The default size of the page is usually 10, and the max page size can be upto 100. A typical call will be of form 
+
+<REQUEST_URL_FOR_PAGINATION> = <BASE_URL>/<API_ROUTE>?&per_page=<UPTO 100>&page=<PAGE_NUMBER>&<OTHER_OPTIONS_OPTIONAL>
+
+e.g., 
+http://localhost:3000/api/v0/templates?&page_size=20&page=3
+
+https://dmponline.dcc.ac.uk/api/v0/plans?&page_size=100&page=1&created_after=2019-01-01
+
 
 ## Templates
 | Command | Method | Route           | Description                                                      |
 |---------|--------|-----------------|------------------------------------------------------------------|
 | Index   | GET    |/api/v0/templates| Returns a list of all published templates, sorted by organization|
+
+Url: <BASE_URL>/api/v0/templates
+
 ### Index
 A call to this API Method will retrieve a list of all viewable DMPonline templates.  The output will be in the following format:
 ```javascript
@@ -62,6 +96,9 @@ A call to this API Method will retrieve a list of all viewable DMPonline templat
 | Command | Method | Route            | Description                                                      |
 |---------|--------|------------------|------------------------------------------------------------------|
 | Index   | GET    |/api/v0/guidances | Returns a list of all guidances for your organisation, and the managing organisation, sorted by guidance group|
+
+Url: <BASE_URL>/api/v0/guidances
+
 ### Index
 A call to this API method will return a list of all viewable guidances.  These will include your organisation's guidance, and any public guidance within the tool.  The guidance entries are sorted by guidance_group, and include information about the theme for a given guidance.  The response data will be in the following format:
 ```javascript
@@ -97,9 +134,13 @@ A call to this API method will return a list of all viewable guidances.  These w
 |-----------------|--------|------------------------------------------------------------------|
 | `/api/v0/plans` | GET    | Returns your user's plans as JSON.                               |
 
-This API allows you to retrieve your user's plans as a JSON file so that you can import aspects of the plan into local research data management systems or do analysis of a large set of plans.
+Url: <BASE_URL>/api/v0/plans
 
-Note that this API pages its results and can only return 100 plans per request. To retrieve anything beyond the first 100 plans you will need to specify a page. For example: `/api/v0/plans?page=2`
+This API allows you to retrieve your user's plans as a JSON file so that you can import aspects of the plan into local research data management systems or conduct analysis on a large set of plans.
+
+Note that this API returns the results in pages and can only return 100 plans per request. To retrieve anything beyond the first 100 plans you will need to specify a page. For example: `/api/v0/plans?page=2`
+
+### Filters
 
 You can filter the results of this API by passing along date restrictions:
 - created_after - Will only returns plans created after the specified date. For example `/api/v0/plans?created_after=2019-01-01`
@@ -210,6 +251,9 @@ Note that you can combine these filters. For example:
 | Command | Method | Route            | Description                                                      |
 |---------|--------|------------------|------------------------------------------------------------------|
 | Create  | POST   | /api/v0/plans    | Allows for the creation of a new plan based on passed parameters |
+
+Url: <BASE_URL>/api/v0/plans
+
 ### Create
 A call to this API method will result in the creation of a new plan according to the arguments passed in the request body.  The format of the arguments in the request body is JSON.  The "template_id" field takes in the id of one of the templates, which will be viewable from the Templates/index API method.  The title will be the title given to the plan.  The email passed, if a user exists on the tool with that email, will be used to determine the owner of the newly created plan.  That user must be from the same organisation as the one using the API, or an error will be generated.  If there is no user on the tool with that email, the plan will be created, and and invitation email will be generated and sent to them.  The request body takes the following form:
 ```javascript
@@ -244,6 +288,16 @@ The response to this call will return some metadata about the newly created plan
 
 The departments endpoint allows you to perform batch updates that can assign or unassign users from your departments.
 
+
+Urls: <BASE_URL>/api/v0/departments
+     
+     <BASE_URL>/api/v0/departments/users
+
+     <BASE_URL>/api/v0/departments/users/:id/assign_users
+
+     <BASE_URL>/api/v0/departments/users/:id/unassign_users
+
+
 ### Departments
 This API endpoint returns the list of your organization's departments. You should use the 'id' when assigning/unassigning users in subsequent calls to the other methods.
 ```JSON
@@ -257,7 +311,7 @@ This API endpoint returns the list of your organization's departments. You shoul
 ```
 
 ### Departments Users
-This API will return a list of departments and the users (email address) currently associated with those departments. All users who are not assigned to a specific department appear in the section with a department id of 'null'
+This API endpoint will return a list of departments and the users (email address) currently associated with those departments. All users who are not assigned to a specific department appear in the section with a department id of 'null'
 ```JSON
 [
   {
@@ -293,7 +347,7 @@ This endpoint will assign all of the users you specify (by email address) to the
   ]
 }
 ```
-And returns the updated list of departments and users (see the 'Department Users' section above)
+and returns the updated list of departments and users (see the 'Department Users' section above)
 
 ### Unassign Users
 This endpoint will unassign all of the users you specify (by email address) from the department identified (by id) in the URL. It expects the following JSON body:
@@ -305,7 +359,7 @@ This endpoint will unassign all of the users you specify (by email address) from
   ]
 }
 ```
-And returns the updated list of departments and users (see the 'Department Users' section above)
+and returns the updated list of departments and users (see the 'Department Users' section above)
 
 ## Statistics
 | Command           | Method | Route                                | Description                                |
@@ -315,9 +369,17 @@ And returns the updated list of departments and users (see the 'Department Users
 | plans_by_template | GET    | /api/v0/statistics/plans_by_template | Number of plans created by your organisation's users, sorted by template|
 | plans             | GET    | /api/v0/statistics/plans             | Generic metadata about all plans created by all users from your organisation |
 
-All methods from the statistics endpoint will take additional arguments as query string in order to limit the dates between which the statistic is calculated.  Two arguments are accepted, both in the format of dates of the form YYYY-MM-DD, for example, 2017-04-01.  Arguments accepted are:
+All methods from the statistics endpoint will take additional arguments as query string in order to limit the dates between which the statistic is calculated.  Two arguments are accepted, both in the format of YYYY-MM-DD, for example, 2017-04-01.  Arguments accepted are:
  - start_date
  - end_date
+
+ Urls: <BASE_URL>/api/v0/statistics/users_joined 
+     
+     <BASE_URL>/api/v0/statistics/using_template
+
+     <BASE_URL>/api/v0/statistics/plans_by_template/
+
+     <BASE_URL>api/v0/statistics/plans
 
 ### Users Joined
 This API method returns the number of users who have joined your organisation.  Return format is:
