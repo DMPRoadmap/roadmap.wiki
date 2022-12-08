@@ -12,11 +12,14 @@ Read our [Testing conventions guide](https://github.com/DMPRoadmap/roadmap/wiki/
 
 We realize that every developer has their own style and we encourage a bit of individuality. However, we firmly believe that it's easier to work on code when everyone follows similar conventions and styles.
 
-This coding guide explains the standards and principles we aim to maintain.
+Aiming to maintain a consistent coding style throughout the codebase, we decided to use EditorConfig.
 
-### Indent with two spaces
+EditorConfig consists in a single file, include at the root of the project where rules are added to automaticaly maintain the coding style. Most of the IDEs have plugin or native support for EditorConfig. You can find the list of supported editors on the [official website](https://editorconfig.org).
 
-We won't accept pull requests with tab characters used for indentation. Configure your text editor to use two spaces to indented lines of code. If you are working on an older file that has tabs already, please convert them for us before making your pull request.
+Some basic rules have been activated for most of the files in the project :
+
+- Idents should use two spaces
+- A new line is inserted at the end of each file.
 
 ### Remove trailing whitespace
 
@@ -26,7 +29,7 @@ Most text editors can be configured to remove trailing whitespace automatically.
 
 ### Wrap columns at 90 characters
 
-If a line is going to go beyond 90 characters please break it out onto multiple lines. 
+If a line is going to go beyond 90 characters please break it out onto multiple lines.
 
 Many developers work on narrower, vertical, or split screens. Keeping your code within 90 characters makes it easier to read, and to compare diffs using Git.
 
@@ -37,7 +40,6 @@ For example:
 ``` ruby
 users = [{email: @user.email, password: 'bAd_pas$word1', remember_me: true}, {email: 'unknown@institution.org', password: 'password123', remember_me: true}]
 ```
-
 
 **Good**
 
@@ -61,7 +63,7 @@ Please check your code against our style guide before you commit a new PR. You c
 $ rubocop -p
 ```
 
-Most text editors can be configured to run Rubocop style checks as you write your code.
+Most text editors can be configured to run Rubocop style checks as you write your code, if not you can install external plugins such as the [`solargraph`] gem (https://github.com/castwide/solargraph).
 
 ### Fix any files you've changed
 
@@ -126,7 +128,6 @@ end
 ```
 
 Add comments above the line(s) of code, not on the same line
-
 
 **Bad**
 
