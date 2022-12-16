@@ -16,6 +16,7 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 11. [Retrieve a plan](#retrieve-a-plan)
 12. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
 13. [Testing](#testing)
+14. [API Use Cases](#api-use-cases)
 
 ## Notes
 - DMPRoadmap does not currently support a separate and distinct Project. The Project title and DMP title are the same for now.
@@ -611,3 +612,6 @@ The following Ruby code is provided as an example of how one can programmaticall
 
     # You can then add further tasks
 ```
+
+##API Use Cases
+Follow the link to view use cases: [https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases](https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases)
