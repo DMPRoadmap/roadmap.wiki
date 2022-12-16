@@ -47,7 +47,7 @@ The <API_TOKEN> is found on the 'Edit Profile' page.  This is used to authentica
 Using curl for API calls, in a shell like Bash, will require you to escape characters like "?" and "=" as "\\?" and "\\=" respectively,  and "\\" for at end of a line in a multiline line command, e.g.,
 
 curl -H "Authorization:Token token=<API Token>" -H "Content-Type: application/json" \\
-https://dmponline.dcc.ac.uk/api/v0/plans\?plan\=123456789
+         https://dmponline.dcc.ac.uk/api/v0/plans\?plan\=123456789
 
 Please consult an online resource for escaping characters for the shell you are using.
 
