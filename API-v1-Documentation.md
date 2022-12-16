@@ -613,5 +613,5 @@ The following Ruby code is provided as an example of how one can programmaticall
     # You can then add further tasks
 ```
 
-##API Use Cases
+## API Use Cases
 Follow the link to view use cases: [https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases](https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases)
