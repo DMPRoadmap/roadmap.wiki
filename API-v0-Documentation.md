@@ -12,6 +12,7 @@ The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and S
 8. [Plans](#plans)
 9. [Departments](#departments)
 10. [Statistics](#statistics)
+11. [API Use Cases](#api-use-cases)
 
 ## Quick Guide on How to Use API V0
 [API V0 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870962/API.V0.Quick.Guide.pdf)
@@ -430,3 +431,6 @@ This API method returns the number of plans created, by users of your organisati
     ]
 }
 ```
+
+## API Use Cases
+Follow the link to view use cases: [https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases](https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases)
