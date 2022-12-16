@@ -232,7 +232,10 @@ When a plan is created via the API, the individual designated as the 'contact' b
 The default DCC template will be used if you do not specify a template in the `extensions` block.
 
 ### POST /api/v1/plans
-Format: <BASE_URL>/api/v1/plans
+Format: 
+```
+<BASE_URL>/api/v1/plans
+```
 
 Example using curl:
 ```shell
@@ -348,7 +351,10 @@ An OrgAdmin can retrieve a list of plans for their organization and any plans th
 The list contains an abbreviated version of the RDA common standard schema. Subsequent requests for a specific plan can be made to retrieve the full metadata for the plan.
 
 ### GET /api/v1/plans
-Format: <BASE_URL>/api/v1/plans
+Format: 
+```
+<BASE_URL>/api/v1/plans
+```
 
 Example using curl:
 ```shell 
@@ -404,7 +410,10 @@ If the request was successful an HTTP 200 is returned along with the following J
 An OrgAdmin can retrieve any plan for their organization. An ApiClient can retrieve any plan created by that client. A User/ApiClient can also retrieve any plan whose visibility is set to 'publicly_visible'.
 
 ### GET /api/v1/plans/[:id] (Retrieve a DMP)
-Format: <BASE_URL>/api/v1/plans/[:id]
+Format: 
+```
+<BASE_URL>/api/v1/plans/[:id]
+```
 
 Example using curl:
 ```shell
