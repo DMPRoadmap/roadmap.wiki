@@ -5,12 +5,13 @@ The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and S
 1. [Quick Guide on How to Use API V0](#quick-guide-on-how-to-use-api-v0)
 2. [Base Url](#base-url)
 3. [Shared Headers](#shared-headers)
-4. [Pagination](#pagination)
-5. [Templates](#templates)
-6. [Guidance](#guidance)
-7. [Plans](#plans)
-8. [Departments](#departments)
-9. [Statistics](#statistics)
+4. [Curl and Use of Escape characters](#curl-and-use-of-escape-characters)
+5. [Pagination](#pagination)
+6. [Templates](#templates)
+7. [Guidance](#guidance)
+8. [Plans](#plans)
+9. [Departments](#departments)
+10. [Statistics](#statistics)
 
 ## Quick Guide on How to Use API V0
 [API V0 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870962/API.V0.Quick.Guide.pdf)
@@ -41,6 +42,15 @@ For all api calls, the following headers are expected:
  - "Content-Type: application/json"
 
 The <API_TOKEN> is found on the 'Edit Profile' page.  This is used to authenticate the user, and determine which API endpoints they have access to.
+
+## Curl and Use of Escape characters
+Using curl for API calls, in a shell like Bash, will require you to escape characters like "?" and "=" as "\\?" and "\\=" respectively,  and "\\" for at end of a line in a multiline line command, e.g.,
+
+curl -H "Authorization:Token token=<API Token>" -H "Content-Type: application/json" \\
+      https://dmponline.dcc.ac.uk/api/v0/plans\\?plan\\=123456789
+
+Please consult an online resource for escaping characters for the shell you are using.
+
 
 ## Pagination
 API calls that return lists are paginated. The default size of the page is usually 10, and the max page size can be upto 100. A typical call will be of form 
