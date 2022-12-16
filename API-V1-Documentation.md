@@ -173,14 +173,17 @@ The JSON response will contain useful information for the caller who can then us
 An authenticated request can be made to retrieve a list of templates. The templates it returns are either publicly visible funder templates or organizational templates that have been created for your organization. If your organization has customized a funder template, the customized version is returned.
 
 ### GET /api/v1/templates
-Format: <BASE_URL>/api/v1/templates
-
-This endpoint accepts a `page=[n]` and `per_page=[n]` query parameter. See more about pagination above.
+Format: 
+```
+<BASE_URL>/api/v1/templates
+```
 
 Example using curl:
 ```shell
 curl -v -H "Accept: application/json" -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/templates
 ```
+
+This endpoint accepts a `page=[n]` and `per_page=[n]` query parameter. See more about pagination above.
 
 ### Response:
 ```JSON
