@@ -44,10 +44,12 @@ For all api calls, the following headers are expected:
 The <API_TOKEN> is found on the 'Edit Profile' page.  This is used to authenticate the user, and determine which API endpoints they have access to.
 
 ## Curl and Use of Escape characters
-Using curl for API calls, in a shell like Bash, will require you to escape characters for "?" and "=" as follows "\\?" and "\\=" respectively,  and "\\" for at end of a line in a multiline line command, e.g.,
-
+Using curl for API calls, in a shell like Bash, will require you to escape characters for "?" and "=" as follows "\\?" and "\\=" respectively,  and "\\" for at end of a line in a multiline line command, 
+e.g.,
+```
 curl -H "Authorization:Token token=<API Token>" -H "Content-Type: application/json" \\  
          https://dmponline.dcc.ac.uk/api/v0/plans\?plan\=123456789
+```
 
 Please consult an online resource for escaping characters for the shell you are using.
 
