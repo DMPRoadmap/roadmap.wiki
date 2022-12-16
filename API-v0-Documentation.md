@@ -68,7 +68,7 @@ https://dmponline.dcc.ac.uk/api/v0/plans?&per_page=100&page=1&created_after=2019
 |---------|--------|-----------------|------------------------------------------------------------------|
 | Index   | GET    |/api/v0/templates| Returns a list of all published templates, sorted by organization|
 
-Url: <BASE_URL>/api/v0/templates
+Format: <BASE_URL>/api/v0/templates
 
 ### Index
 A call to this API Method will retrieve a list of all viewable DMPonline templates.  The output will be in the following format:
@@ -107,7 +107,7 @@ A call to this API Method will retrieve a list of all viewable DMPonline templat
 |---------|--------|------------------|------------------------------------------------------------------|
 | Index   | GET    |/api/v0/guidances | Returns a list of all guidances for your organisation, and the managing organisation, sorted by guidance group|
 
-Url: <BASE_URL>/api/v0/guidances
+Format: <BASE_URL>/api/v0/guidances
 
 ### Index
 A call to this API method will return a list of all viewable guidances.  These will include your organisation's guidance, and any public guidance within the tool.  The guidance entries are sorted by guidance_group, and include information about the theme for a given guidance.  The response data will be in the following format:
@@ -144,7 +144,7 @@ A call to this API method will return a list of all viewable guidances.  These w
 |-----------------|--------|------------------------------------------------------------------|
 | `/api/v0/plans` | GET    | Returns your user's plans as JSON.                               |
 
-Url: <BASE_URL>/api/v0/plans
+Format: <BASE_URL>/api/v0/plans
 
 This API allows you to retrieve your user's plans as a JSON file so that you can import aspects of the plan into local research data management systems or conduct analysis on a large set of plans.
 
@@ -262,7 +262,7 @@ Note that you can combine these filters. For example:
 |---------|--------|------------------|------------------------------------------------------------------|
 | Create  | POST   | /api/v0/plans    | Allows for the creation of a new plan based on passed parameters |
 
-Url: <BASE_URL>/api/v0/plans
+Format: <BASE_URL>/api/v0/plans
 
 ### Create
 A call to this API method will result in the creation of a new plan according to the arguments passed in the request body.  The format of the arguments in the request body is JSON.  The "template_id" field takes in the id of one of the templates, which will be viewable from the Templates/index API method.  The title will be the title given to the plan.  The email passed, if a user exists on the tool with that email, will be used to determine the owner of the newly created plan.  That user must be from the same organisation as the one using the API, or an error will be generated.  If there is no user on the tool with that email, the plan will be created, and and invitation email will be generated and sent to them.  The request body takes the following form:
@@ -299,7 +299,7 @@ The response to this call will return some metadata about the newly created plan
 The departments endpoint allows you to perform batch updates that can assign or unassign users from your departments.
 
 
-Urls: <BASE_URL>/api/v0/departments
+Format: <BASE_URL>/api/v0/departments
      
      <BASE_URL>/api/v0/departments/users
 
@@ -383,7 +383,7 @@ All methods from the statistics endpoint will take additional arguments as query
  - start_date
  - end_date
 
- Urls: <BASE_URL>/api/v0/statistics/users_joined 
+ Format: <BASE_URL>/api/v0/statistics/users_joined 
      
      <BASE_URL>/api/v0/statistics/using_template
 
