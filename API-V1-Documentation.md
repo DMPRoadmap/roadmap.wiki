@@ -243,10 +243,10 @@ Format:
 
 Example using curl:
 ```shell
-curl -v -X POST https://localhost:3000/api/v1/plans
-  -H "Content-Type: application/json"
-  -H "Accept: application/json"
-  -H "Server-Agent: Your Application Name"
+curl -v -X POST https://localhost:3000/api/v1/plans \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Server-Agent: Your Application Name" \
   -H "Authorization: Bearer [Your Authorization Token]"
 ```
 
