@@ -5,16 +5,17 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 # Table of Contents
 1. [Notes](#notes)
 2. [Quick Guide on How to Use API V1](#quick-guide-on-how-to-use-api-v1)
-3. [Heartbeat](#heartbeat)
-4. [Authentication](#authentication)
-5. [Authorization](#authorization)
-6. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
-7. [Create a plan](#create-a-plan)
-8. [Retrieve a list of plans](#retrieve-a-list-of-plans)
-9. [Retrieve a plan](#retrieve-a-plan)
-10. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
-11. [Pagination](#pagination)
-12. [Testing](#testing)
+3. [Base Url](#base-url-&-request-urls)
+4. [Heartbeat](#heartbeat)
+5. [Authentication](#authentication)
+6. [Authorization](#authorization)
+7. [Pagination](#pagination)
+8. [Retrieve a list of DMP templates](#retrieve-a-list-of-dmp-templates)
+9. [Create a plan](#create-a-plan)
+10. [Retrieve a list of plans](#retrieve-a-list-of-plans)
+11. [Retrieve a plan](#retrieve-a-plan)
+12. [Internal DMPRoadmap errors](#internal-dmproadmap-errors)
+13. [Testing](#testing)
 
 ## Notes
 - DMPRoadmap does not currently support a separate and distinct Project. The Project title and DMP title are the same for now.
@@ -25,11 +26,31 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 ## Quick Guide on How to Use API V1
 [API V1 Quick Guide.pdf](https://github.com/DMPRoadmap/roadmap/files/9870965/API.V1.Quick.Guide.pdf)
 
+## Base Url & Request Urls
+The base url <BASE_URL> is the url of the Roadmap tool login page, e.g.,
+
+<BASE_URL> = http://localhost:3000/
+
+<BASE_URL> = https://dmponline.dcc.ac.uk/ 
+
+<BASE_URL> = https://dmptool.org/
+
+The request url format for all api calls will be a combination of the <BASE_URL> and the api route with optional parameters, 
+
+Request URL Format: <BASE_URL>/<API_ROUTE>?<OPTIONS>
+
+e.g.,
+
+http://localhost:3000/api/v1/templates
+
+
 
 ## Heartbeat
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
 
 ### GET /api/v1/heartbeat:
+Format: <BASE_URL>/api/v1/heartbeat
+
 Example using curl:
 ```shell
 curl -v GET https://localhost:3000/api/v1/heartbeat 
@@ -56,6 +77,8 @@ This version of the API uses JSON Web Token technology to manage a session. It s
 Organizational Admins can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
 
 ### POST api/v1/authenticate
+Format: <BASE_URL>/api/v1/authenticate
+
 This endpoint authenticates the User or ApiClient and returns a JSON Web Token that should be used for all further communication with the API. 
 
 Example ApiClient login:
@@ -109,14 +132,49 @@ If any API request is missing the authorization token or the token has expired t
   "errors": ["Missing token || Invalid token"],
 }
 ```
+## Pagination
+
+By default all endpoints that return multiple items are paginated. You can specify the default and maximum allowable `per_page` in your `config/initializers/dmproadmap.rb` file. 
+
+The User/ApiClient can specify the `page=[n]` and `per_page=[n]` values in the query string when they call the endpoint.
+
+Example:
+curl -k -v -H "Authorization: Bearer <YOUR AUTHENTICATION TOKEN>" \
+-H "Content-Type: application/json" \
+http://localhost:3000/api/v1/plans\?created_after\=2017-12-31\&per_page\=50\&page\=1 
+
+
+The JSON response will contain useful information for the caller who can then use them to step through the pages to retrieve the full set of information:
+```JSON
+{
+  "application": "DMPRoadmap",
+  "source": "GET /api/v1/templates",
+  "time": "2020-02-07T14:04:01-07:00",
+  "caller": "User/ApiClient name",
+  "code": 200,
+  "message": "OK",
+  "page": 2,
+  "per_page": 20,
+  "total_items": 58,
+  "prev": "/api/v1/templates?page=1&per_page=20",
+  "next": "/api/v1/templates?page=3&per_page=20",
+  "items": [
+    { "dmp_template": "<< See above for an example of the templates output >>" },
+    { "dmp_template": "<< See above for an example of the templates output >>" }
+  ]
+}
+```
+
 ## Retrieve a list of DMP Templates
 
 An authenticated request can be made to retrieve a list of templates. The templates it returns are either publicly visible funder templates or organizational templates that have been created for your organization. If your organization has customized a funder template, the customized version is returned.
 
 ### GET /api/v1/templates
-This endpoint accepts a `page=[n]` and `per_page=[n]` query parameter. See more about pagination below.
+Format: <BASE_URL>/api/v1/templates
 
-Example curl:
+This endpoint accepts a `page=[n]` and `per_page=[n]` query parameter. See more about pagination above.
+
+Example using curl:
 ```shell
 curl -v -H "Accept: application/json" -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/templates
 ```
@@ -168,7 +226,9 @@ When a plan is created via the API, the individual designated as the 'contact' b
 The default DCC template will be used if you do not specify a template in the `extensions` block.
 
 ### POST /api/v1/plans
-Example curl:
+Format: <BASE_URL>/api/v1/plans
+
+Example using curl:
 ```shell
 curl -v -X POST https://localhost:3000/api/v1/plans
   -H "Content-Type: application/json"
@@ -282,7 +342,9 @@ An OrgAdmin can retrieve a list of plans for their organization and any plans th
 The list contains an abbreviated version of the RDA common standard schema. Subsequent requests for a specific plan can be made to retrieve the full metadata for the plan.
 
 ### GET /api/v1/plans
-Example curl:
+Format: <BASE_URL>/api/v1/plans
+
+Example using curl:
 ```shell 
 curl -v -H "Accept: application/json" -H "Authorization: Bearer [access token]" https://localhost:3000/api/v1/plans
 ```
@@ -336,7 +398,9 @@ If the request was successful an HTTP 200 is returned along with the following J
 An OrgAdmin can retrieve any plan for their organization. An ApiClient can retrieve any plan created by that client. A User/ApiClient can also retrieve any plan whose visibility is set to 'publicly_visible'.
 
 ### GET /api/v1/plans/[:id] (Retrieve a DMP)
-Example curl:
+Format: <BASE_URL>/api/v1/plans/[:id]
+
+Example using curl:
 ```shell
 curl -v -H "Accept: application/json" -H "Authorization: Bearer [access_token]" http://localhost:3000/api/v1/plans/123
 ```
@@ -474,32 +538,6 @@ In the event that a fatal error is thrown from any of the API endpoints an HTTP 
 
 You will need to check your logs to determine the root cause of the fatal error.
 
-## Pagination
-
-By default all endpoints that return multiple items are paginated. You can specify the default and maximum allowable `per_page` in your `config/initializers/dmproadmap.rb` file. 
-
-The User/ApiClient can specify the `page=[n]` and `per_page=[n]` values in the query string when they call the endpoint.
-
-The JSON response will contain useful information for the caller who can then use them to step through the pages to retrieve the full set of information:
-```JSON
-{
-  "application": "DMPRoadmap",
-  "source": "GET /api/v1/templates",
-  "time": "2020-02-07T14:04:01-07:00",
-  "caller": "User/ApiClient name",
-  "code": 200,
-  "message": "OK",
-  "page": 2,
-  "per_page": 20,
-  "total_items": 58,
-  "prev": "/api/v1/templates?page=1&per_page=20",
-  "next": "/api/v1/templates?page=3&per_page=20",
-  "items": [
-    { "dmp_template": "<< See above for an example of the templates output >>" },
-    { "dmp_template": "<< See above for an example of the templates output >>" }
-  ]
-}
-```
 
 ## Testing
 The following Ruby code is provided as an example of how one can programmatically authenticate and then access the API. Feel free to use it as a reference. 
