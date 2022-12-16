@@ -58,9 +58,9 @@ API calls that return lists are paginated. The default size of the page is usual
 <REQUEST_URL_FOR_PAGINATION> = <BASE_URL>/<API_ROUTE>?&per_page=<UPTO 100>&page=<PAGE_NUMBER>&<OTHER_OPTIONS_OPTIONAL>
 
 e.g., 
-http://localhost:3000/api/v0/templates?&page_size=20&page=3
+http://localhost:3000/api/v0/templates?&per_page=20&page=3
 
-https://dmponline.dcc.ac.uk/api/v0/plans?&page_size=100&page=1&created_after=2019-01-01
+https://dmponline.dcc.ac.uk/api/v0/plans?&per_page=100&page=1&created_after=2019-01-01
 
 
 ## Templates
