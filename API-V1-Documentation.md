@@ -5,7 +5,7 @@ This version of the DMPRoadmap API complies with the [RDA Common Standard Metada
 # Table of Contents
 1. [Notes](#notes)
 2. [Quick Guide on How to Use API V1](#quick-guide-on-how-to-use-api-v1)
-3. [Base Url](#base-url-&-request-urls)
+3. [Base Url & Request Urls](#base-url-&-request-urls)
 4. [Heartbeat](#heartbeat)
 5. [Authentication](#authentication)
 6. [Authorization](#authorization)
