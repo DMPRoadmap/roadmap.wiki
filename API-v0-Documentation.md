@@ -3,7 +3,7 @@ The API currently has 5 endpoints: Plans, Guidance, Templates, Departments and S
 
 ## Table of Contents
 1. [Quick Guide on How to Use API V0](#quick-guide-on-how-to-use-api-v0)
-2. [Base Url](#base-url--request-urls)
+2. [Base Url & Requet Urls](#base-url--request-urls)
 3. [Shared Headers](#shared-headers)
 4. [Curl and Use of Escape characters](#curl-and-use-of-escape-characters)
 5. [Pagination](#pagination)
