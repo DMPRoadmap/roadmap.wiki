@@ -49,7 +49,10 @@ http://localhost:3000/api/v1/templates
 The API provides a heartbeat endpoint that can be pinged to determine if it is online. The caller does not need to be authenticated.
 
 ### GET /api/v1/heartbeat:
-Format: <BASE_URL>/api/v1/heartbeat
+Format: 
+```
+<BASE_URL>/api/v1/heartbeat
+```
 
 Example using curl:
 ```shell
