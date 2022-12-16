@@ -80,9 +80,12 @@ This version of the API uses JSON Web Token technology to manage a session. It s
 Organizational Admins can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
 
 ### POST api/v1/authenticate
-Format: <BASE_URL>/api/v1/authenticate
-
 This endpoint authenticates the User or ApiClient and returns a JSON Web Token that should be used for all further communication with the API. 
+
+Format: 
+```
+<BASE_URL>/api/v1/authenticate
+```
 
 Example ApiClient login:
 ```shell
@@ -142,10 +145,11 @@ By default all endpoints that return multiple items are paginated. You can speci
 The User/ApiClient can specify the `page=[n]` and `per_page=[n]` values in the query string when they call the endpoint.
 
 Example:
+```
 curl -k -v -H "Authorization: Bearer <YOUR AUTHENTICATION TOKEN>" \
 -H "Content-Type: application/json" \
 http://localhost:3000/api/v1/plans\?created_after\=2017-12-31\&per_page\=50\&page\=1 
-
+```
 
 The JSON response will contain useful information for the caller who can then use them to step through the pages to retrieve the full set of information:
 ```JSON
