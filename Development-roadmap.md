@@ -22,6 +22,7 @@
 
 
 ### Recent new features
+- A new 'Research Outputs' tab that allows users to specify information about their intended research outputs (must be enabled)
 - Researchers can now expand/collapse the Guidance and Comments sections when editing their DMPs.
 - Updated the CSV export so that it now includes research outputs
 - [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
