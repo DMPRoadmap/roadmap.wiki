@@ -28,6 +28,7 @@
 - [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
 - [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139) 
 - Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
+- Admins may now specify a helpdesk email address when editing their Organisation's details. This email will be used in the email signature for emails sent from the system (assuming the recipient of the email is a member of the same Organisation)
 - Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), the release of new maDMP features; IDs for DMPs, new research outputs tab…)
   * [Support for multiple research output definitions](https://github.com/CDLUC3/dmptool/issues/216)
   * [Support for minting DMP IDs via DataCite](https://github.com/DMPRoadmap/roadmap/issues/2351) (extendable to other minting authorities)
