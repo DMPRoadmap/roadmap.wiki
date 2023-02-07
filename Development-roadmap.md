@@ -8,7 +8,7 @@
 * Redesign of the [Create Plan Workflow redesign](https://github.com/DMPRoadmap/roadmap/issues/2337)
 * [Versioning for DMPs](https://github.com/DMPRoadmap/roadmap/issues/2926)
 * Option for funder admins to upload their grant numbers
-* Formal [plan review](https://github.com/DMPRoadmap/roadmap/issues/2677) [process](https://github.com/DMPRoadmap/roadmap/issues/2365) 
+* Improved feedback process [issue 2365](https://github.com/DMPRoadmap/roadmap/issues/2365) 
 * Different dashboard view for funders
  
 #### Ongoing system improvements & updates
