@@ -2,7 +2,7 @@
 ### [Current sprint board](https://github.com/DMPRoadmap/roadmap/projects/5)
 ### [Backlog](https://github.com/DMPRoadmap/roadmap/projects/4)     
 
-### Development roadmap for 2022
+### Development roadmap for 2023
 
 #### 
 * Redesign of the [Create Plan Workflow redesign](https://github.com/DMPRoadmap/roadmap/issues/2337)
@@ -15,15 +15,15 @@
  
 #### Ongoing system improvements & updates
 - Increasing automated test coverage 
-- [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
-- [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139)
 - [Upgrade Bootstrap](https://github.com/DMPRoadmap/roadmap/issues/3144)
 - [Update Google Services](https://github.com/DMPRoadmap/roadmap/issues/3160)
 - [Migrate from Webpacker](https://github.com/DMPRoadmap/roadmap/issues/3185)
 - [Update wiki docs](https://github.com/DMPRoadmap/roadmap/issues/3186) 
 
 
-### Recent new features 
+### Recent new features
+- [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
+- [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139) 
 - Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
 - Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), the release of new maDMP features; IDs for DMPs, new research outputs tab…)
   * [Support for multiple research output definitions](https://github.com/CDLUC3/dmptool/issues/216)
