@@ -22,6 +22,7 @@
 
 
 ### Recent new features
+- Updated the CSV export so that it now includes research outputs
 - [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
 - [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139) 
 - Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
