@@ -44,3 +44,4 @@ QUT Data Management Plan (Australia - Queensland University of Technology) - htt
 DMPRoadmap (Japan - National Institute for Informatics) - https://www.nii.ac.jp/      
 under development as part of GakuNin RDM infrastructure project
 
+Data Management Plan (South Africa - Cape Penisula University of Technology)  [https://dmp.cput.ac.za/](https://dmp.cput.ac.za/)
