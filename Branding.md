@@ -20,9 +20,10 @@ Stylesheet customizations can be broken down into two areas:
     - Creating your own variable overrides file `app/assets/stylesheets/variables/_my_app.scss` and importing it in `app/assets/stylesheets/application.scss` immediately after the `@import "variables/*";` line
 - Other style changes
   - Rather than modifying the core DMPRoadmap stylesheets we recommend that you create a subdirectory in 
-`app/assets/stylesheets/` and store your customizations there. For example if I wanted to change the color of a table row when the user hovers over it I would:
-    - Create a file called `app/assets/stylsheets/blocks/[my_app]/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
-    - Add a line to the main `app/assets/stylsheets/application.scss` to make sure my customization gets loaded (e.g. `@import "my_app/blocks/*";`). Be sure to place this line at the end of `application.scss` so that it overrides the previous styling in the cascade.
+`app/assets/stylesheets/` and store your customizations there. For example if I wanted to change the color of a table row when the user hovers over it you would:
+    - Create a folder for your customizations `app/assets/stylsheets/[my_app]/`
+    - Create a file called `app/assets/stylsheets/[my_app]/_tables.scss` that contained the appropriate SCSS (e.g. `.table-hover tbody tr:hover td { background-color: $color-light-grey; }`)
+    - Add a line to the main `app/assets/stylsheets/application.scss` to make sure your customization gets loaded (e.g. `@import "[my_app]";`). Be sure to place this line at the end of `application.scss` so that it overrides the previous styling in the cascade.
 
 For more information on stylesheets and how they are structured within the DMPRoadmap codebase please see the README sections for [CSS Variables](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/variables), [CSS Utils](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/utils) and [CSS Blocks](https://github.com/DMPRoadmap/roadmap/tree/development/app/assets/stylesheets/blocks)
 
