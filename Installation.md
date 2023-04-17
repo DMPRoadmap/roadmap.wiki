@@ -102,7 +102,7 @@ Run `bin/rails assets:precompile` to do an initial build of the stylesheet, font
 
 ### Start the Rails application
 
-Run `bin/rails s` when in development mode and `bin/puma -C config/puma.rb -p 80` when running on a server
+Run `bin/dev` in development mode (the old `bin/rails s` will not pick up changes you make to asset files any longer) and `bin/puma -C config/puma.rb -p 80` when running on a server
 
 Navigate to `http://localhost:3000` in your browser. This should display the homepage. If you've just seeded the DB then login as the system administrator: '`super_admin@example.com`' - '`password123`' and make sure you are able to authenticate and see the 'My Dashboard' page.
 
