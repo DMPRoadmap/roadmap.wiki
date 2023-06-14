@@ -72,7 +72,7 @@ Then ensure that you are on the correct Ruby version `ruby -v`. You are using rb
 Then install bundler: `gem install bundler -v 2.4`
 
 ### Run the Setup script
-Run the setup script for your database type. Either `ruby bin/setup.rb mysql` or `ruby bin/setup.rb postgres`
+Run the setup script for your database type. Either `ruby bin/setup mysql` or `ruby bin/setup postgres`
 
 The setup script will do the following:
 - Install all of the Ruby gem and JS dependencies
