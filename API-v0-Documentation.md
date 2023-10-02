@@ -306,9 +306,9 @@ Format: <BASE_URL>/api/v0/departments
      
      <BASE_URL>/api/v0/departments/users
 
-     <BASE_URL>/api/v0/departments/users/:id/assign_users
+     <BASE_URL>/api/v0/departments/:id/assign_users
 
-     <BASE_URL>/api/v0/departments/users/:id/unassign_users
+     <BASE_URL>/api/v0/departments/:id/unassign_users
 
 
 ### Departments
