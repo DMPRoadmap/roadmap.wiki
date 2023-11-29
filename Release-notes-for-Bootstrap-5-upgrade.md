@@ -118,7 +118,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
 + Panels, thumbnails & wells (replacements)
   - Bootstrap 5 dropped panels and thumbnails. So pages with them updated with Bootstrap 5 replacements. 
     * All views with css classes`panel, panel-body, panel-*` Have panel replaced by card to give `card, card_body, card-*`, etc. 
-    * As `panel-default` and some otherpanel css classes don't have card equivalents with same suffixes we have added these classes temporarily in _cards.sccs, e.g.,`.card-default`, etc.
+    * As `panel-default` and some otherpanel css classes don't have card equivalents with same suffixes we have added these classes temporarily in `_cards.sccs`, e.g.,`.card-default`, etc.
 + Utilities
   - Bootstrap renamed several utilities to use logical property names instead of directional names with the addition of RTL support:
     * Renamed `left-*` and `right-*` to `start-*` and `end-*`.
