@@ -101,7 +101,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
       * Replaced `label-danger` by `bg-danger`
 + Links
   - Links are underlined by default (not just on hover), unless they're part of specific components. So we had to add css to remove underline in many cases.
-++ Navs & navbars
++ Navs & navbars
   - Bootstrap rewrote component with flexbox. Dropped nearly all > selectors for simpler styling via un-nested classes.
     Instead of HTML-specific selectors like .nav > li > a, we use separate classes for .navs, .nav-items, and .nav-links. 
     This makes your HTML more flexible while bringing along increased extensibility. So we have dropped  HTML-specific selectors and css in `_navs.scss`
