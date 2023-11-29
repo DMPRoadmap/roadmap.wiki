@@ -116,7 +116,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
 + Notifications
     - Notifications now use classes `d-block` and `d-none` to show and hide respectively.
 + Panels, thumbnails & wells (replacements)
-  - Bootstrap 5 dropped panels and thumbnails. So pages with them updated with Bootstrap 5 replacements. 
+  - Bootstrap 5 dropped panels, wells and thumbnails. So pages with them updated with Bootstrap 5 replacements. 
     * All views with css classes`panel, panel-body, panel-*` Have panel replaced by card to give `card, card_body, card-*`, etc. 
     * As `panel-default` and some otherpanel css classes don't have card equivalents with same suffixes we have added these classes temporarily in `_cards.sccs`, e.g.,`.card-default`, etc.
 + Utilities
