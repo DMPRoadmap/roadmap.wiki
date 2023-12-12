@@ -74,7 +74,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
   - Close Buttons: Renamed `close` to`btn-close`.
   - Renamed `btn-default` to `btn-secondary` and variable `$btn-default-color` changed to `$btn-secondary-color`.
 + Dropdowns 
-    - Dropdown list items with class `dropdown` in navigation bar have class `nav-item` and links in the lists have `nav-link` added.
+    - Dropdown list items with class `dropdown` have class `dropdown-item` added usually with`px-3` for positioning.
     - Added new `dropdown-menu-dark` variant and associated variables for on-demand dark dropdowns.
     - Data attributes changes required by Bootstrap 5 (as used by accordion and dropdown buttons):
        * `data-display` --> `data-bs-display`
