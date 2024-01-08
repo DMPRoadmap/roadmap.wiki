@@ -113,7 +113,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
       * Replaced`navbar-toggle` --> `navbar-toggler`
       * Replaced multiple spans in`navbar-toggle` button with class`icon-bar`<br>  --> single span with`toggler-icon`
       * Lists with `nav navbar-nav` have class`nav-item` added to list elements.
-    - Note because the `nav-link` class include styling that is not appropriate in many places, we have not included it
+    - Note because the `nav-link` class include styling that is not appropriate in many places, we have not included it in those cases.
 + Notifications
     - Notifications now use classes `d-block` and `d-none` to show and hide respectively.
 + Panels, thumbnails & wells (replacements)
