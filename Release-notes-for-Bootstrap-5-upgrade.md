@@ -103,16 +103,17 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
   - Links are underlined by default (not just on hover), unless they're part of specific components. So we had to add css to remove underline in many cases.
 + Navs & navbars
   - Bootstrap rewrote component with flexbox. Dropped nearly all > selectors for simpler styling via un-nested classes.
-    Instead of HTML-specific selectors like .nav > li > a, we use separate classes for .navs, .nav-items, and .nav-links. 
+    Instead of HTML-specific selectors like .nav > li > a, we use separate classes for `navs, nav-items, and nav-links`. (Note because the `nav-link` class has not always been added as it comes with styles not appropriate for our styling for links.)
     This makes your HTML more flexible while bringing along increased extensibility. So we have dropped  HTML-specific selectors and css in `_navs.scss`
     e.g., 
-    <br>`.nav-tabs > li > a:hover` -->`nav-tabs nav-link:hover`,
+    <br>`.nav-tabs > li > a:hover` --> `nav-tabs nav-link:hover`,
     <br>`.nav-pills > li > a:hover` -->`nav-pills .nav-link:hover`.
     - Pages with css classes `nav` and`navbar` updated to work with Bootstrap 5. So `app/assets/stylesheets/blocks/_navbars.scss` and `app/assets/stylesheets/blocks/_navs.scss` updated.
       * Replaced`nav navbar-nav` combination --> `navbar-nav`
       * Replaced`navbar-toggle` --> `navbar-toggler`
       * Replaced multiple spans in`navbar-toggle` button with class`icon-bar`<br>  --> single span with`toggler-icon`
       * Lists with `nav navbar-nav` have class`nav-item` added to list elements.
+    - Note because the `nav-link` class include styling that is not appropriate in many places, we have not included it
 + Notifications
     - Notifications now use classes `d-block` and `d-none` to show and hide respectively.
 + Panels, thumbnails & wells (replacements)
