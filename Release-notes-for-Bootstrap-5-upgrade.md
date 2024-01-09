@@ -102,7 +102,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
 + Links
   - Links are underlined by default (not just on hover), unless they're part of specific components. So we had to add css to remove underline in many cases.
 + Modals
-  - To programmatically show or hide a Bootstrap modal:
+  - To programmatically show or hide a Bootstrap modal, we have followed both these approaches:
      * Either, get access to the Jquery modal element and call functions `modal('show')` or `modal('hide')`.
      * Or, apply click() to the vanilla JS element of the button that manually triggers modal, as the Jquery button element with trigger('click') won't work because the .trigger() function cannot be used to mimic native browser events, such as clicking (cf., https://learn.jquery.com/events/triggering-event-handlers/ )
 + Navs & navbars
@@ -136,4 +136,3 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
   - Text utilities
     * As Bootstrap 5.2 dropped class `text-justify` we have created a custom version based on comment https://github.com/twbs/bootstrap/pull/29793#issuecomment-1814683346
     * `text-*` utilities do not add hover and focus states to links anymore. `link-*` helper classes can be used instead.
-
