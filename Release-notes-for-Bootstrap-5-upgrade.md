@@ -57,6 +57,9 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
      * Replaced `lighten()` by `tint-color()`.
      * Replaced `darken()` by `shade-color()`.
 #### Components & HTML
+Note when we use a native DOM element in Javascript, we obtain it by applying get() to the Jquery element (cf., https://api.jquery.com/get/).
+We sometimes use the button native Dom element to programmatically click, as the Jquery button element with trigger('click') won't work because the trigger() function cannot be used to mimic native browser events, such as clicking (cf., https://learn.jquery.com/events/triggering-event-handlers/ )
+
 + Accordion & spinners
   - Bespoke versions replaced by Bootstrap 5 accordion and spinner now. 
   - Accordion
@@ -69,6 +72,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
        <br>(See `app/assets/stylesheets/blocks/_accordion.scss` and `app/assets/stylesheets/variables/_colours.scss` for details.)
     * The drag icon in `app/views/org_admin/sections/_section.html.erb` now appears after the plus (or minus) icon.
   - The spinner block now uses class`d-none` instead of`hidden` to hide.
+  - In views with multiple accordion sections with "expand all" or "collapse all" links, we use the native Dom element of the accordion buttons to programmatically click, (cf. to note above).
 + Buttons
   - Bootstrap dropped `btn-block` class for utilities. So we removed any styling using it.
   - Close Buttons: Renamed `close` to`btn-close`.
@@ -104,7 +108,7 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
 + Modals
   - To programmatically show or hide a Bootstrap modal, we have followed both these approaches:
      * Either, get access to the Jquery modal element and call functions `modal('show')` or `modal('hide')`.
-     * Or, apply click() to the vanilla JS element of the button that manually triggers modal, as the Jquery button element with trigger('click') won't work because the .trigger() function cannot be used to mimic native browser events, such as clicking (cf., https://learn.jquery.com/events/triggering-event-handlers/ )
+     * Or, apply click() to the native Dom element of the button to trigger the modal (cf. to note above).
 + Navs & navbars
   - Bootstrap rewrote component with flexbox. Dropped nearly all > selectors for simpler styling via un-nested classes.
     Instead of HTML-specific selectors like .nav > li > a, we use separate classes for `navs, nav-items, and nav-links`. (Note because the `nav-link` class has not always been added as it comes with styles not appropriate for our styling for links.)
