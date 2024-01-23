@@ -56,9 +56,13 @@ https://bibwild.wordpress.com/2019/06/10/what-happened-to-grid-float-breakpoint-
   -  All `lighten()`and `darken()` functions replaced. These functions will mix the color with either white or black instead of changing its lightness by a fixed amount.
      * Replaced `lighten()` by `tint-color()`.
      * Replaced `darken()` by `shade-color()`.
+
 #### Components & HTML
-Note when we use a native DOM element in Javascript, we obtain it by applying get() to the Jquery element (cf., https://api.jquery.com/get/).
+Note many of these Bootstrap changes has required us to rewrite or change some of the Javascript files.
+
+When we use a native DOM element in Javascript, we obtain it by applying get() to the Jquery element (cf., https://api.jquery.com/get/).
 We sometimes use the button native Dom element to programmatically click, as the Jquery button element with trigger('click') won't work because the trigger() function cannot be used to mimic native browser events, such as clicking (cf., https://learn.jquery.com/events/triggering-event-handlers/ )
+
 
 + Accordion & spinners
   - Bespoke versions replaced by Bootstrap 5 accordion and spinner now. 
@@ -140,3 +144,6 @@ We sometimes use the button native Dom element to programmatically click, as the
   - Text utilities
     * As Bootstrap 5.2 dropped class `text-justify` we have created a custom version based on comment https://github.com/twbs/bootstrap/pull/29793#issuecomment-1814683346
     * `text-*` utilities do not add hover and focus states to links anymore. `link-*` helper classes can be used instead.
+
+
+
