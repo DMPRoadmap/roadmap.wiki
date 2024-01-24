@@ -16,7 +16,7 @@
 - Upgrade to Rails 7
 - [Update Google Services](https://github.com/DMPRoadmap/roadmap/issues/3160)
 - [Migrate from Webpacker](https://github.com/DMPRoadmap/roadmap/issues/3185) - COMPLETED (Benjamin)
-- [Update wiki docs](https://github.com/DMPRoadmap/roadmap/issues/3186) 
+- [Update wiki docs](https://github.com/DMPRoadmap/roadmap/issues/3186) - ONGOING (homepage not complete)
 
 
 ### Recent new features
