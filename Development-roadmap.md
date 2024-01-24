@@ -13,7 +13,7 @@
 #### Ongoing system improvements & updates
 - Increasing automated test coverage 
 - [Upgrade Bootstrap](https://github.com/DMPRoadmap/roadmap/issues/3144) - COMPLETED (Glenys and John, DCC)
-- Upgrade to Rails 7
+- Upgrade to Rails 7 - Rails 6.1 end-of-life is on August 13, 2025.
 - [Update Google Services](https://github.com/DMPRoadmap/roadmap/issues/3160)
 - [Migrate from Webpacker](https://github.com/DMPRoadmap/roadmap/issues/3185) - COMPLETED (Benjamin)
 - [Update wiki docs](https://github.com/DMPRoadmap/roadmap/issues/3186) - ONGOING (homepage not complete)
