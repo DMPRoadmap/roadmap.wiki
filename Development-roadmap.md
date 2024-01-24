@@ -12,7 +12,7 @@
  
 #### Ongoing system improvements & updates
 - Increasing automated test coverage 
-- [Upgrade Bootstrap](https://github.com/DMPRoadmap/roadmap/issues/3144)
+- [Upgrade Bootstrap](https://github.com/DMPRoadmap/roadmap/issues/3144) - COMPLETED
 - Upgrade to Rails 7
 - [Update Google Services](https://github.com/DMPRoadmap/roadmap/issues/3160)
 - [Migrate from Webpacker](https://github.com/DMPRoadmap/roadmap/issues/3185)
