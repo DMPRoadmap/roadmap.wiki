@@ -78,7 +78,7 @@ The API will respond with an HTTP status of 200 and the following JSON output:
 ## Authentication
 This version of the API uses JSON Web Token technology to manage a session. It supports access by Users and ApiClients.
 
-Organizational Admins can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
+Organizational Admins with the "Use API" privilege can access the API via their email address and the API token found on their Profile page when logged in. Client applications can access the API via their client_id and client_secret. ApiClients can be managed by Super Admins via the Admin Features -> Api Clients menu.
 
 ### POST api/v1/authenticate
 This endpoint authenticates the User or ApiClient and returns a JSON Web Token that should be used for all further communication with the API. 
