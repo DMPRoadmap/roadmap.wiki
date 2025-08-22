@@ -1,7 +1,7 @@
 # Table of Contents
 * [Home](https://github.com/DMPRoadmap/roadmap/wiki)
 * [About](https://github.com/DMPRoadmap/roadmap/wiki/About)
-* [Contributing](https://github.com/DMPRoadmap/roadmap/wiki/CONTRIBUTING.md)
+* [Contributing](https://github.com/DMPRoadmap/roadmap/wiki/CONTRIBUTING)
     * [Coding Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Coding_Conventions)
     * [Testing Conventions](https://github.com/DMPRoadmap/roadmap/wiki/Testing_Conventions)
 * [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
