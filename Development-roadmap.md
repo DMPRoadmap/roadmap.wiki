@@ -1,17 +1,19 @@
-### [Releases](https://github.com/DMPRoadmap/roadmap/releases/) 
+> Warning: Document withdrawn
+
+### [Releases](https://github.com/DMPRoadmap/roadmap/releases/)
 ### [Current sprint board](https://github.com/DMPRoadmap/roadmap/projects/5)
-### [Backlog](https://github.com/DMPRoadmap/roadmap/projects/4)     
+### [Backlog](https://github.com/DMPRoadmap/roadmap/projects/4)
 
 ### Development roadmap for 2023
 
-#### 
+####
 * Redesign of the [Create Plan Workflow redesign](https://github.com/DMPRoadmap/roadmap/issues/2337)
 * Machine-actionable Grant number field
 * [Versioning for DMPs](https://github.com/DMPRoadmap/roadmap/issues/2926)
 * Improved feedback process, [issue 2365](https://github.com/DMPRoadmap/roadmap/issues/2365)
- 
+
 #### Ongoing system improvements & updates
-- Increasing automated test coverage 
+- Increasing automated test coverage
 - [Upgrade Bootstrap](https://github.com/DMPRoadmap/roadmap/issues/3144) - COMPLETED (Glenys and John, DCC)
 - Upgrade to Rails 7 - Rails 6.1 end-of-life is on August 13, 2025.
 - [Update Google Services](https://github.com/DMPRoadmap/roadmap/issues/3160)
@@ -24,7 +26,7 @@
 - Researchers can now expand/collapse the Guidance and Comments sections when editing their DMPs.
 - Updated the CSV export so that it now includes research outputs
 - [Upgrade to Rails 6](https://github.com/DMPRoadmap/roadmap/issues/3103)
-- [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139) 
+- [Upgrade Ruby](https://github.com/DMPRoadmap/roadmap/issues/3139)
 - Ability for Super Admins to [merge two organization accounts into one](https://github.com/DMPRoadmap/roadmap/issues/2398)
 - Admins may now specify a helpdesk email address when editing their Organisation's details. This email will be used in the email signature for emails sent from the system (assuming the recipient of the email is a member of the same Organisation)
 - Building machine actionable features and integrations ([FAIRsharing integration](https://github.com/DMPRoadmap/roadmap/issues/2821), the release of new maDMP features; IDs for DMPs, new research outputs tab…)
@@ -34,7 +36,7 @@
   * [Support for selection of Licenses (from SPDX API)](https://github.com/dmproadmap/roadmap/issues/2607)
   * [Support for selection of Metadata Standards](https://github.com/dmproadmap/roadmap/issues/2798)
   * [Support for selection of Field of Science classification](https://github.com/DMPRoadmap/roadmap/issues/2673)
-- DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/) 
+- DMPRoadmap extensions to the [RDA Common Metadata Standard for DMPs](https://rda-dmp-common.github.io/RDA-DMP-Common-Standard/)
 - Conditional questions [#1772](https://github.com/DMPRoadmap/roadmap/issues/1772)
 - Improvements in admin search options [#2236](https://github.com/DMPRoadmap/roadmap/issues/2236)
 - One-click plan creation (feature from DMP OPIDoR) [#2284](https://github.com/DMPRoadmap/roadmap/pull/2284)
@@ -47,5 +49,5 @@
 
 
 
-  
+
 
