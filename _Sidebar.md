@@ -30,3 +30,4 @@
     * [Upgrading from DMPRoadmap v1.X to v2.0.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v1.x-to-2.0.0)
     * [Upgrading from DMPRoadmap v3.X to v4.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v3.x-to-v4.x)
     * [Release notes for Bootstrap 5 upgrade](https://github.com/DMPRoadmap/roadmap/wiki/Release-notes-for-Bootstrap-5-upgrade)
+* [Reporting Issues](https://github.com/DMPRoadmap/roadmap/wiki/Reporting-Issues)
