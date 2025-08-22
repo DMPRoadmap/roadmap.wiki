@@ -3,7 +3,6 @@
 Thank you for your interest in contributing!
 We welcome contributions of all types: features, bug fixes, performance improvements, and documentation updates.
 
----
 ## Reporting Issues
 
 Before opening a new issue:
@@ -11,7 +10,6 @@ Before opening a new issue:
 * Search existing issues to avoid duplicates
 * Provide clear steps to reproduce (for bugs)
 * Be descriptive and specific
-
 
 ## External Contributors
 
@@ -50,15 +48,11 @@ If you are **not a maintainer** and you would like to contribute to the project,
 
    * The project team will review your PR and may request adjustments to ensure it meets project guidelines.
 
----
-
 ## Maintainers
 
 * All work MUST start from the latest main.
 * If you are working on a specific issue, you MUST create a branch from main named issue/<number> (for example: issue/1234).
 * When your work is complete, notify the team so it can be reviewed and staged for the next release.
-
----
 
 Every contribution—big or small—helps move this project forward.
 
