@@ -51,7 +51,7 @@ If you are **not a maintainer** and you would like to contribute to the project,
 ## Maintainers
 
 * All work MUST start from the latest main.
-* If you are working on a specific issue, you MUST create a branch from main named issue/<number> (for example: issue/1234).
+* If you are working on a specific issue, you MUST create a branch from main named `issue/<number>` (for example: `issue/1234`).
 * When your work is complete, notify the team so it can be reviewed and staged for the next release.
 
 Every contribution—big or small—helps move this project forward.
