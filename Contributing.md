@@ -1,4 +1,4 @@
-*The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [[RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119)](https://datatracker.ietf.org/doc/html/rfc2119).*
+*The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119)
 
 Thank you for your interest in contributing!
 We welcome contributions of all types: features, bug fixes, performance improvements, and documentation updates.
