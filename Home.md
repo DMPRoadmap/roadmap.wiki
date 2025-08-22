@@ -9,7 +9,6 @@ The new platform is separate from the services each of our teams runs on top of 
 * Follow us on Twitter [@DMPonline](https://twitter.com/DMPonline), [@TheDMPTool](https://twitter.com/TheDMPTool), [@ActiveDMPs](https://twitter.com/ActiveDMPs)
 
 ***
-## [Get involved](get-involved) ##
 
 ## [Developer guide](Developer-guide) ##
 
