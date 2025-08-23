@@ -10,4 +10,3 @@ Each year we meet to discuss the plan for the upcoming year and collaboratively 
 ### Learn more about: 
 * [Roadmap project team](Roadmap-project-team)
 * [Installations inventory](Installations-inventory)
-* [Development Roadmap](Development-roadmap) 
