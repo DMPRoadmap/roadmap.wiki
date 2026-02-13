@@ -3,7 +3,8 @@
 This version of the DMPRoadmap API allows users to authorize third-party applications to  access the user's resources in dmp_assistant. This API complies with the [RDA Common Standard Metadata schema v1.0](https://github.com/RDA-DMP-Common/RDA-DMP-Common-Standard/blob/master/examples/JSON/JSON-schema/1.0/maDMP-schema-1.0.json). This is a metadata standard for data management plans that was established by the [Research Data Alliance](https://www.rd-alliance.org/groups/dmp-common-standards-wg/activity/).
 
 # Table of Contents
-1. [Registering a client application in the system](#Registering a client application in the system)
+
+1. [Registering a client application in the system](#registering-a-client-application-in-the-system)
 2. [Pagination](#Pagination)
 3. [Endpoints](#Endpoints)
 
