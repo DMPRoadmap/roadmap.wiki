@@ -7,6 +7,10 @@ This version of the DMPRoadmap API allows users to authorize third-party applica
 1. [Registering a client application in the system](#registering-a-client-application-in-the-system)
 2. [Pagination](#Pagination)
 3. [Endpoints](#Endpoints)
+4. [Templates](#Templates)
+5. [Guidances](#Guidances)
+6. [Departments](#Departments)
+7. [Statistics](#Statistics)
 
 ## Registering a client application in the system
 Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who  has an account in both systems will be able to pull their resources from DMPRoadmap  into the third-party application. 
@@ -354,3 +358,271 @@ None
  "errors": [], 
 } 
 ```
+
+### Templates
+GET /api/v2/templates
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/templates    | Returns a list of all templates accessible by the  resource owner sorted by organisation. |
+
+### Parameters
+None
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Example value
+```JSON
+{ 
+ "application": "DMPRoadmap", 
+ "source": "GET /api/v2/templates", 
+ "time": "2020-05-13T22:23:29-07:00", 
+ "caller": "your User/ApiClient name", 
+ "code": 200, 
+ "message": "OK", 
+ "page": 1, 
+ "per_page": 20, 
+ "total_items": 38, 
+ "next": "/api/v2/templates?page=2&per_page=20", 
+ "items": [ 
+ { 
+ "dmp_template": { 
+ "title": "EF - Biochemistry", 
+ "description": "A biochemistry template for the Example Funder",  "version": 3, 
+ "created": "2018-02-13T07:18:08Z", 
+ "modified": "2018-04-18T18:18:36Z", 
+ "affiliation": { 
+ "name": "Example Funder", 
+ "abbreviation": "EF", 
+ "affiliation_id": { 
+ "type": "ror", 
+ "identifier": "https://ror.org/000aaa0000" 
+ } 
+ }, 
+ "template_id": { 
+ "type": "dmproadmap", 
+ "identifier": "437" 
+ } 
+ } 
+ } 
+ ] 
+}
+```
+
+### Guidances
+GET /api/v2/guidances
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/guidances   | Returns a list of all guidances for the org-admin's organisation sorted by guidance group. |
+
+### Parameters
+None
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Schema
+```JSON
+{ 
+ "guidance_groups": [ 
+ { 
+ "name": <string>, 
+ "id": <integer>, 
+ "optional": <boolean>, 
+ "updated": <datetime>, 
+ "guidances": [ 
+ { 
+ "text": <string>, 
+ "updated": <datetime>, 
+ "themes": [ 
+ { 
+ "title": <string> 
+ }, 
+ {...} 
+ ] 
+ }, 
+ {...} 
+ ] 
+ }, 
+ {...} 
+ ] 
+}
+```
+
+### Departments
+
+GET /api/v2/departments
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/departments   | Returns a list of the org-admin's organisation's  departments. |
+
+### Parameters
+None
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Schema
+```JSON
+[ 
+ { 
+ "code": <string>, 
+ "name": <string>, 
+ "id": <integer> 
+ } 
+] 
+```
+
+GET /api/v2/departments/users
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/departments/users   | Returns a list of the org-admin's organisation's users by department. |
+
+### Parameters
+None
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Schema
+```JSON
+[ 
+ { 
+ "code": <string>, 
+ "name": <string>, 
+ "id": <integer>, 
+ "users": [ 
+ { 
+ "email": <string> 
+ } 
+ ] 
+ }, 
+ { 
+ "code": null, 
+ "name": null, 
+ "id": null, 
+ "users": [ 
+ { 
+ "email": <string> 
+ } 
+ ] 
+ } 
+] 
+```
+
+PATCH /api/v2/departments/:id/assign_users 
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| PATCH  | /api/v2/departments/:id/assign_users | Assigns the specified users to the specified department. |
+
+### Parameters
+None
+
+### Schema
+```JSON
+{ 
+ "users" : [ 
+ <string>, 
+ <string> 
+ ] 
+} 
+```
+
+PATCH /api/v2/departments/:id/unassign_users 
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| PATCH  | /api/v2/departments/:id/unassign_users | Unassigns the specified users from the specified department. |
+
+### Parameters
+None
+
+### Schema
+```JSON
+{ 
+ "users" : [ 
+ <string>, 
+ <string> 
+ ] 
+} 
+```
+
+### Statistics
+
+GET /api/v2/statistics/using_template
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/statistics/using_template   | Returns the number of plans  created, by any  user of the tool,  based on templates created by the org-admin's  organisation|
+
+### Parameters
+| Name | Description | Example |
+| -------- | ------- | ------- |
+| start_date  | Filters for users that joined after the  specified date. | start_date=2017-04- 01 |
+| end_date  | Filters for users that joined before the  specified date. | end_date=2018-04- 01 |
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Schema
+```JSON
+{ 
+ "templates": [ 
+ { 
+ "template_name": <string> 
+ "template_id": <integer> 
+ "template_uses": <integer> 
+ }, 
+ {...} 
+ ] 
+} 
+```
+
+GET /api/v2/statistics/plans_by_template
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/statistics/plans_by_template | Returns the  number of plans created, by  users of the  org-admin's  organisation,  ordered by template.|
+
+### Parameters
+| Name | Description | Example |
+| -------- | ------- | ------- |
+| start_date  | Filters for users that joined after the  specified date. | start_date=2017-04- 01 |
+| end_date  | Filters for users that joined before the  specified date. | end_date=2018-04- 01 |
+
+### Responses
+| Code | Description |
+| -------- | ------- |
+| 200  | OK  |
+
+### Schema
+```JSON
+{ 
+ "templates": [ 
+ { 
+ "template_name": <string> 
+ "template_id": <integer> 
+ "template_uses": <integer> 
+ }, 
+ {...} 
+ ] 
+} 
+```
+
+GET /api/v2/statistics/plans
+| Method | Path | Description |
+| -------- | ------- | ------- |
+| GET  | /api/v2/statistics/plans | Returns generic metadata about all plans created by all  users from the org admin's organisation.|
+
+### Parameters
+| Name | Description | Example |
+| -------- | ------- | ------- |
+| start_date  | Filters for users that joined after the  specified date. | start_date=2017-04- 01 |
+| end_date  | Filters for users that joined before the  specified date. | end_date=2018-04- 01 |
