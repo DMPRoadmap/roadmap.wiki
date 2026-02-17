@@ -74,23 +74,12 @@ None
 
 ### Example value
 ```JSON
-{ 
- "id":106417, 
- "firstname":"FIRST_NAME", 
- "surname":"SURNAME", 
- "email":"name@example.com", 
- "created_at":"2023-01-04T22:00:32.697Z", 
- "updated_at":"2024-08-14T08:43:13.829Z", 
- "other_organisation":null, 
- "accept_terms":true, 
- "org_id":111111111, 
- "api_token":"Xxxxxxxxxxxxxxxxxxx", 
- "language_id":1, 
- "recovery_email":null, 
- "active":true, 
- "department_id":null, 
- "last_api_access":"2024-01-18T21:30:03.938Z", 
- "prefs":null 
+{
+    "firstname": "DMP",
+    "surname": "Administrator",
+    "email": "dittest@ualberta.ca",
+    "organisation": "Digital Research Alliance of Canada",
+    "language": "English (CA)"
 } 
 ```
 
