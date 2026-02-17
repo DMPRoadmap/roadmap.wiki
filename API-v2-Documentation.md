@@ -6,11 +6,12 @@ This version of the DMPRoadmap API allows users to authorize third-party applica
 
 1. [Registering a client application in the system](#registering-a-client-application-in-the-system)
 2. [Pagination](#Pagination)
-3. [Endpoints](#Endpoints)
-4. [Templates](#Templates)
-5. [Guidances](#Guidances)
-6. [Departments](#Departments)
-7. [Statistics](#Statistics)
+3. [Basic Endpoints](#Endpoints)
+4. [Retrieving Plans](#plans)
+5. [Templates](#Templates)
+6. [Guidances](#Guidances)
+7. [Departments](#Departments)
+8. [Statistics](#Statistics)
 
 ## Registering a client application in the system
 Typically, the representatives of a third-party application will approach and ask to register their application in the system. And with their application registered, a user who  has an account in both systems will be able to pull their resources from DMPRoadmap  into the third-party application. 
