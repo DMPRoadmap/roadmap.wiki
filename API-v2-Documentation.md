@@ -39,7 +39,7 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://example.com/api/v2/pl
 
 ## Authentication
 
-Third-party applications that need to authenticate users programmatically should consult [OAuth 2.0 Authentication](https://github.com/portagenetwork/roadmap/wiki/OAuth-2.0-Authentication).
+Third-party applications that need to authenticate users programmatically should consult [OAuth 2.0 Authentication](https://github.com/DMPRoadmap/roadmap/wiki/OAuth-2.0-Authentication).
 
 ### OAuth Authorization Code Grant
 

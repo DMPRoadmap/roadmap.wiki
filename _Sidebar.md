@@ -23,6 +23,7 @@
         * [For APIv0](https://github.com/DMPRoadmap/roadmap/wiki/API-V0-Documentation)
         * [For APIv1](https://github.com/DMPRoadmap/roadmap/wiki/API-v1-Documentation)
         * [For APIv2](https://github.com/DMPRoadmap/roadmap/wiki/API-v2-Documentation)
+          * [OAuth 2.0 Authentication](https://github.com/DMPRoadmap/roadmap/wiki/OAuth-2.0-Authentication)
         * [API use cases](https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases)
     * [Upgrading from DMPonline_v4](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-From-DMPOnline_v4)
     * [Upgrading from DMPRoadmap v1.X to v2.0.0](https://github.com/DMPRoadmap/roadmap/wiki/Upgrading-from-v1.x-to-2.0.0)
