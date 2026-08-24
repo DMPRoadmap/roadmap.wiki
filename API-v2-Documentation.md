@@ -35,7 +35,6 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://example.com/api/v2/pl
    - [Get a plan by ID](#get-apiv2plansid)
 7. [Templates](#templates)
    - [List templates](#templates)
-   - [Get a template by ID](#get-apiv2templatesid)
 
 ## Authentication
 
@@ -405,82 +404,5 @@ curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://example.com/api/v2/te
       }
     }
   ]
-}
-```
-
-GET /api/v2/templates/:id
-| Method | Path | Description |
-| -------- | ------- | ------- |
-| GET  | /api/v2/templates/:id    | Returns the template with the specified id. |
-
-### Parameters
-None
-
-
-### Responses
-| Code | Description |
-| -------- | ------- |
-| 200  | OK |
-| 404  | Not Found |
-
-### Example request
-```bash
-curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" "https://example.com/api/v2/templates/437"
-```
-
-### Example value (200)
-```JSON
-{
-  "application": "DMPRoadmap",
-  "source": "GET /api/v2/templates/437",
-  "time": "2020-05-13T22:23:29-07:00",
-  "caller": "YOUR_OAUTH_APP",
-  "code": 200,
-  "message": "OK",
-  "total_items": 1,
-  "items": [
-    {
-      "dmp_template": {
-        "title": "EF - Biochemistry",
-        "description": "A biochemistry template for the Example Funder",
-        "version": 3,
-        "created": "2018-02-13T07:18:08Z",
-        "modified": "2018-04-18T18:18:36Z",
-        "affiliation": {
-          "name": "Example Funder",
-          "abbreviation": "EF",
-          "affiliation_id": {
-            "type": "ror",
-            "identifier": "https://ror.org/000aaa0000"
-          }
-        },
-        "template_id": {
-          "type": "other",
-          "identifier": "437"
-        },
-        "questions": [
-          {
-            "question_id": 68954,
-            "text": "Which RDC datasets will be used in the research?"
-          }
-        ]
-      }
-    }
-  ]
-}
-```
-
-### Example value (404)
-```JSON
-{
-  "application": "DMPRoadmap",
-  "source": "GET /api/v2/templates/999999",
-  "time": "2025-05-13T22:23:29-07:00",
-  "caller": "YOUR_OAUTH_APP",
-  "code": 404,
-  "message": "NOT FOUND",
-  "total_items": 0,
-  "items": [],
-  "errors": ["Template not found"]
 }
 ```
