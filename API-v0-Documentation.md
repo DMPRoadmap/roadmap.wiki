@@ -389,6 +389,7 @@ All methods from the statistics endpoint will take additional arguments as query
  - end_date
 
  Format: 
+
      <BASE_URL>/api/v0/statistics/users_joined 
      
      <BASE_URL>/api/v0/statistics/using_template
