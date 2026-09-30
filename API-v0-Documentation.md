@@ -388,7 +388,8 @@ All methods from the statistics endpoint will take additional arguments as query
  - start_date
  - end_date
 
- Format: <BASE_URL>/api/v0/statistics/users_joined 
+ Format: 
+     <BASE_URL>/api/v0/statistics/users_joined 
      
      <BASE_URL>/api/v0/statistics/using_template
 
@@ -449,6 +450,7 @@ This API method returns the number of completed plans created by users from your
 ### Created Plans
 
 This API method returns the number of plans created by users from your organisation. Return format is:
+
      {
         "created_plans":  <integer>
      }
