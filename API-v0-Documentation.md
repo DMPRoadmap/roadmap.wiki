@@ -381,6 +381,8 @@ and returns the updated list of departments and users (see the 'Department Users
 | using_template    | GET    | /api/v0/statistics/using_template    | Number of plans based off of un-customized templates your organisation has created |
 | plans_by_template | GET    | /api/v0/statistics/plans_by_template | Number of plans created by your organisation's users, sorted by template|
 | plans             | GET    | /api/v0/statistics/plans             | Generic metadata about all plans created by all users from your organisation |
+| completed_plans   | GET    | /api/v0/statistics/completed_plans   | Number of completed plans created by users from your organisation|
+| created_plans     | GET    | /api/v0/statistics/created_plans     | Number of plans created by users from your organisation|
 
 All methods from the statistics endpoint will take additional arguments as query string in order to limit the dates between which the statistic is calculated.  Two arguments are accepted, both in the format of YYYY-MM-DD, for example, 2017-04-01.  Arguments accepted are:
  - start_date
@@ -393,6 +395,10 @@ All methods from the statistics endpoint will take additional arguments as query
      <BASE_URL>/api/v0/statistics/plans_by_template/
 
      <BASE_URL>api/v0/statistics/plans
+     
+     <BASE_URL>/api/v0/statistics/completed_plans
+
+     <BASE_URL>/api/v0/statistics/created_plans
 
 ### Users Joined
 This API method returns the number of users who have joined your organisation.  Return format is:
@@ -431,6 +437,21 @@ This API method returns the number of plans created, by users of your organisati
     ]
 }
 ```
+
+### Completed Plans
+
+This API method returns the number of completed plans created by users from your organisation. Return format is:
+
+    {
+        "completed_plans":  <integer>
+    }
+
+### Created Plans
+
+This API method returns the number of plans created by users from your organisation. Return format is:
+     {
+        "created_plans":  <integer>
+     }
 
 ## API Use Cases
 Follow the link to view use cases: [https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases](https://github.com/DMPRoadmap/roadmap/wiki/API-use-cases)
